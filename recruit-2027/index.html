@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="2027 쿼카연구회 신규 회원 모집 · 기존 회원 갱신 기획 보드">
+</head>
+<body>
+<title>2027 쿼카 모집 보드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 2027 쿼카 회원 모집 보드
+   짜임: jvi-retro 회고 페이지처럼 어두운 머리말 + 번호 탭, 탭마다 한 화면. 긴 내용은 접어 두고 번호 칸으로 연다.
+   색: 흰 바탕 · 먹색 글자 · 크림슨(붉은 양) 한 색으로 강조 · 문자나라 휴대폰은 남색. 누런 톤 없음.
+   글꼴: Pretendard 하나. 쿼카 캐릭터는 쿼카 홈페이지 키트(quoka-face · quoka-kit)로. */
+@font-face{font-family:'Pretendard';src:url('PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#16161C;--body:#3C3C47;--mute:#7B7B87;--line:#E6E6EC;--soft:#F5F5F8;--soft2:#ECECF1;
+--ac:#C8203D;--ac2:#A11730;--acs:#FDEBEF;--acs2:#F8D3DB;
+--navy:#22264A;--navy2:#30355F;--mint:#2E9E7C;--mints:#E2F5EE;--pink:#D6517D;--pinks:#FCE8F0;--lav:#EEEAFB;
+--ph:#FFE1E9;--fv:#D9F3E9;--focus:#4F5BD5;
+--qk-ink:var(--ink);--qk-muted:var(--mute);--qk-line:var(--line);--qk-surface:var(--bg);--qk-soft:var(--soft);--qk-accent:var(--pink);--qk-accent-soft:var(--pinks);--qk-mint:var(--mint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--bg:#0F0F13;--ink:#F2F2F6;--body:#CACAD3;--mute:#8F8F9C;--line:#272730;--soft:#17171D;--soft2:#20202A;
+--acs:#3A121B;--acs2:#4C1824;--mints:#11352A;--pinks:#3A1727;--lav:#24203A;--ph:#5A2131;--fv:#174236}}
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#0F0F13;--ink:#F2F2F6;--body:#CACAD3;--mute:#8F8F9C;--line:#272730;--soft:#17171D;--soft2:#20202A;
+--acs:#3A121B;--acs2:#4C1824;--mints:#11352A;--pinks:#3A1727;--lav:#24203A;--ph:#5A2131;--fv:#174236}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+img{display:block;max-width:100%}
+
+/* 머리말 */
+.hero{position:relative;color:#16161C;background:radial-gradient(560px 300px at 88% 18%,rgba(250,196,207,.5),transparent 70%),linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 38%,#FFF2F4 100%)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:40px max(24px,env(safe-area-inset-right,0px)) 40px max(24px,env(safe-area-inset-left,0px))}
+.hero-pair{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:-6px;height:190px;width:auto;z-index:2;filter:drop-shadow(0 12px 14px rgba(140,20,45,.18));pointer-events:none}
+.eyebrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:15px;font-weight:800;letter-spacing:.12em;color:#16161C}
+.eyebrow span{font-size:12px;font-weight:700;letter-spacing:.2em;color:#C8203D}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.18;letter-spacing:-.035em;margin:14px 0 12px;font-weight:800;color:#16161C}
+.hero h1 em{font-style:normal;color:#C8203D;background:linear-gradient(90deg,#EE7A8C 0%,#D8344E 45%,#A8102C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:0;font-size:17px;line-height:1.8;color:#4A4A55;max-width:820px}
+.hero p b{color:#16161C}
+.tabband{position:relative;background:linear-gradient(90deg,#F29AA8 0%,#E25570 20%,#C8203D 58%,#9E0F2A 100%)}
+.tabband::before{content:"";position:absolute;left:0;right:0;top:-13px;height:26px;background:radial-gradient(circle at 13px 13px,#FFF2F4 12.4px,transparent 13px) 0 0/26px 26px repeat-x;pointer-events:none}
+.tabband-in{max-width:1248px;margin:0 auto;padding:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 92%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;color:rgba(255,255,255,.9);padding:14px 18px 15px;border-radius:14px 14px 0 0;font-weight:600;font-size:15px;white-space:nowrap}
+.tab:hover{color:#fff;background:rgba(255,255,255,.12)}
+.tab span{font-size:12px;letter-spacing:.06em;margin-right:7px;color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);font-weight:800}
+.tab[aria-selected="true"] span{color:var(--ac)}
+.tab:focus-visible{outline-offset:-3px}
+
+/* 본문 */
+.wrap{max-width:1248px;margin:0 auto;padding:24px max(24px,env(safe-area-inset-right,0px)) 40px max(24px,env(safe-area-inset-left,0px))}
+.panel{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{border:1px solid var(--line);border-radius:16px;padding:15px 16px 13px;background:var(--bg)}
+.stat small{display:block;font-size:13px;color:var(--mute)}
+.stat b{display:block;font-size:clamp(22px,2.3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:6px 0 4px;color:var(--ac);font-variant-numeric:tabular-nums}
+.stat b.k{color:var(--ink)}
+.stat b i{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin-left:3px}
+.stat span{font-size:12.5px;color:var(--mute)}
+.acc{border:1px solid var(--line);border-radius:16px;margin-top:12px;background:var(--bg)}
+.acc>summary{display:flex;align-items:center;gap:14px;padding:17px 20px;cursor:pointer;list-style:none;border-radius:16px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:hover{background:var(--soft)}
+.no{color:var(--ac);font-size:13px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;flex:none}
+.acc .tt{font-weight:800;font-size:17px;letter-spacing:-.02em}
+.pill{margin-left:auto;background:var(--acs);color:var(--ac);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+.chev{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:transform .2s}
+.acc[open]>summary .chev{transform:rotate(180deg)}
+.acc-b{padding:2px 20px 20px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.lead{color:var(--body);font-size:15.5px;margin:0}
+.h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.sub{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 18px;border-radius:12px;border:0;background:var(--soft2);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn.p{background:var(--ac);color:#fff}
+.btn.p:hover{background:var(--ac2)}
+.btn.s{height:36px;padding:0 13px;font-size:13.5px;border-radius:10px}
+.btn.o{background:var(--bg);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--body)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(20,20,30,.14)}
+.seg button small{font-weight:600;color:var(--mute);margin-left:4px}
+
+/* 01 한눈에 */
+.dir{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center}
+.dir ul{list-style:none;margin:12px 0 0;padding:0}
+.dir li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--body)}
+.dir li b{color:var(--ink);font-size:13.5px}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:0;overflow-x:auto;padding:6px 2px 4px}
+.tl li{list-style:none;position:relative;padding:22px 12px 0 0}
+.tl li::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.tl li::after{content:"";position:absolute;left:0;top:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
+.tl li.k::after{background:var(--ac)}
+.tl time{display:block;font-weight:800;font-size:14.5px;white-space:nowrap}
+.tl p{margin:3px 0 0;font-size:13.5px;color:var(--body);line-height:1.45}
+.tlwrap{display:grid;gap:18px}
+.tlwrap h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rule{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
+.rule small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;margin-top:2px}
+.todo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer}
+.todo input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
+.todo input:checked+span{color:var(--mute);text-decoration:line-through}
+
+/* 예시 이미지 + 기획 */
+.pick4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 12px 10px 10px;position:relative}
+.pc:hover{background:var(--soft)}
+.pc[aria-pressed="true"]{border-color:var(--ac);background:var(--acs)}
+.pc img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.pc b{display:block;font-size:15.5px;letter-spacing:-.02em;line-height:1.3}
+.pc small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.pc em{position:absolute;right:10px;top:9px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:999px;padding:2px 8px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:16px 0 0}
+.bar2 p{margin:0;font-size:14px;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:14px;align-items:start}
+.exbox{background:var(--soft);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:12px}
+.exbox .cap{font-size:12.5px;color:var(--mute);text-align:center;margin:0}
+.ex{position:relative;overflow:hidden;border-radius:14px;background:#ddd;box-shadow:0 10px 30px rgba(20,10,20,.16);container-type:inline-size;margin:0}
+.ex.land{width:100%}
+.ex.port{height:min(560px,68vh)}
+.ex.sq{width:min(100%,440px)}
+.ex>img,.ex>.crop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex>.crop{background-repeat:no-repeat}
+.ov{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4%}
+.ov b{display:block;font-weight:900;letter-spacing:-.04em;line-height:1.12;white-space:pre-line}
+.ov small{display:block;font-weight:700;white-space:pre-line;line-height:1.35;margin-top:3%}
+.ov.paper b{color:#B3122E;font-size:7.2cqw}
+.ov.paper small{color:#5A1A28;font-size:3.6cqw}
+.ov.paper.big b{font-size:21cqw;line-height:.95}
+.ex.land .ov.paper b{font-size:5.6cqw}.ex.land .ov.paper small{font-size:2cqw}
+.band b.red{color:#C8203D}
+.band.top.light{background:linear-gradient(180deg,rgba(255,255,255,.9) 55%,rgba(255,255,255,0))}
+.band.bottom.dark{background:linear-gradient(0deg,rgba(10,12,30,.82) 40%,rgba(10,12,30,0));color:#fff;padding-top:12%}
+.band.bottom.navy{background:#1F2547;color:#fff;padding:6% 7% 9%}
+.band.bottom.navy small{color:#C9D0F0}
+.band.center{text-align:center;align-items:center}
+.band{position:absolute;left:0;right:0;padding:7% 7% 6%;display:flex;flex-direction:column;gap:2%}
+.band b{font-weight:900;letter-spacing:-.04em;line-height:1.12;white-space:pre-line;font-size:8.6cqw}
+.band small{font-weight:700;font-size:3.6cqw;opacity:.9;white-space:pre-line}
+.band.top{top:0;padding-top:15%}.band.bottom{bottom:0}
+.ex.land .band.top{padding-top:8%}
+.ex.port .band.top{padding-top:17%}
+.band.light{color:#16161C}
+.band.dark{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.band.top.dark{background:linear-gradient(180deg,rgba(15,5,10,.62),rgba(15,5,10,0))}
+.band.bottom.white{background:linear-gradient(0deg,rgba(255,255,255,.97) 62%,rgba(255,255,255,0));color:#16161C;padding-top:16%}
+.band.top.navy{background:#1F2547;color:#fff;padding:6% 7% 5%}
+.band.top.navy small{color:#C9D0F0}
+.band.left{top:0;bottom:0;right:auto;width:52%;justify-content:center;background:linear-gradient(90deg,rgba(18,22,48,.92) 55%,rgba(18,22,48,0));color:#fff;padding-left:6%}
+.band.left b{font-size:5.4cqw}.band.left small{font-size:2.2cqw}
+.band.center b{font-size:4.6cqw}.band.center small{font-size:2cqw}
+.ex.land .band.top.dark b,.ex.land .band.bottom b{font-size:4.6cqw}.ex.land .band small{font-size:2cqw}
+.bign{position:absolute;left:6%;bottom:9%;color:#fff;font-weight:900;letter-spacing:-.06em;line-height:.8;font-size:30cqw;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.bign i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:#FF6B6B;margin-left:.04em}
+.bignt{position:absolute;left:6%;top:9%;right:40%;color:#fff;font-weight:800;font-size:4.2cqw;line-height:1.25;white-space:pre-line;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.ex.sq .bign{font-size:40cqw}.ex.sq .bignt{font-size:6cqw;right:8%}
+.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,20,.72),rgba(10,10,20,.15) 60%)}
+.dim>*:not(img):not(.crop){z-index:2}
+.badge{position:absolute;z-index:4;left:10px;top:10px;background:rgba(255,255,255,.95);color:#16161C;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;line-height:1}
+.badge.r{left:auto;right:10px}
+.play{position:absolute;z-index:4;left:50%;top:50%;width:13cqw;height:13cqw;max-width:64px;max-height:64px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.play::after{content:"";border-left:2.6cqw solid #16161C;border-top:1.6cqw solid transparent;border-bottom:1.6cqw solid transparent;margin-left:.6cqw}
+.vbar{position:absolute;z-index:4;left:3%;right:3%;bottom:4%;display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.vbar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
+.vbar i::after{content:"";position:absolute;inset:0 72% 0 0;background:#fff}
+.rbar{position:absolute;z-index:4;right:4%;bottom:14%;display:flex;flex-direction:column;gap:16px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.rcap{position:absolute;z-index:4;left:5%;bottom:4%;right:22%;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ex.light-ui .rbar,.ex.light-ui .rcap{color:#16161C;filter:none;text-shadow:none}
+.dots{position:absolute;z-index:4;left:0;right:0;bottom:3%;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dots i:first-child{background:#fff;width:16px;border-radius:3px}
+.stamp{position:absolute;z-index:4;right:7%;top:8%;width:34cqw;height:34cqw;border:1.4cqw solid #D6233F;border-radius:50%;color:#D6233F;display:grid;place-items:center;font-weight:900;font-size:7.5cqw;line-height:1.05;text-align:center;background:rgba(255,255,255,.82);animation:stampin 4s infinite}
+@keyframes stampin{0%,30%{transform:scale(2.2) rotate(-24deg);opacity:0}38%{transform:scale(.92) rotate(-14deg);opacity:1}44%,92%{transform:scale(1) rotate(-14deg);opacity:1}100%{opacity:0}}
+.namep{position:absolute;z-index:3;left:16%;right:16%;bottom:12.5%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#16161C}
+.namep b{font-size:6cqw;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.namep small{font-size:3.2cqw;font-weight:700;color:#4b3e64}
+.noti{position:absolute;z-index:4;left:6%;right:6%;bottom:5%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3%;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:5cqw;padding:3.4% 4%;box-shadow:0 8px 24px rgba(20,20,40,.18);color:#16161C}
+.noti img{width:11cqw;height:11cqw;border-radius:3cqw;background:var(--pinks)}
+.noti small{display:block;font-size:3.2cqw;color:#6b6b78;font-weight:600}
+.noti b{display:block;font-size:4.6cqw;font-weight:800}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none;transform:rotate(-14deg)}.panel{animation:none}}
+.det{border:1px solid var(--line);border-radius:20px;padding:22px 24px 20px}
+.det .tag{font-size:13px;font-weight:700;color:var(--mute)}
+.det h3{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:6px 0 8px}
+.det .hk{font-size:15.5px;color:var(--body);margin:0 0 12px}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.spec span{background:var(--soft);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.fl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--body)}
+.fl li b{font-size:13.5px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qa4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.qa4 div{background:var(--soft);border-radius:12px;padding:11px 13px}
+.qa4 h5{margin:0 0 3px;font-size:12.5px;color:var(--mute);font-weight:700}
+.qa4 p,.qa4 ul{margin:0;font-size:14px;color:var(--body);line-height:1.5}
+.qa4 ul{padding-left:16px}
+.qa4 .w{grid-column:1/-1}
+.dbar{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.circ{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;font-weight:700;display:grid;place-items:center}
+.cv{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--body)}
+.cv .sw{display:flex;gap:4px}.cv .sw i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cv b{color:var(--ink)}
+
+/* 03 릴스 콘티 */
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sheet{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.sheet button{border:0;padding:0;background:#fff;display:block;width:100%}
+.sheet img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sheet figcaption{padding:12px 16px 14px;font-size:14px;color:var(--body)}
+.sheet figcaption b{display:block;color:var(--ink);font-size:15.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:var(--soft);border-radius:999px;padding:4px 10px 4px 6px}
+.legend i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.eps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
+.eps.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ep{margin:0}
+.ep button{border:0;padding:0;background:none;width:100%;display:block;border-radius:14px;overflow:hidden;position:relative}
+.ep .crop{aspect-ratio:9/16;background-repeat:no-repeat;width:100%}
+.ep .en{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.95);color:#16161C;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}
+.ep figcaption{padding:8px 2px 0;font-size:13.5px;color:var(--body);line-height:1.45}
+.ep figcaption b{display:block;color:var(--ink);font-size:13px}
+.sbfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sbfoot div{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:14px;color:var(--body)}
+.sbfoot h5{margin:0 0 3px;font-size:12.5px;color:var(--mute)}
+
+/* 04 갱신 */
+.flow5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flow5 div{border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative}
+.flow5 div b{display:block;font-size:15.5px;letter-spacing:-.02em}
+.flow5 div span{font-size:13px;color:var(--mute)}
+.flow5 div small{font-size:12px;font-weight:800;color:var(--ac);letter-spacing:.05em}
+.flow5 .hot{background:var(--ac);border-color:var(--ac);color:#fff}
+.flow5 .hot span,.flow5 .hot small{color:rgba(255,255,255,.85)}
+
+/* 05 문자나라 */
+.mz-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.hello{display:flex;gap:18px;align-items:center;background:linear-gradient(100deg,var(--pinks),var(--lav));border-radius:16px;padding:16px 22px}
+.hello quoka-face{flex:none}
+.hello b{font-size:17px;letter-spacing:-.02em}
+.hello p{margin:4px 0 0;font-size:14px;color:var(--body)}
+.how{background:var(--navy);color:#fff;border-radius:16px;padding:16px 22px}
+.how b{font-size:16px}
+.how ol{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.85)}
+.fills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.fills label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.fills input{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:14.5px;font-weight:500;color:var(--ink)}
+.fills input.on{border-color:var(--mint);background:var(--mints)}
+.fills label span{font-weight:500}
+.msgr{display:grid;grid-template-columns:270px minmax(0,1fr) 320px;gap:14px;align-items:start;margin-top:14px}
+.ml{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.ml-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--soft)}
+.ml-h b{font-size:14.5px}
+.ml-h small{font-size:12px;color:var(--mute)}
+.ml .seg{margin:10px 10px 4px;display:flex}
+.ml .seg button{flex:1;padding:7px 6px;font-size:13px}
+.ml-list{max-height:560px;overflow:auto;padding:4px 8px 10px}
+.ml-g{font-size:12px;font-weight:700;color:var(--mute);padding:10px 8px 4px;letter-spacing:.04em}
+.mi{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:1.5px solid transparent;background:none;text-align:left;padding:8px;border-radius:14px}
+.mi:hover{background:var(--soft)}
+.mi[aria-pressed="true"]{background:var(--lav);border-color:#C9BEF2}
+.mi .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.mi .av img{width:40px;height:40px}
+.mi .av.new{background:var(--pinks)}.mi .av.renew{background:var(--mints)}.mi .av.both{background:var(--lav)}
+.mi .tx{display:block;min-width:0}
+.mi b{display:block;font-size:14px;letter-spacing:-.01em;line-height:1.35}
+.mi small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:transparent}
+.mi .ck.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.mk{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px;margin-right:4px;vertical-align:1px;line-height:1.5}
+.mk.sms{background:var(--mints);color:var(--mint)}.mk.ann{background:var(--soft2);color:var(--body)}.mk.mail{background:var(--pinks);color:var(--pink)}
+.phone{background:var(--navy);border-radius:34px;padding:12px;color:#fff;box-shadow:0 16px 40px rgba(20,22,60,.25)}
+.ph-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px 10px;font-size:13px}
+.ph-h b{font-size:13.5px}
+.ph-h .by{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
+.ph-h .by.over{color:#FF9EAF;font-weight:800}
+.screen{background:#fff;color:#1b1b22;border-radius:22px;padding:14px 14px 18px;height:520px;overflow:auto}
+.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #eee;margin-bottom:12px}
+.chat-h .face{width:44px;height:44px;border-radius:50%;background:#FCE8F0;display:grid;place-items:center;flex:none}
+.chat-h b{display:block;font-size:14.5px}
+.chat-h small{display:block;font-size:12px;color:#8a8a96}
+.to{display:inline-block;background:#EEEAFB;color:#5B49B8;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.bubble{background:#F2F2F6;border-radius:4px 18px 18px 18px;padding:12px 14px;font-size:15px;line-height:1.72;white-space:pre-wrap;word-break:break-all}
+.bubble mark{border-radius:4px;padding:0 2px;color:inherit}
+.bubble mark.ph{background:#FFD9E3}
+.bubble mark.fv{background:#CFF1E4}
+.bubble mark.tr{background:#E6E0FB}
+.screen textarea{width:100%;height:100%;min-height:440px;border:2px solid #C9BEF2;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7;resize:none;background:#fff;color:#1b1b22}
+.ph-f{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 8px;font-size:12.5px;color:rgba(255,255,255,.78)}
+.ph-f b{color:#fff}
+.ph-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px 2px}
+.ph-btn button,.ph-btn a{height:46px;border-radius:14px;border:0;background:var(--navy2);color:#fff;font-weight:800;font-size:14.5px;display:grid;place-items:center;text-decoration:none}
+.ph-btn .go{background:#fff;color:var(--navy)}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .box{padding:16px 18px}
+.side h4{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.side p{margin:0;font-size:14px;color:var(--body)}
+.kv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;font-size:13.5px;margin-top:6px}
+.kv dt{color:var(--mute);font-weight:700}.kv dd{margin:0;color:var(--body)}
+.sw2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;font-size:14.5px}
+.switch{position:relative;width:52px;height:30px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--soft2);transition:background .15s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+i{background:var(--mint)}
+.switch input:checked+i::after{transform:translateX(22px)}
+.switch input:focus-visible+i{outline:3px solid var(--focus);outline-offset:2px}
+.mailp{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--body);margin:8px 0 10px;max-height:150px;overflow:auto;white-space:pre-wrap}
+.mailp b{display:block;color:var(--ink);margin-bottom:4px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+
+/* 06 신청서 */
+.travel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.travel img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.travel>div{padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.travel h3{margin:0;font-size:23px;letter-spacing:-.03em;line-height:1.3}
+.travel p{margin:0;color:var(--body);font-size:15px}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.form{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--bg)}
+.form h4{margin:0;font-size:18px;letter-spacing:-.02em}
+.form .where{font-size:13px;color:var(--mute);margin:2px 0 14px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:13.5px;font-weight:700}
+.f>span small{font-weight:500;color:var(--mute);margin-left:4px}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=date],.f select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-weight:500;font-size:15px}
+.f input[readonly]{background:var(--soft);color:var(--mute)}
+.f .hint{font-weight:500;font-size:12.5px;color:var(--mute)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.opt input{accent-color:var(--ac)}
+.mailopt{border:1.5px dashed #C9BEF2;background:var(--lav);border-radius:16px;padding:14px 14px 12px;margin:6px 0 12px;position:relative}
+.mailopt .row1{display:flex;gap:12px;align-items:flex-start}
+.mailopt .row1 quoka-face{flex:none}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:800;cursor:pointer}
+.cb input{width:20px;height:20px;margin-top:2px;accent-color:#6A55D6;flex:none}
+.cb small{display:block;font-size:12.5px;font-weight:500;color:var(--body);margin-top:2px}
+.reveal{margin-top:10px;display:grid;gap:10px}
+.reveal .f{margin:0}
+.err{color:var(--ac);font-weight:600;font-size:12.5px;min-height:1em}
+.ok{color:var(--mint);font-weight:700;font-size:12.5px}
+.agree{font-size:13px;color:var(--body);background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.agree summary{cursor:pointer;font-weight:700}
+.agree table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.agree td,.agree th{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.agree th{color:var(--mute);width:64px}
+.paste{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg);resize:vertical}
+.elist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.elist span{font-size:12.5px;background:var(--mints);color:var(--mint);border-radius:999px;padding:3px 10px;font-weight:600}
+.elist span.bad{background:var(--acs);color:var(--ac)}
+pre.spec2{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;font:13.5px/1.6 'Pretendard',sans-serif;margin:8px 0 10px;max-height:260px;overflow:auto}
+
+.joinhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;height:min(82vh,900px);background:#fff;box-shadow:0 10px 30px rgba(20,10,20,.08);transition:max-width .25s}
+.frame.m{max-width:410px;margin:0 auto}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+/* 07 리서치 */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.notes .box p{margin:6px 0 0;font-size:14px;color:var(--body)}
+.notes .box em{display:block;font-style:normal;font-size:13px;color:var(--ac);margin-top:8px;font-weight:600}
+.src{margin-top:16px;font-size:13.5px;color:var(--body);line-height:1.8}
+.src a{font-weight:600}
+
+footer{max-width:1248px;margin:8px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh}
+dialog#lb::backdrop{background:rgba(10,8,14,.82)}
+dialog#lb img{max-width:min(1400px,96vw);max-height:88vh;border-radius:12px}
+dialog#lb p{color:#fff;text-align:center;font-size:14px;margin:8px 0 0}
+dialog#lb button{position:fixed;right:18px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;font-weight:700}
+
+@media (max-width:1100px){
+ .hero-pair{height:140px;opacity:.95}
+ .hero p{max-width:calc(100% - 200px)}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .msgr{grid-template-columns:250px minmax(0,1fr)}
+ .msgr .side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+ .hero-in{padding-top:28px}
+ .hero p{font-size:15.5px;max-width:none}
+ .hero-pair{display:none}
+ .stats,.stats.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pick4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage,.dir,.mz-top,.travel,.forms,.sheets{grid-template-columns:1fr}
+ .exbox{position:static}
+ .ex.port{height:min(520px,72vh)}
+ .msgr{grid-template-columns:1fr}
+ .msgr .side{display:flex}
+ .ml-list{max-height:none;display:flex;gap:6px;overflow-x:auto;padding:4px 8px 10px}
+ .ml-g{display:none}
+ .mi{grid-template-columns:36px minmax(0,1fr);min-width:200px;border-color:var(--line)}
+ .mi .ck{display:none}
+ .screen{height:auto;max-height:70vh}
+ .flow5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rules,.todo,.sbfoot{grid-template-columns:1fr}
+ .cv{grid-template-columns:1fr}
+ .tl{grid-auto-flow:row;grid-auto-columns:auto}
+ .tl li{padding:0 0 12px 24px}
+ .tl li::before{left:5px;right:auto;top:14px;bottom:0;width:2px;height:auto}
+ .tl li::after{top:4px}
+}
+@media (max-width:560px){
+ .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .hero-in{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .pick4{grid-template-columns:1fr 1fr}
+ .pc{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}
+ .pc img{width:44px;height:44px;border-radius:10px}
+ .pc b{font-size:14px}.pc small{display:none}.pc em{left:4px;right:auto;top:4px;font-size:10px;padding:1px 6px}.bar2 p{display:none}
+ .eps,.eps.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fills,.two2,.qa4{grid-template-columns:1fr}
+ .acc>summary{padding:15px 14px;gap:10px}
+ .acc .tt{font-size:16px}
+ .acc-b{padding:2px 14px 16px}
+ .pill{display:none}
+ .det{padding:18px 16px}
+ .det h3{font-size:22px}
+ .seg button{padding:7px 12px;font-size:13.5px}
+}
+</style>
+
+<header class="hero">
+ <div class="hero-in">
+  <img class="hero-pair" src="img/pair.webp" alt="" aria-hidden="true">
+  <div class="eyebrow">Q.U.O.K.A <span>2027 · MEMBERSHIP · 모집 기획 보드</span></div>
+  <h1>붉은 양처럼, <em>함께 타오를 2027</em></h1>
+  <p>신규 모집은 <b>12. 13.(일)–12. 31.(목)</b>, 기존 회원 갱신도 <b>12. 31.</b>까지. 연회비 <b>15만 원</b>, 총회 <b>1. 23.(토)</b>. 정한 방향은 <b>A 붉은 양 × D 어떤 쿼카</b>, 바로 붙여 넣을 공지·문자는 <b id="hCount">14개</b>예요.</p>
+ </div>
+ <div class="tabband"><div class="tabband-in"><nav class="tabs" role="tablist" aria-label="보드 목차" id="tabs"></nav></div></div>
+</header>
+
+<main class="wrap" id="main">
+ <!-- 01 한눈에 -->
+ <section class="panel" id="p-home" role="tabpanel" aria-labelledby="t-home">
+  <div class="stats">
+   <div class="stat"><small>신규 회원 모집</small><b>12.13<i>~</i>31</b><span>전국 초등 선생님 · 신청서</span></div>
+   <div class="stat"><small>기존 회원 갱신</small><b>~12.31</b><span>모여라, 쿼카 캘린더에서</span></div>
+   <div class="stat"><small>연회비</small><b class="k">15<i>만 원</i></b><span>납입 1. 4.(월)–1. 15.(금)</span></div>
+   <div class="stat"><small>2027 총회</small><b class="k">1.23<i>(토)</i></b><span>불참 시 위임장</span></div>
+   <div class="stat"><small>기획안</small><b class="k">20<i>+ 갱신 4</i></b><span>4안 × 5형식 · 예시 이미지</span></div>
+   <div class="stat"><small>공지·문자</small><b id="sMsg">14<i>개</i></b><span id="sMsgS">보냄 0</span></div>
+  </div>
+
+  <details class="acc" open>
+   <summary><span class="no">01</span><span class="tt">정한 방향 · A×D</span><span class="pill">붉은 양 무대 × 어떤 쿼카?</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="dir">
+    <div id="dirEx"></div>
+    <div>
+     <p class="h3">붉은 양 무대에서 "나는 어떤 쿼카?"</p>
+     <p class="lead">A안의 흰 족자와 쿼카·붉은 양으로 첫인상을 잡고, D안의 1분 테스트로 각자 분과를 찾게 해요. 2026 성과는 숫자로 크게.</p>
+     <ul>
+      <li><b>모집 페이지</b>양털→크림슨 첫 화면 · 우리 사진 · 성과 열 가지 · 쿼카 카드 테스트</li>
+      <li><b>영상·GIF</b>A 춤추는 쿼카·붉은 양 + D 쿼카 슬롯</li>
+      <li><b>카드뉴스</b>A 족자 카드에 D 흐름도 한 장 + 성과 숫자</li>
+      <li><b>블로그</b>D 분과 찾기 글에 2026 성과 열 가지</li>
+      <li><b>릴스</b>D 탭 게임·분과의 하루 + A 운세 시즌 훅</li>
+     </ul>
+     <div class="row" style="margin-top:14px"><button class="btn p" data-goto="new">신규 기획 보기</button><button class="btn" data-goto="join">08 모집 페이지 보기</button><button class="btn" data-goto="reels">릴스 콘티</button></div>
+    </div>
+   </div></div>
+  </details>
+
+  <details class="acc">
+   <summary><span class="no">02</span><span class="tt">보내는 날짜</span><span class="pill">12. 8. 티저 → 1. 23. 총회</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b tlwrap"><div><h4>신규 회원 모집</h4><ol class="tl" id="tlNew"></ol></div><div><h4>기존 회원 갱신</h4><ol class="tl" id="tlRenew"></ol></div></div>
+  </details>
+
+  <details class="acc">
+   <summary><span class="no">03</span><span class="tt">해외여행 선생님은 이메일로도</span><span class="pill">신청서에 체크 칸</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="dir">
+    <div><p class="lead">모집·갱신·1월 입회 안내는 모두 <b>문자</b>로 보내요. 해외여행이 예정된 선생님은 문자함을 꼭 확인해 달라고 매번 알리고, 신청서와 갱신 신청에 <b>"이메일로도 안내해 주세요"</b> 체크 칸과 이메일 주소 칸을 둬요. 체크한 분께는 같은 날, 같은 내용을 이메일로도 보내요.</p>
+     <div class="row" style="margin-top:12px"><button class="btn p" data-goto="form">신청서 문항 보기</button><button class="btn" data-goto="msg">이메일 버전 문구</button></div></div>
+    <div class="chips" style="align-content:flex-start"><span class="chip">신규 신청서 · 갱신 신청 둘 다</span><span class="chip">체크하면 이메일 칸이 열림</span><span class="chip">해외 기간(선택)</span><span class="chip">공지마다 한 줄 안내</span><span class="chip">문자 보낸 날 이메일도 BCC로</span><span class="chip">이메일 수집 동의 따로</span></div>
+   </div></div>
+  </details>
+
+  <details class="acc">
+   <summary><span class="no">04</span><span class="tt">모든 홍보물에 지킬 것</span><span class="pill">6가지</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="rules">
+    <div class="rule">'경기도' 쓰지 않기<small>전국 초등 선생님으로</small></div>
+    <div class="rule">공식 Q.U.O.K.A 로고<small>동그란 코인 로고는 쓰지 않아요</small></div>
+    <div class="rule">흰 바탕 · 누런 톤 없이<small>크림슨 · 남색 · 먹색</small></div>
+    <div class="rule">회비는 농담 없이 담백하게<small>15만 원 · 1. 4.–1. 15.</small></div>
+    <div class="rule">우리 사진을 넉넉하게<small>스쿱마켓 사진 기록 · 학생 얼굴 사진만 빼기</small></div>
+    <div class="rule">숫자에는 출처 한 줄<small>"모여라, 쿼카 캘린더 기록 기준"</small></div>
+   </div></div>
+  </details>
+
+  <details class="acc">
+   <summary><span class="no">05</span><span class="tt">정해야 할 것</span><span class="pill" id="todoPill">0 / 10</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><ul class="todo" id="todo"></ul><p class="note">체크는 이 브라우저에만 남아요.</p></div>
+  </details>
+ </section>
+
+ <!-- 02 신규 기획 -->
+ <section class="panel" id="p-new" role="tabpanel" aria-labelledby="t-new" hidden>
+  <div class="pick4" id="pickV" role="group" aria-label="기획안 고르기"></div>
+  <div class="bar2"><div class="seg" id="pickF" role="group" aria-label="형식 고르기"></div><p>← → 키로 형식을 넘겨요</p></div>
+  <div class="cv" id="cvLine"></div>
+  <div class="stage" id="stageNew"></div>
+ </section>
+
+ <!-- 03 릴스 콘티 -->
+ <section class="panel" id="p-reels" role="tabpanel" aria-labelledby="t-reels" hidden>
+  <details class="acc" open style="margin-top:0">
+   <summary><span class="no">01</span><span class="tt">캐릭터 시트</span><span class="pill">주인공 둘 · 다섯 쿼카</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="sheets">
+    <figure class="sheet"><button data-lb="img/sheet-main.webp" data-cap="캐릭터 시트 · 양 옷 입은 쿼카와 붉은 양"><img src="img/sheet-main.webp" alt="양 옷을 입은 쿼카와 붉은 양의 앞·옆·뒤 모습과 표정 여섯 가지" loading="lazy"></button>
+     <figcaption><b>주인공 둘 · 앞 · 옆 · 뒤 + 표정 여섯</b>모든 릴스·영상의 기준. 양 옷 입은 쿼카(두목쿼카 대신)와 붉은 양(2027 정미년).<div class="legend"><span><i style="background:#D38F53"></i>쿼카 털</span><span><i style="background:#F4F1EE"></i>양털 옷</span><span><i style="background:#D9262F"></i>붉은 양</span><span><i style="background:#9B6A43"></i>뿔</span></div></figcaption></figure>
+    <figure class="sheet"><button data-lb="img/sheet-five.webp" data-cap="캐릭터 시트 · 다섯 쿼카 유형"><img src="img/sheet-five.webp" alt="소품이 다른 다섯 쿼카 유형" loading="lazy"></button>
+     <figcaption><b>다섯 쿼카 · D안 유형 = 분과</b>마음 통역사(AI 사회정서) · 만능 탐험가(AI RAS) · 스토리 PD(AI 콘텐츠 제작) · 말로 짓는 개발자(AI 바이브코딩) · 로봇 조련사(피지컬AI)<div class="legend"><span><i style="background:#F08DAE"></i>하트 목도리</span><span><i style="background:#74D3BA"></i>탐험 모자</span><span><i style="background:#6E1A2F"></i>베레모</span><span><i style="background:#1F3460"></i>후드</span><span><i style="background:#3E3A39"></i>고글·로봇</span></div></figcaption></figure>
+   </div></div>
+  </details>
+  <div class="box" style="margin-top:12px">
+   <div class="bar2" style="margin:0"><div><p class="h3" id="sbTitle">릴스 콘티</p><p class="sub" style="margin:0" id="sbSub"></p></div><div class="seg" id="pickSB" role="group" aria-label="릴스 시리즈 고르기"></div></div>
+   <div class="eps" id="eps"></div>
+   <div class="sbfoot" id="sbFoot"></div>
+   <div class="row" style="margin-top:12px"><button class="btn o s" id="sbWhole">콘티 한 장 크게 보기</button><button class="btn o s" id="sbCopy">콘티 글로 복사</button></div>
+  </div>
+ </section>
+
+ <!-- 04 갱신 -->
+ <section class="panel" id="p-renew" role="tabpanel" aria-labelledby="t-renew" hidden>
+  <div class="flow5">
+   <div><small>01</small><b>갱신 신청</b><span>모여라, 쿼카 캘린더</span></div>
+   <div class="hot"><small>02</small><b>12. 31.(목) 마감</b><span>신규 모집이 끝나기 전까지</span></div>
+   <div><small>03</small><b>1월 초 문자 (+이메일)</b><span>오픈카톡 · 회비 안내 · 가입 코드</span></div>
+   <div><small>04</small><b>회비 납입</b><span>1. 4.(월) – 1. 15.(금)</span></div>
+   <div><small>05</small><b>총회</b><span>1. 23.(토)</span></div>
+  </div>
+  <div class="pick4" id="pickR" role="group" aria-label="갱신안 고르기" style="margin-top:14px"></div>
+  <div class="stage" id="stageRenew"></div>
+ </section>
+
+ <!-- 05 문자나라 -->
+ <section class="panel" id="p-msg" role="tabpanel" aria-labelledby="t-msg" hidden>
+  <div class="mz-top">
+   <div class="hello"><quoka-face id="mzFace" live follow expression="smile" accessory="headphones:pink" size="76" sleep-after="60" label="문자나라 쿼카"></quoka-face><div><b>공지·문자, 하나씩 골라 보내요</b><p>왼쪽에서 고르면 휴대폰에 그대로 떠요. 【 】 빈칸은 위에서 한 번만 채우면 모든 글에 들어가요. 문자는 이메일 버전도 함께 있어요.</p></div></div>
+   <div class="how"><b>보내는 법</b><ol><li>빈칸 채우기 → 글 고르기</li><li>문자는 "복사하고 문자나라 열기", 공지는 "복사하기"</li><li>이메일 체크한 선생님께는 오른쪽 이메일 버전을 숨은참조로</li><li>보낸 글은 "보냄"으로 표시</li></ol></div>
+  </div>
+  <details class="acc">
+   <summary><span class="no">01</span><span class="tt">빈칸 한 번에 채우기</span><span class="pill" id="fillPill">0 / 0</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="fills" id="fills"></div><p class="note">채운 값은 이 브라우저에만 남아요. 【이름】은 문자나라의 이름 넣기 기능을 쓸 거면 비워 두세요. 계좌는 공개 채널(블로그·인스타) 글에는 넣지 않아요.</p></div>
+  </details>
+  <div class="msgr">
+   <div class="ml"><div class="ml-h"><b>보낼 글</b><small>누르면 휴대폰에 떠요</small></div><div class="seg" id="mFilter" role="group" aria-label="보낼 대상"></div><div class="ml-list" id="mList"></div></div>
+   <div class="phone" id="phone"></div>
+   <div class="side" id="mSide"></div>
+  </div>
+ </section>
+
+ <!-- 06 신청서 -->
+ <section class="panel" id="p-form" role="tabpanel" aria-labelledby="t-form" hidden>
+  <div class="travel"><img src="img/msg-hero.webp" alt="휴대폰과 편지를 든 쿼카, 여행 가방을 끄는 붉은 양" loading="lazy"><div><h3>문자는 계속 가요.<br>해외에 계시면 이메일로도 받으세요</h3><p>모집·갱신 안내와 1월 입회 안내(오픈카톡 · 회비 · 가입 코드)는 모두 문자로 보내요. 해외여행이 예정된 선생님은 문자함을 꼭 확인해 주시고, 신청할 때 <b>"이메일로도 안내해 주세요"</b>에 체크한 뒤 안내 받을 이메일 주소를 적어 주세요.</p><div class="row"><button class="btn s o" data-copy-line="1">공지에 넣을 한 줄 복사</button></div></div></div>
+  <div class="forms">
+   <form class="form" id="fNew" novalidate><h4>신규 회원 신청서</h4><p class="where">구글 폼 또는 신청 페이지 · 견본이라 보내지지 않아요</p></form>
+   <form class="form" id="fRenew" novalidate><h4>2027 회원 갱신 신청</h4><p class="where">모여라, 쿼카 캘린더 · 로그인한 회원 · 견본</p></form>
+  </div>
+  <details class="acc">
+   <summary><span class="no">01</span><span class="tt">문항 그대로 복사</span><span class="pill">구글 폼 · 캘린더 개발용</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="forms" style="margin-top:0">
+    <div><p class="h3">신규 신청서 문항</p><pre class="spec2" id="specNew"></pre><button class="btn s" data-copy-pre="specNew">문항 복사</button></div>
+    <div><p class="h3">캘린더 갱신 신청 · 개발 메모</p><pre class="spec2" id="specRenew"></pre><button class="btn s" data-copy-pre="specRenew">메모 복사</button></div>
+   </div></div>
+  </details>
+  <details class="acc">
+   <summary><span class="no">02</span><span class="tt">이메일 받을 선생님 명단 정리</span><span class="pill" id="ePill">0명</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><p class="sub">신청 응답 시트에서 "이메일로도 안내해 주세요"를 체크한 줄만 골라 그대로 붙여 넣으세요. 이메일만 골라 겹치는 것을 빼고, 숨은참조(BCC)에 바로 붙일 수 있게 쉼표로 이어 줘요. 이 칸의 내용은 어디에도 저장하지 않아요.</p>
+    <textarea class="paste" id="ePaste" placeholder="예) 햇살쌤, 010-0000-0000, sunny@school.kr, 1. 2.–1. 20. 해외"></textarea>
+    <div class="elist" id="eList"></div>
+    <div class="row" style="margin-top:10px"><button class="btn p s" id="eCopy" disabled>숨은참조로 복사</button><button class="btn s o" id="eClear">비우기</button></div></div>
+  </details>
+  <details class="acc">
+   <summary><span class="no">03</span><span class="tt">이메일 안내, 이렇게 보내요</span><span class="pill">문자와 같은 날</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+   <div class="acc-b"><div class="rules">
+    <div class="rule">문자 보낸 날, 같은 내용으로<small>문자나라 탭의 글마다 이메일 버전이 있어요</small></div>
+    <div class="rule">받는 사람은 숨은참조(BCC)<small>서로의 주소가 보이지 않게</small></div>
+    <div class="rule">제목 앞에 [쿼카연구회]<small>스팸함으로 가지 않게 보내는 주소는 하나로</small></div>
+    <div class="rule">1월 2–3일 입회 안내가 핵심<small>오픈카톡 · 회비 계좌 · 가입 코드</small></div>
+    <div class="rule">회비 마감 하루 전도 이메일로<small>해외에선 문자를 놓치기 쉬워요</small></div>
+    <div class="rule">2027. 2. 28. 뒤 이메일 지우기(제안)<small>동의서에 적은 기간과 맞추기</small></div>
+   </div></div>
+  </details>
+ </section>
+
+ <!-- 07 리서치 -->
+ <section class="panel" id="p-research" role="tabpanel" aria-labelledby="t-research" hidden>
+  <div class="notes" id="notes"></div>
+  <p class="src">출처 · <a href="https://gogumafarm.kr/?p=57649" target="_blank" rel="noopener">고구마팜, 인기 릴스 240개로 읽는 트렌드 (2026. 11. 18.)</a> · <a href="https://www.etnews.com/20251117000288" target="_blank" rel="noopener">전자신문, 숏폼 마케팅 트렌드 (2025. 11. 17.)</a> · <a href="https://1point.kr/blog/insights/2026-reels-algorithm-guide/" target="_blank" rel="noopener">1point, 2026 릴스 조회수 점검</a> · <a href="https://k-calc.com/fortune/year/2027" target="_blank" rel="noopener">k-calc, 2027 정미년</a> · 모여라, 쿼카 캘린더 운영 관리 › 참여 통계 (2026. 12. 1. 확인)</p>
+  <p class="note">예시 이미지는 힉스필드(GPT Image 2.6)로 캐릭터 그림을 기준 삼아 뽑았고, 글씨는 그림 위에 실제 문구로 얹었어요. 실제 판은 미리캔버스·모션랩에서 만들어요.</p>
+ </section>
+
+ <!-- 08 신규 모집 페이지 -->
+ <section class="panel" id="p-join" role="tabpanel" aria-labelledby="t-join" hidden>
+  <div class="joinhead"><div><p class="h3">2027 쿼카 신규 모집 페이지</p><p class="sub" style="margin:0">A×D로 만든 신청 안내 페이지예요. 뽀얀 양털에서 크림슨으로 넘어가는 첫 화면, 스쿱마켓 사진으로 채운 2026 성과와 사진 띠, 1분 쿼카 카드 테스트, 날짜 따라 바뀌는 신청 버튼까지.</p></div>
+   <div class="row"><div class="seg" id="jView" role="group" aria-label="미리보기 크기"><button aria-pressed="true" data-jv="pc">데스크톱</button><button aria-pressed="false" data-jv="m">휴대폰</button></div><a class="btn p" href="join/index.html" target="_blank" rel="noopener">새 창으로 크게 보기</a></div></div>
+  <div class="frame" id="jFrame"><iframe id="jIframe" data-src="join/index.html" title="2027 쿼카 신규 모집 페이지 미리보기"></iframe></div>
+  <p class="note">신청서 주소가 정해지면 페이지 안 APPLY_URL에 넣어요. 12. 13. 0시가 되면 버튼이 "신청하기"로 바뀌어요. 해외여행 선생님 이메일 안내는 신청 안내와 자주 묻는 질문에 들어 있어요.</p>
+ </section>
+</main>
+<footer><span>#2027쿼카 · #붉은양처럼 · #함께타오를선생님</span><span>AI융합교육 교사연구회 Q.U.O.K.A · 2027 모집 기획 보드</span></footer>
+
+<dialog id="lb" aria-label="크게 보기"><button type="button" aria-label="닫기" id="lbX">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script src="quoka-face.js"></script>
+<script src="quoka-kit.js"></script>
+<script>
+{
+const V={
+A:{name:'붉은 양의 해',type:'시즌·마스코트형',color:'#E0545E',line:'2027 정미년, 붉은 양처럼 함께 타오를 선생님',sw:['#E0545E','#ffffff','#4A3B36'],good:'첫인상과 통일감. 운영진 모집 포스터(족자·붉은 양)와 같은 그림이라 이어서 기억돼요.',risk:'귀여움만 남고 정보가 묻힐 수 있어요 → 정보는 카드뉴스 7번 장에 몰기.'},
+B:{name:'쿼카 2027 공채',type:'B급 위트형',color:'#1F3460',line:'경력 무관, 열정 우대. 채용 공고 틀로 정보를 웃기게 정리',sw:['#1F3460','#ffffff','#E0545E'],good:'웃음으로 퍼지기. 자격·절차·일정이 공고 틀에 저절로 정리돼요.',risk:'연봉·복지 같은 돈 농담은 오해 → 회비는 농담 없이.'},
+C:{name:'53번의 만남',type:'기록·다큐형',color:'#111111',line:'2026년, 우리는 53번 만났어요. 54번째는 1월 23일',sw:['#111111','#ffffff','#E0545E'],good:'믿음과 검색. 실제 기록과 목소리가 "진짜 하는 곳"을 보여 줘요.',risk:'인터뷰 섭외·동의에 시간이 들어요.'},
+D:{name:'나는 어떤 쿼카?',type:'참여·테스트형',color:'#2E7D5B',line:'1분 테스트로 찾는 나의 2027 분과',sw:['#E0545E','#2E7D5B','#6E1A2F','#1F3460','#3E3A39'],good:'공유와 참여. 결과 카드를 친구에게 보내며 저절로 퍼져요.',risk:'테스트 페이지를 하나 만들어야 해요 (Claude가 반나절).'}
+};
+const F={video:{k:'영상',ar:'16/9'},gif:{k:'GIF',ar:'1/1'},blog:{k:'블로그',ar:'3/4'},card:{k:'카드뉴스',ar:'4/5'},reels:{k:'릴스 시리즈',ar:'9/14'}};
+const P=[
+{v:'A',f:'video',tt:'정미년',title:'족자가 열리면, 2027이 시작돼요',hook:'40초 메인 모집 영상. 족자가 촤라락 펼쳐지고 쿼카와 붉은 양이 춤추며 2027을 열어요.',spec:['16:9 1920×1080','9:16 1080×1920','40초','자막 필수'],
+flow:[['0–4초','족자 걸이가 떨어지고 촤라락 → "2027 정미년, 붉은 양의 해"'],['4–10초','쿼카·붉은 양 춤(11.30에 뽑아 둔 힉스필드 클립) + "붉은 양처럼 함께 타오를 선생님을 찾아요"'],['10–20초','다섯 폭 족자가 차례로: AI 사회정서 · AI RAS · AI 콘텐츠 제작 · AI 바이브코딩 · 피지컬AI'],['20–27초','2026 기록 카운트업: 함께한 일정 53 · 연수·워크숍 16 · 공개행사 13'],['27–33초','지도 위 쿼카 도장: 시흥·부천·안산·평택 + "우리 동네에도 열 수 있어요"'],['33–40초','12.13–12.31 · 연회비 15만 원(1.4–1.15) · 총회 1.23(토) → 신청']],
+make:['모션랩 hanging-scroll(오프닝) · card-fan(다섯 폭) · count-up(숫자) · sf-stamp-badge(지역 도장) · cn-deadline(마감)','힉스필드 0크레딧: 이미 뽑은 춤 클립 재사용','BGM은 저작권 없는 국악 퓨전·캐럴 계열'],
+when:'12. 13.(일) 오픈 날, 유튜브·인스타·단톡방 동시',why:'2027이 정미년(붉은 양의 해)이라 연말연초 띠 이야기와 자연스럽게 묶이고, 운영진 모집 포스터와 같은 그림이라 "아, 그 쿼카" 하고 이어 봐요.',check:'숫자 아래 "모여라, 쿼카 캘린더 기록 기준" 한 줄.'},
+{v:'A',f:'gif',tt:'촤라락',title:'반쯤 열린 족자',hook:'족자가 열리다 멈칫 → 다시 촤라락 → "2027 신규 회원 모집 12.13–12.31". 6초 루프.',spec:['1:1 1080','A4 1240×1754','6초 루프','고화질 + 가벼운 판'],
+flow:[['0–1.5초','족자 걸이가 떨어지고 반쯤 열리다 멈칫'],['1.5–3초','아래 막대 촤라락 + "2027 신규 회원 모집"'],['3–5초','쿼카·붉은 양 통통 + "12.13–12.31" 도장 꾹'],['5–6초','하얗게 닫히며 처음으로']],
+make:['11.30 운영진 모집 A4 GIF 틀 그대로, 문구·날짜만 교체 → 반나절','티저 판(12.8): 족자가 끝까지 안 열리고 "12.13 공개"'],
+when:'12. 8.(화) 티저 → 12. 13.(일) 본편 → 12. 29.(화) "D-2" 판',why:'같은 틀을 세 번 써서 시리즈처럼 기억되게.',check:'단톡방은 큰 GIF가 자동 재생이 안 될 수 있어 가벼운 판을 같이.'},
+{v:'A',f:'blog',tt:'타오를',title:'붉은 양처럼 타오를 선생님을 찾아요',hook:'네이버 블로그 정식 모집 글. 검색으로 들어온 선생님이 한 번에 결정할 수 있게.',spec:['2,500자 안팎','사진 8–10장(얼굴 처리)','표 1개','GIF 1개'],
+flow:[['제목','2027 AI융합교육 교사연구회 쿼카 신규 회원 모집 | 붉은 양처럼 함께 타오를 선생님을 찾아요'],['인사','두목쿼카 인사 + 왜 붉은 양인지 (2027 정미년)'],['2026 쿼카','대표 장면 4개: JUST VUILD IT, 페스타 스쿱마켓 부스, T셀파×브루 AI 영상 워크숍, 클리포 서·논술형 평가 연수'],['분과','다섯 분과를 한 문단씩 + 대표 활동'],['지역','시흥·부천·안산·평택 + 직접 열 수 있다는 점'],['방식','하고 싶은 만큼. 회원방은 조용히 있어도 괜찮은 방'],['안내 표','대상 · 기간 · 회비 · 납입 · 총회 · 신청'],['FAQ','AI 처음이어도 되나요? / 우리 지역에서도 되나요? / 회비는 언제 내요?'],['마무리','신청 링크 + GIF']],
+make:['dumok-blog 스킬로 두목쿼카 말투 초안','사진은 얼굴 흐리게 처리 후'],
+when:'12. 13.(일) 오픈 날',why:'검색어: 초등 교사연구회 모집, AI융합교육 연구회, 2027 교사 연구회.',check:'"우리 지역에서도 되나요?" 답은 "네, 전국 어디서나. 지역연구회도 직접 열 수 있어요".'},
+{v:'A',f:'card',tt:'회원모집',title:'족자 카드뉴스 8장',hook:'11월에 만든 미리캔버스 족자 카드뉴스를 2027 신규 모집 판으로 다시 다듬어요.',spec:['4:5 1080×1350','8장','미리캔버스'],
+flow:[['1','표지: "붉은 양처럼 타오를 선생님, 찾아요!" + 쿼카·붉은 양'],['2','쿼카는? AI융합교육을 함께 연구하는 전국 초등 선생님 모임'],['3','2026 기록: 함께한 일정 53 (연수·워크숍 16 · 공개행사 13 · 정기모임 11)'],['4','2027 다섯 분과'],['5','지역연구회: 우리 동네에도'],['6','이렇게 함께해요: 하고 싶은 만큼'],['7','모집 안내: 12.13–12.31 · 15만 원 · 1.4–1.15 · 총회 1.23(토)'],['8','신청 방법 + "저장하고 주변 선생님께 보내 주세요"']],
+make:['미리캔버스 기존 디자인(병오년 족자 템플릿) 복제 → 문구 교체','움직이는 판: 모션랩 cn-recruit · cn-three-stats · cn-follow'],
+when:'12. 13.(일) 오픈',why:'이미 마음에 들었던 디자인이라 고치기만 하면 돼서 빨라요.',check:'11월 판의 기간(12.12–12.30)과 지역 표기를 12.13–12.31·전국으로 꼭 교체. 8개·13건·6곳 숫자는 근거 다시 확인.'},
+{v:'A',f:'reels',n:5,tt:'쿼카운세',title:'정미년 쿼카 운세 시리즈',hook:'띠별 운세 틀을 빌려 분과를 소개하는 5편. 연말연초에만 통하는 시즌 훅.',spec:['9:16','편당 12–18초','자막 크게','트라이얼 릴스로 먼저'],
+flow:[['EP1 12.13','"붉은 양이 쿼카를 찾아왔다" 쿼카·붉은 양 춤 + 모집 오픈'],['EP2 12.16','"2027 정미년 쿼카 운세" 분과별 운세 카드: "사회정서 쿼카: 아이 마음 읽는 운 활짝"'],['EP3 12.19','"올해 쿼카가 간 곳" 2026 행사 사진 1초 컷 몽타주'],['EP4 12.23','"우리 동네 쿼카 찾기" 지역연구회 지도'],['EP5 12.29','"붉은 양이 기다려요 D-2" 카운트다운']],
+make:['모션랩 deck-peel(운세 카드) · sf-sparkle · sf-count-ring','힉스필드: EP1은 기존 춤 클립 재사용, 콘티·캐릭터 시트는 03 탭'],
+when:'12. 13 · 16 · 19 · 23 · 29',why:'운세·띠 콘텐츠는 연말연초에 저장·공유가 잘 되는 소재. 10월 인기 릴스 1위도 AI로 만든 동물 춤.',check:'운세는 웃자고 하는 말투로만.'},
+
+{v:'B',f:'video',tt:'채용 설명회',title:'쿼카 인사팀 채용 설명회',hook:'60초 회사 설명회 패러디. 인사팀장 쿼카가 "2027 공채"를 아주 진지하게 브리핑.',spec:['16:9 + 9:16','60초','발표 화면 + 캐릭터'],
+flow:[['0–5초','"쿼카 인사팀입니다" 사내 방송 오프닝'],['5–15초','모집 부서 5곳: AI 사회정서팀 · AI RAS팀 · AI 콘텐츠 제작팀 · AI 바이브코딩팀 · 피지컬AI팀'],['15–25초','근무지: 전국 (지역연구회 = 지사, 지사 직접 개설 가능)'],['25–35초','근무 형태: 자율. 하고 싶은 만큼, 회원방은 조용히 있어도 괜찮아요'],['35–45초','전형 절차: 신청서(~12.31) → 연회비 15만 원(1.4–1.15) → 입사식 = 총회 1.23(토)'],['45–55초','선배 사원 한마디 (실제 회원 2명, 3초씩)'],['55–60초','"경력 무관, 열정 우대" + 신청 링크']],
+make:['모션랩 sl-nw-cover(사내 방송) · sl-tk-cover(입사 티켓) · sl-tk-agenda(전형 일정) · dynamic-island(알림)','인사팀장은 두목쿼카(여자 쿼카) 캐릭터에 사원증 — quoka-kit 코드로 0크레딧'],
+when:'12. 16.(수) 2차 확산',why:'모집 글이 다 비슷할 때 "채용 공고" 틀은 웃기면서 자격·절차·일정을 저절로 정리해 줘요.',check:'돈 농담은 빼고 "동료·성장"만. 회비는 정확하게.'},
+{v:'B',f:'gif',tt:'지원 가능',title:'합격 통지서 도장',hook:'네이비 봉투가 열리고 "귀하는 2027 쿼카에 지원할 수 있습니다" 도장 쾅. 4초 루프.',spec:['1:1 1080','4초 루프','단톡방 리액션용'],
+flow:[['0–1초','봉투 등장 "쿼카 인사팀"'],['1–2.5초','편지 쓱 → "경력 무관 · 전국 초등 선생님"'],['2.5–3.5초','빨간 도장 "지원 가능" 쾅 + 화면 흔들'],['3.5–4초','봉투 닫힘']],
+make:['모션랩 sf-stamp-badge · wc-word-seal 응용, HTML 프레임 렌더'],
+when:'12. 13. 오픈 직후 · 12. 29. "아직 늦지 않았습니다" 판',why:'단톡방에서 리액션처럼 퍼 나르기 좋은 짧은 B급.',check:'"합격"은 오해가 생겨요 → "지원 가능".'},
+{v:'B',f:'blog',tt:'채용공고',title:'[채용공고] 2027 쿼카 공채',hook:'블로그 본문 전체를 채용 공고 서식으로: 모집 부문 · 자격 · 우대 · 근무 조건 · 전형.',spec:['2,000자','공고 표 3개','사진 6장'],
+flow:[['제목','[채용공고] 2027 AI융합교육 교사연구회 쿼카 신규 회원 모집 (경력 무관·전국)'],['모집 부문','다섯 분과 표: 하는 일 / 대표 프로젝트 (LUMOS, AI 동화작가 데뷔 스튜디오, 플립 스튜디오2, 모지 T-ball, 크리스마스 선물 쇼츠, 스쿱마켓 바이브코딩 갤러리, 라이프봇)'],['자격 요건','전국 초등 선생님'],['우대 사항','AI 처음인 분 · 수업 고민이 많은 분 · 같이 할 동료가 필요한 분'],['근무 조건','하고 싶은 만큼 · 지사(지역연구회) 직접 개설 · 대면 정기모임 4–7·9·10·12월(예정)'],['전형 절차','신청서 ~12.31 → 연회비 15만 원 1.4–1.15 → 총회 1.23(토)'],['선배 후기','실제 회원 코멘트 3개'],['접수','신청 링크']],
+make:['dumok-blog 스킬 + 네이버 표 기능'],
+when:'12. 16.(수)',why:'검색으로 온 분도 "모집 부문" 표만 보면 자기 분과를 골라요.',check:'후기는 실제로 받은 글만.'},
+{v:'B',f:'card',tt:'쿼카 공채',title:'쿼카 공채 카드뉴스 7장',hook:'채용 포털 화면처럼 정돈된 카드. 웃기지만 정보는 정확하게.',spec:['4:5','7장','네이비 + 흰색'],
+flow:[['1','"2027 쿼카 공채 · 경력 무관" 공고 표지'],['2','모집 부문 5개'],['3','자격 요건: 전국 초등 선생님'],['4','우대 사항 3가지'],['5','근무 조건: 하고 싶은 만큼 · 지사 개설'],['6','전형 절차: 신청 → 회비 → 총회 1.23'],['7','접수 마감 12.31(목) + 지원 방법']],
+make:['미리캔버스 채용 공고 템플릿을 네이비 톤으로','움직이는 판: 모션랩 cn-checklist · cn-lineup'],
+when:'12. 16.(수)',why:'"공고"라는 익숙한 틀이라 저장해 두고 다시 보기 좋아요.',check:'정기모임 달은 "예정" 표기.'},
+{v:'B',f:'reels',n:4,tt:'POV 면접',title:'POV 쿼카 면접 시리즈',hook:'무표정 상황극 4편. 면접관 쿼카와 지원자 선생님.',spec:['9:16','편당 10–20초','운영진 출연(동의) 또는 캐릭터 대역'],
+flow:[['EP1 12.13','"POV: 교사연구회 면접 보러 왔다" — "바이브코딩 할 줄 아세요?" "아뇨" "지원 가능"'],['EP2 12.19','"신입 연수 첫날 브이로그" 2026 실제 행사 클립 + 자막'],['EP3 12.23','"부서 배치 슬롯" 다섯 분과 슬롯이 돌다 멈춤 → "너는 어디 나왔어? 댓글로"'],['EP4 12.30','"입사 서류 마감 D-1" 사내 방송']],
+make:['모션랩 sf-slot-roll(EP3) · sf-text-thread · sl-nw-cover','EP1은 폰으로 찍는 날것'],
+when:'12. 13 · 19 · 23 · 30',why:'광고 같은 영상보다 날것 상황극이 잘 퍼져요. 10월 인기 릴스의 "무표정 아빠 상황극" 같은 틀.',check:'출연 동의, 학교·학생 안 보이게.'},
+
+{v:'C',f:'video',tt:'우리는 53번 만났어요',title:'53번의 만남, 54번째는 선생님과',hook:'90초 미니 다큐. 2026 캘린더 기록을 넘기며 실제 선생님 목소리로.',spec:['16:9','90초','인터뷰 3명','흑백 + 코랄 한 점'],
+flow:[['0–6초','검은 화면 숫자 "53" → "2026년, 우리는 53번 만났어요"'],['6–30초','달력이 3월부터 넘어가며 행사 컷 (연수·워크숍 16 · 공개행사 13 · 정기모임 11)'],['30–60초','인터뷰 3명: "처음엔…" 솔직한 시작 + 실패담 하나'],['60–75초','2027: 다섯 분과 + 지역연구회'],['75–90초','"54번째 만남은 1월 23일 총회" + 모집 안내']],
+make:['모션랩 count-up · cn-month-calendar · subtitle-lines · cn-interview','힉스필드 없음 (실사 중심)'],
+when:'12. 20.(일) 결산 시점',why:'숫자와 실제 목소리는 처음 보는 선생님에게 믿음을 줘요. 매끈한 성공담보다 솔직한 이야기가 더 잘 읽히는 흐름.',check:'53은 캘린더에 등록된 일정 수(운영회의 9 포함) → "함께한 일정 53개"로. 인터뷰 동의, 공개용 얼굴 처리 정하기.'},
+{v:'C',f:'gif',tt:'53개의 점',title:'달력에 찍히는 53개의 점',hook:'달력에 점이 하나씩 찍히다 2027년 1월 23일 칸이 반짝. "54번째는 선생님과".',spec:['1:1','5초 루프'],
+flow:[['0–3.5초','열두 달 달력에 53개의 점이 차례로'],['3.5–4.5초','2027년 1월 23일 칸에 코랄 점 반짝'],['4.5–5초','"54번째는 선생님과"']],
+make:['모션랩 grid-checklist · month-loop 응용'],
+when:'12. 20. · 12. 31.',why:'숫자를 그림으로 한눈에.',check:'점 개수와 달별 배치를 실제 일정과 맞추기 (8월이 가장 많아요).'},
+{v:'C',f:'blog',tt:'2026 결산',title:'쿼카 2026 결산 + 2027 모집',hook:'1년 활동을 월별로 정리한 아카이브 글. 결산을 읽다 보면 모집 안내에 닿아요.',spec:['3,500자','월별 타임라인','사진 12장','숫자 표'],
+flow:[['제목','2026 쿼카연구회 결산: 53번의 만남, 그리고 2027 신규 회원 모집'],['숫자','함께한 일정 53 · 연수 신청 45 · 행사 신청 71 (캘린더 기준)'],['월별','3–12월 대표 장면 (8월이 가장 많이 모인 달)'],['함께한 곳','천재 T셀파×브루, 클리포, 레고 에듀케이션, 티처빌, 러닝스파크 GESA, 비상 샘퀴즈'],['회원 한마디','3명'],['2027','다섯 분과 · 지역연구회 · 1월 흐름 (총회 1.23, 교육박람회 1.27–29 예정)'],['모집 안내','표 + 신청 링크']],
+make:['캘린더 "참여 통계" CSV → 월별 막대 이미지'],
+when:'12. 20.(일)',why:'"결산" 글은 검색 유입이 오래 남아요.',check:'함께한 곳은 공개해도 되는 이름만, 예정은 예정으로.'},
+{v:'C',f:'card',tt:'53',title:'53번의 만남 매거진 10장',hook:'흰 바탕 에디토리얼 카드. 큰 숫자, 사진 한 장, 한 줄.',spec:['4:5','10장','흰 바탕 + 코랄 한 점'],
+flow:[['1','"2026년, 우리는 53번 만났어요"'],['2','숫자 3개'],['3–6','장면 4개 (사진 + 한 줄)'],['7','회원 한마디'],['8','2027 이렇게 달라져요: 다섯 분과 · 지역연구회'],['9','모집 안내'],['10','"54번째 만남, 1월 23일 총회에서"']],
+make:['모션랩 cn-magazine · cn-three-stats · cn-photo-grid · cn-interview'],
+when:'12. 20.(일)',why:'A가 마음을 움직이면 C가 증거가 돼요.',check:'사진 속 학생·참석자 얼굴 처리.'},
+{v:'C',f:'reels',n:4,tt:'1년 하면',title:'교사연구회 1년 하면 생기는 일',hook:'실사 4편: 몽타주, 솔직 인터뷰, 회비 이야기, 총회 초대.',spec:['9:16','15–30초'],
+flow:[['EP1 12.13','"교사연구회 1년 하면 생기는 일" 53컷 0.3초 몽타주'],['EP2 12.19','"솔직 인터뷰: 처음 왔을 때 나는"'],['EP3 12.23','"연회비 15만 원은 어디에 쓰일까" 닫는모임 예산 활용 결과로 투명하게'],['EP4 12.29','"54번째 만남에 초대합니다" 총회 1.23']],
+make:['폰 촬영 + Vrew 자막','EP3는 12.12 닫는모임 예산 발표 자료가 나온 뒤'],
+when:'12. 13 · 19 · 23 · 29',why:'회비가 있는 모임에서 투명성은 가장 강한 신뢰 장치예요.',check:'EP3 금액·항목은 기획위원회 확인 후.'},
+
+{v:'D',f:'video',tt:'다섯 쿼카',title:'다섯 쿼카 소개',hook:'30초. 다섯 유형 쿼카가 한 명씩 등장하고 마지막에 "선생님은 어떤 쿼카?"',spec:['9:16 + 1:1','30초'],
+flow:[['0–3초','"1분이면 알 수 있어요. 선생님은 어떤 쿼카?"'],['3–8초','마음 통역사 쿼카 · AI 사회정서'],['8–13초','만능 탐험가 쿼카 · AI RAS (Reading·Art·Sports)'],['13–18초','스토리 PD 쿼카 · AI 콘텐츠 제작'],['18–23초','말로 짓는 개발자 쿼카 · AI 바이브코딩'],['23–27초','로봇 조련사 쿼카 · 피지컬AI'],['27–30초','테스트 링크 + 모집 12.13–12.31']],
+make:['다섯 쿼카는 03 릴스 콘티 탭의 캐릭터 시트 기준으로 (힉스필드 시트 1장으로 고정)','모션랩 split-title · word-swap'],
+when:'12. 13.(일) 테스트 공개와 함께',why:'결과 유형이 먼저 머리에 들어가야 테스트를 해 보고 싶어져요.',check:'유형 이름 옆에 분과 이름을 꼭 같이.'},
+{v:'D',f:'gif',tt:'쿼카 슬롯',title:'쿼카 슬롯',hook:'다섯 유형 카드가 슬롯처럼 돌다 하나에 탁. 멈출 때마다 다른 쿼카.',spec:['1:1','6초 루프','5가지 판'],
+flow:[['0–3초','카드 5장 빠르게 회전'],['3–5초','하나에 탁 + 유형 이름'],['5–6초','"나도 해 보기"']],
+make:['모션랩 sf-slot-roll · card-fan'],
+when:'12. 13. 이후 단톡방·스토리',why:'"나는 뭐 나왔지?" 하고 링크를 누르게.',check:'다섯 판을 모두 뽑아 하나씩 풀기.'},
+{v:'D',f:'blog',tt:'분과 찾기',title:'나에게 맞는 분과 찾기',hook:'1분 테스트 + 다섯 분과 깊게 보기. 검색으로 온 분이 분과를 고르고 신청까지.',spec:['2,500자','테스트 링크','분과별 사진 2장'],
+flow:[['제목','1분 테스트: 나에게 맞는 AI융합교육 분과는? | 2027 쿼카 신규 회원 모집'],['테스트','링크 + 결과 카드 예시'],['다섯 분과','유형 · 이런 선생님께 · 대표 활동 · 2027에 해 볼 것'],['공통 과제','AI 서·논술형 평가'],['모집 안내','표 + 신청 링크']],
+make:['테스트 페이지는 Claude가 HTML 한 장으로 → 연구회 홈페이지나 아티팩트로 공개'],
+when:'12. 16.(수)',why:'분과 소개를 "내 이야기"로 바꿔 줘요.',check:'결과가 한 분과로 쏠리지 않게 문항 균형.'},
+{v:'D',f:'card',tt:'어떤 쿼카?',title:'나는 어떤 쿼카? 카드 7장',hook:'예/아니요 흐름도 카드. 저장해 두고 스스로 따라가 보는 구조.',spec:['4:5','7장','다섯 색'],
+flow:[['1','"나는 어떤 쿼카?" 표지'],['2','예/아니요 흐름도 (질문 4개 → 다섯 유형)'],['3','유형 1–3'],['4','유형 4–5'],['5','공통 과제: AI 서·논술형 평가'],['6','모집 안내'],['7','"결과를 댓글로 남겨 주세요"']],
+make:['미리캔버스 제작, 움직이는 판은 모션랩 cn-checklist 참고'],
+when:'12. 16.(수)',why:'흐름도는 저장·공유가 많은 카드 유형이에요.',check:'흐름도 끝이 다섯 유형에 고르게 닿게.'},
+{v:'D',f:'reels',n:6,tt:'분과의 하루',title:'탭 게임 + 분과의 하루',hook:'타이밍 맞춰 멈추는 게임 릴스 1편 + 분과별 "이 분과의 하루" 5편.',spec:['9:16','10–15초','6편'],
+flow:[['EP0 12.13','"타이밍 맞춰 멈추면 너의 분과" 슬롯 게임'],['EP1 12.15','AI 사회정서의 하루 · LUMOS'],['EP2 12.17','AI RAS의 하루 · AI 동화작가 · 플립 스튜디오 · 모지 T-ball'],['EP3 12.21','AI 콘텐츠 제작의 하루 · 크리스마스 선물 쇼츠'],['EP4 12.24','AI 바이브코딩의 하루 · 스쿱마켓 갤러리'],['EP5 12.27','피지컬AI의 하루 · 라이프봇']],
+make:['EP0 모션랩 sf-slot-roll · sf-bounce-up','EP1–5는 분과 선생님께 15초 클립 받기'],
+when:'12. 13 – 12. 27',why:'10월 인기 릴스에서 "타이밍 맞춰 누르는 게임"이 반복 시청을 끌었어요. 분과 편은 그 분과 선생님들이 각자 퍼 날라요.',check:'분과장 발표 전이면 운영진에게 클립 부탁.'}
+];
+const R=[
+{id:'RA',s:'v1',tt:'한 번만 누르면 끝',title:'담백 안내형',hook:'꾸밈 없이 사실만. 공지 네 번과 "갱신하면 받는 3가지" 카드 한 장.',spec:['단톡방 공지 4회','카드 1장','캘린더 팝업 문구'],
+flow:[['12.13','오픈 공지 (아래 갱신 ①)'],['12.20','1차 리마인드 (갱신 ②)'],['12.28','D-3 (갱신 ③)'],['12.31','당일 (갱신 ④)'],['카드','"갱신하면 1월에 문자로 받는 3가지: 오픈카톡방 · 회비 안내 · 가입 코드"']],
+make:['카드 1장은 미리캔버스 4:5','캘린더 로그인 팝업에 "2027 갱신 신청" 단추'],when:'12. 13. ~ 12. 31.',why:'오해 없이 가장 빨리 이해돼요.',check:'"안 누르면 1월 안내를 못 받아요"를 매번 한 줄로.'},
+{id:'RB',s:'v2',tt:'D-18 → D-day',title:'카운트다운형',hook:'매주 큰 숫자 GIF 하나. "D-18 → D-11 → D-3 → D-day".',spec:['GIF 4개','1:1','공지 한 줄씩'],
+flow:[['12.13','D-18 GIF + 오픈 공지'],['12.20','D-11'],['12.28','D-3'],['12.31','D-day "오늘 마감"']],
+make:['모션랩 cn-deadline · countdown · sf-count-ring'],when:'매주 한 번',why:'단톡방에서 숫자만 봐도 "아 갱신!" 하고 떠올라요.',check:'숫자는 12.31 기준으로 날마다 다시 계산.'},
+{id:'RC',s:'v3',tt:'올해 n번 함께했어요',title:'나의 2026 쿼카 기록형',hook:'캘린더 기록으로 "선생님은 올해 쿼카와 n번 함께했어요" 개인 카드 → "2027에도 이어 갈까요?" + 갱신 단추.',spec:['캘린더 로그인 팝업','본인에게만 보이는 카드'],
+flow:[['데이터','운영 관리 › 회원 활동의 참여 기록'],['화면','로그인하면 내 카드: 참여 횟수 · 가장 많이 간 모임 종류 · 갱신 단추'],['문구','"올해 함께해 주셔서 고마웠어요. 2027에도 이어 갈까요?"']],
+make:['모여라, 쿼카에 팝업 한 개 추가 (Claude가 개발)'],when:'12. 13. 오픈부터 마감까지',why:'고마움이 먼저 오면 "갱신해 주세요"가 부탁이 아니라 초대가 돼요.',check:'개인 기록은 본인에게만. 참여 체크가 빠진 일정이 있어 숫자가 적게 나올 수 있다는 한 줄.'},
+{id:'RD',s:'v4',tt:'갱신 눌렀쿼?',title:'쿼카 알림형',hook:'휴대폰 알림처럼 뜨는 쿼카 GIF와 스티커. 리마인드를 덜 딱딱하게.',spec:['GIF 3개','이모티콘처럼 쓰는 이미지 5장'],
+flow:[['GIF 1','폰 알림 "쿼카: 2027 갱신 눌렀쿼?"'],['GIF 2','읽음 표시 → 쿼카가 손 흔들기'],['GIF 3','"마감 D-3, 아직 늦지 않았쿼"'],['스티커','"갱신 완료!" "1월에 문자 갈게요" 등 5장']],
+make:['모션랩 dynamic-island · read-receipt · phone-compose','캐릭터는 기존 2D 쿼카 그림'],when:'리마인드 날마다 공지와 함께',why:'같은 공지를 여러 번 해도 덜 지치게.',check:'말투 장난은 GIF에만, 공지 본문은 정확하게.'}
+];
+const TL_N=[['12. 8.(화)','티저 GIF "12. 13. 공개"'],['12. 12.(토)','닫는모임에서 신규 모집 예고'],['12. 13.(일)','오픈: 영상 · 카드뉴스 · 블로그 · 릴스 EP1 · 공유 글',1],['12. 16.(수)','2차 확산: 공채 카드 · 테스트 블로그'],['12. 20.(일)','결산 카드뉴스 · 해외여행 이메일 안내'],['12. 29.(화)','마감 D-2 GIF · 카드'],['12. 31.(목)','신청 마감',1],['1. 2.–1. 3.','입회 안내 문자 + 이메일'],['1. 4.–1. 15.','회비 납입'],['1. 23.(토)','총회',1]];
+const TL_R=[['12. 13.(일)','갱신 신청 오픈 공지 · 캘린더 팝업',1],['12. 20.(일)','1차 리마인드 · 해외여행 이메일 안내'],['12. 28.(월)','마감 D-3'],['12. 31.(목)','마감 당일',1],['1. 2.–1. 3.','갱신 회원에게 문자 + 이메일: 오픈카톡 · 회비 · 가입 코드'],['1. 14.(목)','회비 마감 하루 전 문자 + 이메일'],['1. 20.(수)','총회 안내 · 위임장'],['1. 23.(토)','총회',1]];
+const MZ='https://www.munjanara.co.kr/TMS/?IM=7';
+const TRAVEL_LINE=`※ 해외여행이 예정된 선생님은 문자함을 꼭 확인해 주시고, 신청할 때 '이메일로도 안내해 주세요'에 체크한 뒤 안내 받을 이메일 주소를 적어 주세요. 같은 안내를 이메일로도 보내 드려요.`;
+const MAIL_FOOT=`※ 같은 내용을 문자로도 보내 드렸어요. 해외에 계시면 문자를 놓치기 쉬워 이메일로도 보내 드려요.
+이 메일은 신청할 때 '이메일로도 안내해 주세요'에 체크하신 선생님께만 보내요.`;
+const M=[
+{id:'n1',tr:'new',k:'공지',t:'오픈 공유 글',d:'12. 13.(일)',to:'기존 단톡방 · SNS',ch:'카톡 · 밴드 · 인스타 스토리',text:`[2027 쿼카연구회 신규 회원 모집]
+
+AI융합교육을 함께 연구할 전국 초등 선생님을 찾아요 : )
+2027년 정미년, 붉은 양처럼 함께 타오를 동료가 되어 주세요!
+
+· 모집 기간: 12. 13.(일) ~ 12. 31.(목)
+· 대상: 전국 초등 선생님 (AI 처음이어도 괜찮아요)
+· 분과: AI 사회정서 / AI RAS / AI 콘텐츠 제작 / AI 바이브코딩 / 피지컬AI
+· 연회비: 15만 원 (납입 1. 4.~1. 15.)
+· 총회: 2027. 1. 23.(토)
+
+신청하기 → 【신규 신청 링크】
+
+모집과 입회 안내는 모두 문자로 보내 드려요.
+${TRAVEL_LINE}
+
+함께하고 싶은 선생님이 떠오르면 이 글을 그대로 전해 주세요. 쿼카는 함께할수록 더 재밌어요 ㅎㅎ`},
+{id:'n2',tr:'new',k:'캡션',t:'인스타 캡션',d:'12. 13.(일)',to:'인스타그램 @q.u.o.k.a',ch:'오픈 게시물 본문',text:`2027 AI융합교육 교사연구회 Q.U.O.K.A 신규 회원 모집
+
+AI 수업, 같이 만들고 같이 고쳐 볼 동료가 필요하셨다면 지금이에요.
+2027년에는 다섯 분과로 연구해요.
+AI 사회정서 · AI RAS(Reading·Art·Sports) · AI 콘텐츠 제작 · AI 바이브코딩 · 피지컬AI
+
+· 모집: 12. 13.(일) ~ 12. 31.(목)
+· 대상: 전국 초등 선생님
+· 연회비 15만 원 (1. 4.~1. 15. 납입)
+· 총회 1. 23.(토)
+
+신청은 프로필 링크에서!
+※ 안내는 문자로 드려요. 해외여행 예정이시면 신청서에서 '이메일로도 안내해 주세요'에 체크해 주세요.
+저장해 두고, 함께하고 싶은 선생님께 보내 주세요 : )
+
+#쿼카연구회 #AI융합교육 #교사연구회 #초등교사 #교사연구회모집 #AI수업 #바이브코딩 #피지컬AI #사회정서교육`},
+{id:'n3',tr:'new',k:'공지',t:'교사 커뮤니티 짧은 글',d:'12. 16.(수)',to:'인디스쿨 · 교사 카페',ch:'게시판 글',text:`[모집] 2027 AI융합교육 교사연구회 쿼카 신규 회원 (전국, 12. 31.까지)
+
+안녕하세요, AI융합교육 교사연구회 쿼카입니다.
+2027년에 함께 연구할 초등 선생님을 모십니다.
+
+· 분과: AI 사회정서 / AI RAS(Reading·Art·Sports) / AI 콘텐츠 제작 / AI 바이브코딩 / 피지컬AI
+· 활동: 분과 연구, 대면·원격 정기모임, 연수, 지역연구회 (우리 지역에 직접 열 수도 있어요)
+· 방식: 하고 싶은 만큼, 부담 없이
+· 기간: 12. 13.(일) ~ 12. 31.(목)
+· 연회비: 15만 원 (1. 4.~1. 15. 납입) · 총회 1. 23.(토)
+· 안내: 문자로 드려요 (해외여행 예정이시면 신청서에서 '이메일로도 안내해 주세요'에 체크)
+
+자세한 안내와 신청 → 【신규 신청 링크】`},
+{id:'c1',tr:'both',k:'공지',t:'해외여행 선생님께',d:'12. 20.(일) · 12. 28.(월)',to:'기존 단톡방 · 신규 신청자',ch:'리마인드와 함께 한 번 더',note:'이미 신청한 선생님이 이메일을 더하는 방법(【이메일 추가 방법】)을 먼저 정해 두세요. 예: 캘린더에서 갱신 신청 고치기, 문의 연락처로 알려 주기.',text:`[해외여행 계획이 있으신 쿼카 선생님께]
+
+1월 초에 2027 안내(오픈카톡방 · 회비 납입 · 모여라, 쿼카 가입 코드)를 문자로 보내 드려요.
+겨울방학에 해외에 계실 예정이면 문자를 놓치기 쉬워요.
+
+· 문자함을 꼭 한 번씩 확인해 주세요.
+· 신규 신청서나 갱신 신청에서 '이메일로도 안내해 주세요'에 체크하고, 안내 받을 이메일 주소를 적어 주세요.
+· 이미 신청하셨다면 【이메일 추가 방법】으로 알려 주세요.
+
+같은 날, 같은 내용을 이메일로도 보내 드릴게요. 즐거운 여행 되세요 : )`},
+{id:'n4',tr:'new',k:'공지',t:'마감 D-2',d:'12. 29.(화)',to:'단톡방 · 인스타 스토리',ch:'짧게',text:`[쿼카 신규 회원 모집 D-2]
+
+12월 31일(목)이면 2027 신규 회원 모집이 끝나요.
+고민하고 계신 선생님이 있다면, 지금이 딱 좋은 때예요 : )
+
+신청 → 【신규 신청 링크】
+※ 해외여행 예정이시면 신청서의 '이메일로도 안내해 주세요'에 체크해 주세요.
+1월 23일(토) 총회에서 반갑게 만나요!`},
+{id:'n5',tr:'new',k:'문자',sms:1,t:'신청 확인 문자',d:'신청이 들어올 때마다 · 주 1회 모아서',to:'신청한 선생님',ch:'문자나라',note:'신규 회원에게도 갱신 회원과 같은 순서(1월 초 문자)로 보내는지 정해 주세요.',text:`[쿼카연구회] 2027 신규 회원 신청 확인
+
+안녕하세요, 【이름】 선생님. AI융합교육 교사연구회 쿼카예요.
+신청서 잘 받았어요. 함께하게 되어 정말 반가워요 : )
+
+앞으로 이렇게 진행돼요.
+1. 1월 초: 회비 납입 안내 · 2027 오픈카톡방 · 모여라, 쿼카 가입 코드를 문자로 보내 드려요.
+2. 1. 4.(월) ~ 1. 15.(금): 연회비 15만 원 납입
+3. 1. 23.(토): 2027 총회에서 만나요!
+
+※ '이메일로도 안내해 주세요'에 체크하신 선생님께는 같은 안내를 이메일로도 보내 드려요. 해외에 계시는 동안에도 문자함을 한 번씩 확인해 주세요.
+
+문의: 【문의 연락처】
+쿼카연구회 드림`},
+{id:'n6',tr:'new',k:'문자',sms:1,t:'1월 입회 안내 문자',d:'1. 2.(토)~1. 3.(일)',to:'신규 신청자 전체',ch:'문자나라 + 이메일',note:'오픈카톡방 입장을 회비 납입 확인 뒤로 할지 정해 주세요.',text:`[쿼카연구회] 2027 신규 회원 안내
+
+안녕하세요, 【이름】 선생님. 2027 쿼카 신규 회원이 되신 걸 환영해요 : )
+
+1. 2027 오픈카톡방
+【오픈카톡방 링크】 (입장 코드: 【입장 코드】)
+
+2. 회비 납입
+· 연회비: 15만 원
+· 기간: 1. 4.(월) ~ 1. 15.(금)
+· 계좌: 【은행 · 계좌번호 · 예금주】
+· 입금자명: 【예: 이름+학교】
+
+3. 2027 모여라, 쿼카 가입 코드
+【가입 코드】
+주소: 【모여라, 쿼카 주소】
+
+4. 2027 총회
+1. 23.(토) 【총회 시간 · 장소】
+참석이 어려우시면 위임장을 꼭 내 주세요.
+
+※ 이메일로도 안내해 달라고 하신 선생님께는 같은 내용을 이메일로도 보냈어요.
+쿼카연구회 드림`},
+{id:'r1',tr:'renew',k:'공지',t:'갱신 오픈 공지',d:'12. 13.(일)',to:'2026 회원 단톡방',ch:'공지로 올리기 · 고정',text:`[2027 쿼카 회원 갱신 신청 안내] 꼭 읽어 주세요!
+
+2026년 한 해 함께해 주신 쿼카 선생님들, 정말 고마웠어요 : )
+2027년에도 함께하실 선생님은 '모여라, 쿼카 캘린더'에서 갱신 신청을 꼭 눌러 주세요.
+
+· 신청: 모여라, 쿼카 캘린더 → 【갱신 신청 메뉴】
+· 마감: 12. 31.(목) — 신규 회원 모집이 끝나기 전까지
+
+갱신 신청을 하신 선생님께만 1월 초에 문자로 보내 드려요.
+① 2027 오픈카톡방 링크
+② 회비 납입 안내 (연회비 15만 원 · 1. 4.~1. 15.)
+③ 2027 모여라, 쿼카 가입 코드
+
+갱신 신청을 하지 않으시면 이 안내를 받을 수 없어요.
+잘 생각해 보시고, 2027에도 함께하실 마음이 있으시면 12월 31일 전에 꼭 눌러 주세요!
+
+※ 해외여행이 예정된 선생님은 문자함을 꼭 확인해 주시고, 갱신 신청할 때 '이메일로도 안내해 주세요'에 체크한 뒤 안내 받을 이메일 주소를 적어 주세요. 같은 안내를 이메일로도 보내 드려요.
+
+총회는 2027. 1. 23.(토)예요.`},
+{id:'r2',tr:'renew',k:'공지',t:'1차 리마인드',d:'12. 20.(일)',to:'2026 회원 단톡방',ch:'짧게',text:`[쿼카 갱신 신청 리마인드]
+
+2027 회원 갱신 신청, 눌러 주셨나요? ㅎㅎ
+갱신 신청을 하신 분께만 1월 초에 2027 오픈카톡방 · 회비 안내 · 모여라, 쿼카 가입 코드를 문자로 보내 드려요.
+
+· 마감: 12. 31.(목)
+· 신청: 모여라, 쿼카 캘린더 → 【갱신 신청 메뉴】
+※ 겨울방학에 해외에 계시면 '이메일로도 안내해 주세요'에 체크해 주세요.`},
+{id:'r3',tr:'renew',k:'공지',t:'마감 D-3',d:'12. 28.(월)',to:'2026 회원 단톡방',ch:'짧게',text:`[갱신 마감 D-3]
+
+2027 회원 갱신 신청이 12월 31일(목)에 마감돼요.
+아직 안 누르신 선생님, 지금 1분이면 끝나요!
+
+→ 모여라, 쿼카 캘린더 【갱신 신청 메뉴】
+(갱신 신청을 하셔야 1월 안내 문자를 받으실 수 있어요. 해외에 계시면 이메일로도 받으세요.)`},
+{id:'r4',tr:'renew',k:'공지',t:'마감 당일',d:'12. 31.(목) 오전',to:'2026 회원 단톡방',ch:'짧게',note:'마감 시각(자정인지, 저녁 7시인지)을 정해 주세요.',text:`[오늘 마감] 2027 쿼카 회원 갱신
+
+오늘 【마감 시각】까지 갱신 신청을 받아요.
+2026년 함께해 주셔서 고마웠어요. 2027에도 함께해요 : )
+
+→ 모여라, 쿼카 캘린더 【갱신 신청 메뉴】`},
+{id:'r5',tr:'renew',k:'문자',sms:1,t:'1월 안내 문자',d:'1. 2.(토)~1. 3.(일)',to:'갱신 신청한 회원 전체',ch:'문자나라 + 이메일',note:'오픈카톡 · 회비 안내 · 가입 코드를 한 통에. 오픈카톡방 입장을 회비 납입 확인 뒤로 할지 정해 주세요.',text:`[쿼카연구회] 2027 회원 안내
+
+안녕하세요, 【이름】 선생님. 2027년에도 쿼카와 함께해 주셔서 고마워요 : )
+갱신 신청하신 선생님께 2027 안내를 보내 드려요.
+
+1. 2027 오픈카톡방
+【오픈카톡방 링크】 (입장 코드: 【입장 코드】)
+
+2. 회비 납입
+· 연회비: 15만 원
+· 기간: 1. 4.(월) ~ 1. 15.(금)
+· 계좌: 【은행 · 계좌번호 · 예금주】
+· 입금자명: 【예: 이름+학교】
+
+3. 2027 모여라, 쿼카 가입 코드
+【가입 코드】
+주소: 【모여라, 쿼카 주소】
+
+4. 2027 총회
+1. 23.(토) 【총회 시간 · 장소】
+참석이 어려우시면 위임장을 꼭 내 주세요.
+
+※ 이메일로도 안내해 달라고 하신 선생님께는 같은 내용을 이메일로도 보냈어요.
+2027에도 잘 부탁드려요!
+쿼카연구회 드림`},
+{id:'r6',tr:'both',k:'문자',sms:1,t:'회비 마감 하루 전',d:'1. 14.(목)',to:'아직 안 낸 회원 (신규 포함)',ch:'문자나라 SMS + 이메일',text:`[쿼카] 2027 회비 납입 마감 1/15(금)! 연회비 15만원 잊지 마세요 :)`,
+ mail:{s:'[쿼카연구회] 2027 회비 납입 마감은 1. 15.(금)이에요',b:`안녕하세요, 쿼카연구회예요.
+2027 연회비 납입 마감이 내일, 1. 15.(금)이에요.
+
+· 연회비: 15만 원
+· 계좌: 【은행 · 계좌번호 · 예금주】
+· 입금자명: 【예: 이름+학교】
+
+이미 내셨다면 이 메일은 넘겨 주세요. 고마워요 : )
+쿼카연구회 드림`}},
+{id:'r7',tr:'both',k:'문자',sms:1,t:'총회 안내',d:'1. 20.(수)',to:'2027 회원 전체 (신규 포함)',ch:'문자나라 + 이메일',text:`[쿼카연구회] 2027 총회 안내
+
+1월 23일(토) 【총회 시간 · 장소】에서 2027 총회가 열려요.
+다섯 분과와 운영진을 소개하고, 2027 한 해 계획을 함께 나눠요.
+
+참석이 어려우신 선생님은 【위임장 제출 방법】으로 위임장을 꼭 내 주세요.
+반갑게 만나요 : )
+
+쿼카연구회 드림`}
+];
+const TODO=['신규 신청서(구글 폼 또는 페이지) 만들기 · "이메일로도 안내해 주세요" 문항 포함','캘린더 갱신 신청 메뉴 위치 + 이메일 체크 칸 더하기','12. 31. 마감 시각 (자정 / 저녁)','오픈카톡방 입장: 회비 납입 확인 전 / 후','신규 회원도 1월 초 문자 같은 순서로 받는지','회비 계좌 · 입금자명 규칙','문의 연락처 (대표 메일 · 번호)','총회 시간 · 장소 · 위임장 방법','이메일 · 해외 기간 보관 기간 (동의서 문구)','이미 신청한 분이 이메일 더하는 방법'];
+const NOTES=[
+['10월 인기 릴스 240개','AI로 만든 동물 춤이 1위(약 3,740만 회). 타이밍 맞춰 누르는 게임형 릴스와 무표정 상황극이 반복 시청을 끌었어요.','반영: A 춤·운세 · B 상황극 · D 탭 게임'],
+['광고 같으면 안 본다','AI 캐릭터 페르소나가 늘고, 매끈한 성공담보다 솔직한 실패담이 공감을 얻어요. 광고처럼 보이는 영상은 반응이 약해요.','반영: 캐릭터는 A·D, 솔직 인터뷰는 C'],
+['릴스는 이렇게 점검','새 릴스는 트라이얼 릴스(팔로워가 아닌 사람에게 먼저)로 올리고 약 24시간 뒤 판단. 공유·저장은 도달 대비로 보고, 영상 하나에는 답 하나.','반영: 모든 릴스 시리즈'],
+['2027 = 정미년','붉은 양의 해. 연말연초 띠·운세 콘텐츠와 자연스럽게 묶여요.','반영: A 전체'],
+['우리 기록 (캘린더)','2026 함께한 일정 53 (연수·워크숍 16 · 공개행사 13 · 정기모임 11 · 운영회의 9 · 친목 3 · 집필 1), 연수 신청 45 · 행사 신청 71, 가장 많이 모인 달은 8월.','참석 체크가 빠진 일정이 있어 "참여 연인원"은 실제보다 적어요 → 홍보엔 일정 수만'],
+['겨울방학 = 해외여행 철','1월 초 입회 안내가 방학과 겹쳐요. 해외에선 국내 문자를 놓치기 쉬워, 이메일을 함께 받는 선택지를 신청 단계에서 받아 두면 회비·오픈카톡 누락이 줄어요.','반영: 신청서 체크 칸 · 공지 한 줄 · 이메일 버전']
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=(m,mood)=>{try{QuokaKit.toast(m,{mood:mood||'happy'})}catch(e){}};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+async function copyNote(t,msg){const ok=await copy(t);toast(ok?(msg||'복사했어요 · 붙여 넣으세요'):'복사가 막혔어요. 글을 길게 눌러 복사해 주세요',ok?'happy':'worried');return ok}
+const face=(o)=>{try{return QuokaFace.url(o)}catch(e){return ''}};
+const CHEV='';
+const S=Object.assign({tab:'home',v:'A',f:'video',r:0,sb:'A',mf:'all',mid:'n1'},store.get('q27-ui',{}));
+const saveUI=()=>store.set('q27-ui',{tab:S.tab,v:S.v,f:S.f,r:S.r,sb:S.sb,mf:S.mf,mid:S.mid});
+
+/* ── 예시 이미지 ── */
+const SBI={'sb-a':{src:'img/sb-a.webp',w:1600,h:1195,g:[3,2]},'sb-b':{src:'img/sb-b.webp',w:1800,h:1018,g:[4,1]},'sb-c':{src:'img/sb-c.webp',w:1800,h:1018,g:[4,1]},'sb-d':{src:'img/sb-d.webp',w:1600,h:1195,g:[3,2]}};
+function cropStyle(key,i,boxAR){const s=SBI[key],[c,r]=s.g,col=i%c,row=Math.floor(i/c),cellAR=(s.w/c)/(s.h/r);let size,px,py;
+ if(cellAR>=boxAR){const W=(s.w/s.h)*r;const left=-(col+.5)*W/c+boxAR/2;px=Math.abs(boxAR-W)<1e-6?50:left/(boxAR-W)*100;py=r>1?row/(r-1)*100:50;size=`auto ${r*100}%`;}
+ else{const H=(s.h/s.w)*c,bh=1/boxAR;const top=-(row+.5)*H/r+bh/2;py=Math.abs(bh-H)<1e-6?50:top/(bh-H)*100;px=c>1?col/(c-1)*100:50;size=`${c*100}% auto`;}
+ return `background-image:url(${s.src});background-size:${size};background-position:${px.toFixed(2)}% ${py.toFixed(2)}%`;}
+const EX={
+ 'A-video':{img:'a-video.webp',ar:'16/9',kind:'video',dur:'0:40',paper:[11.2,23,26.4,50],t:'2027\n정미년',s:'붉은 양처럼 함께\n타오를 선생님을 찾아요',alt:'족자가 펼쳐지고 쿼카와 붉은 양이 춤추는 영상 첫 장면'},
+ 'A-gif':{img:'a-gif.gif',ar:'1/1',kind:'gif',cap:'힉스필드로 바로 뽑은 움직이는 GIF예요. 실제 판은 펼쳐진 족자에 "2027 신규 회원 모집 12. 13.–12. 31."이 들어가요.',alt:'족자가 펼쳐지고 쿼카와 붉은 양이 고개를 내미는 GIF'},
+ 'A-blog':{img:'a-blog.webp',ar:'3/4',kind:'blog',band:'top light',fs:7.4,t:'붉은 양처럼 타오를\n선생님을 찾아요',s:'2027 쿼카 신규 회원 모집',alt:'족자를 함께 든 쿼카와 붉은 양'},
+ 'A-card':{img:'a-card.webp',ar:'4/5',kind:'card',page:'1 / 8',paper:[25,23,49,38],t:'붉은 양처럼\n타오를 선생님,\n찾아요!',s:'2027 쿼카 신규 회원 모집\n12. 13.(일) – 12. 31.(목)',alt:'족자 카드뉴스 표지'},
+ 'A-reels':{img:'a-reels.webp',ar:'9/16',kind:'reels',light:1,band:'top light',t:'정미년\n쿼카 운세',s:'EP2 · 분과별 운세 카드',alt:'운세 통을 흔드는 쿼카와 붉은 양'},
+ 'B-video':{img:'b-card.webp',ar:'16/9',pos:'50% 18%',kind:'video',dur:'1:00',band:'bottom dark',t:'쿼카 인사팀 채용 설명회',s:'2027 공채 · 경력 무관, 열정 우대',alt:'사원증을 단 쿼카와 클립보드를 든 붉은 양'},
+ 'B-gif':{img:'b-card.webp',ar:'1/1',pos:'50% 62%',kind:'gif',stamp:'지원\n가능',alt:'도장을 찍는 쿼카'},
+ 'B-blog':{img:'b-card.webp',ar:'3/4',kind:'blog',band:'bottom white',fs:8,t:'[채용공고]\n2027 쿼카 공채',s:'경력 무관 · 전국 초등 선생님',alt:'채용 공고 블로그 대표 이미지'},
+ 'B-card':{img:'b-card.webp',ar:'4/5',kind:'card',page:'1 / 7',band:'bottom navy',t:'경력 무관,\n열정 우대',s:'쿼카 인사팀 · 2027 공채',alt:'쿼카 공채 카드뉴스 표지'},
+ 'B-reels':{sb:'sb-b',i:0,ar:'9/16',kind:'reels',band:'top dark',t:'POV: 교사연구회\n면접 보러 왔다',s:'EP1 · 무표정 상황극',alt:'면접 상황극 첫 장면'},
+ 'C-video':{img:'c-card.webp',ar:'16/9',pos:'50% 30%',kind:'video',dur:'1:30',dim:1,big:'53',bt:'2026년, 우리는\n53번 만났어요',alt:'모임 사진이 가득한 벽 앞의 쿼카와 붉은 양'},
+ 'C-gif':{img:'c-card.webp',ar:'1/1',pos:'50% 18%',kind:'gif',dim:1,big:'53',bt:'54번째는\n선생님과',alt:'모임 사진 벽'},
+ 'C-blog':{img:'c-card.webp',ar:'3/4',kind:'blog',band:'top dark',fs:8,t:'2026 결산 +\n2027 모집',s:'53번의 만남 · 쿼카 아카이브',alt:'결산 블로그 대표 이미지'},
+ 'C-card':{img:'c-card.webp',ar:'4/5',kind:'card',page:'1 / 10',paper:[30.2,69.9,33.1,22.8],bigp:1,t:'53',s:'번의 만남',alt:'53번의 만남 매거진 표지'},
+ 'C-reels':{sb:'sb-c',i:0,ar:'9/16',kind:'reels',band:'top dark',t:'교사연구회\n1년 하면 생기는 일',s:'EP1 · 53컷 몽타주',alt:'사진이 넘어가는 몽타주 장면'},
+ 'D-video':{img:'d-video.webp',ar:'16/9',kind:'video',dur:'0:30',band:'top dark center',t:'선생님은 어떤 쿼카?',s:'1분 테스트 · 다섯 유형 · 12. 13. 공개',alt:'소품이 다른 다섯 쿼카가 나란히 선 장면'},
+ 'D-gif':{img:'d-gif.webp',ar:'1/1',kind:'gif',chip:'멈춘 칸 → 스토리 PD 쿼카',alt:'붉은 양이 당기는 쿼카 슬롯머신'},
+ 'D-blog':{img:'d-blog.webp',ar:'3/4',kind:'blog',band:'bottom white',fs:8,t:'나에게 맞는\n분과 찾기',s:'1분 테스트 + 다섯 분과 깊게 보기',alt:'다섯 갈래 이정표 앞의 쿼카'},
+ 'D-card':{img:'d-card.webp',ar:'4/5',kind:'card',page:'3 / 7',name:['스토리 PD 쿼카','AI 콘텐츠 제작'],tag:'나는 어떤 쿼카?',alt:'홀로그램 쿼카 카드'},
+ 'D-reels':{img:'d-reels.webp',ar:'9/16',kind:'reels',light:1,band:'top light',fs:7.6,t:'타이밍 맞춰 멈추면\n너의 분과',s:'EP0 · 탭 게임',alt:'휴대폰 탭 게임을 하는 쿼카'},
+ 'R0':{img:'r-a.webp',ar:'4/5',kind:'card',band:'top light',fs:8,t:'한 번만\n누르면 끝',s:'2027 회원 갱신 · 12. 31.(목)까지\n모여라, 쿼카 캘린더',alt:'봉투를 건네는 쿼카'},
+ 'R1':{img:'r-b.webp',ar:'4/5',kind:'gif',band:'top light',red:1,fs:15,t:'D-18',s:'2027 갱신 마감까지',alt:'달력을 넘기며 모래시계를 든 쿼카'},
+ 'R2':{img:'r-c.webp',ar:'4/5',kind:'card',band:'bottom white',fs:7,t:'선생님은 올해\n쿼카와 n번 함께했어요',s:'2027에도 이어 갈까요? → 갱신 신청',alt:'앨범을 함께 보는 쿼카와 붉은 양'},
+ 'R3':{img:'r-d.webp',ar:'4/5',kind:'gif',noti:['쿼카 · 지금','2027 갱신 눌렀쿼?'],alt:'알림 휴대폰을 든 쿼카'}
+};
+const ICO={heart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',chat:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4A8 8 0 1 1 20 12z"/></svg>',send:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>'};
+function arClass(ar){const [w,h]=ar.split('/').map(Number);const r=w/h;return r>1.05?'land':(r<.95?'port':'sq')}
+function ex(k){const e=EX[k];if(!e)return '';const cls=arClass(e.ar),ar=e.ar.split('/').map(Number);
+ let h=`<figure class="ex ${cls}${e.dim?' dim':''}${e.light?' light-ui':''}" style="aspect-ratio:${e.ar}" aria-label="${esc(e.alt)}">`;
+ h+=e.sb?`<div class="crop" role="img" aria-label="${esc(e.alt)}" style="${cropStyle(e.sb,e.i,ar[0]/ar[1])}"></div>`:`<img src="img/${e.img}" alt="${esc(e.alt)}" style="object-position:${e.pos||'50% 50%'}" loading="lazy">`;
+ const fs=e.fs?` style="font-size:${e.fs}cqw"`:'';
+ if(e.paper){const [x,y,w,hh]=e.paper;h+=`<div class="ov paper${e.bigp?' big':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></div>`;}
+ if(e.band)h+=`<div class="band ${e.band}"><b${fs}${e.red?' class="red"':''}>${esc(e.t)}</b>${e.s?`<small>${esc(e.s)}</small>`:''}</div>`;
+ if(e.big)h+=`<div class="bign">${esc(e.big)}<i></i></div><div class="bignt">${esc(e.bt)}</div>`;
+ if(e.stamp)h+=`<div class="stamp" aria-hidden="true">${esc(e.stamp).replace('\n','<br>')}</div>`;
+ if(e.name)h+=`<div class="namep"><b>${esc(e.name[0])}</b><small>${esc(e.name[1])}</small></div>`;
+ if(e.noti)h+=`<div class="noti"><img src="${face({expression:'excited',accessory:['headphones:pink']})}" alt=""><div><small>${esc(e.noti[0])}</small><b>${esc(e.noti[1])}</b></div></div>`;
+ if(e.chip)h+=`<span class="badge" style="top:auto;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap">${esc(e.chip)}</span>`;
+ if(e.tag)h+=`<span class="badge">${esc(e.tag)}</span>`;
+ if(e.kind==='video')h+=`<span class="play" aria-hidden="true"></span><div class="vbar"><span>0:11</span><i></i><span>${e.dur}</span></div><span class="badge">영상</span>`;
+ if(e.kind==='gif')h+=`<span class="badge${e.tag?' r':''}">GIF</span>`;
+ if(e.kind==='reels')h+=`<div class="rbar" aria-hidden="true">${ICO.heart}${ICO.chat}${ICO.send}</div><div class="rcap">@q.u.o.k.a · 2027 신규 모집</div><span class="badge">릴스</span>`;
+ if(e.kind==='card')h+=`<span class="badge r">${esc(e.page)}</span>${e.tag?'':'<span class="badge">카드뉴스</span>'}<div class="dots" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`;
+ if(e.kind==='blog')h+=`<span class="badge">블로그 대표 이미지</span>`;
+ return h+'</figure>';}
+
+/* ── 기획 상세 ── */
+function detHTML(o,tag,nav){return `<div class="det"><div class="tag">${tag}</div><h3>${esc(o.title)}</h3><p class="hk">${esc(o.hook)}</p><div class="spec">${o.spec.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+<ol class="fl">${o.flow.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>
+<div class="qa4"><div class="w"><h5>만드는 법</h5><ul>${o.make.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h5>언제</h5><p>${esc(o.when)}</p></div><div><h5>확인할 것</h5><p>${esc(o.check)}</p></div><div class="w"><h5>왜 먹히나</h5><p>${esc(o.why)}</p></div></div>
+<div class="dbar"><button class="btn p" data-pcopy>기획 복사</button><button class="circ" data-step="-1" aria-label="이전">‹</button><button class="circ" data-step="1" aria-label="다음">›</button><span class="note" style="margin:0">${nav}</span></div></div>`;}
+function planText(o,head){return `${head}\n${o.title}\n${o.hook}\n규격: ${o.spec.join(' · ')}\n\n구성\n${o.flow.map(x=>`- ${x[0]}: ${x[1]}`).join('\n')}\n\n만드는 법\n${o.make.map(x=>'- '+x).join('\n')}\n\n언제: ${o.when}\n왜: ${o.why}\n확인: ${o.check}`;}
+
+/* ── 탭 ── */
+const TABS=[['home','한눈에'],['new','신규 기획'],['reels','릴스 콘티'],['renew','기존 회원 갱신'],['msg','문자나라'],['form','신청서 · 이메일'],['research','리서치'],['join','신규 모집 페이지']];
+$('#tabs').innerHTML=TABS.map(([id,l],i)=>`<button class="tab" role="tab" id="t-${id}" aria-controls="p-${id}" data-tab="${id}"><span>${String(i+1).padStart(2,'0')}</span>${l}</button>`).join('');
+function setTab(id,focus){if(!TABS.some(t=>t[0]===id))id='home';S.tab=id;
+ $$('.tab').forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();if(on)b.scrollIntoView({block:'nearest',inline:'nearest'});});
+ $$('.panel').forEach(p=>p.hidden=p.id!=='p-'+id);
+ if(id==='join'){const f=$('#jIframe');if(f&&!f.src)f.src=f.dataset.src;}
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ const top=$('#main').getBoundingClientRect().top+window.scrollY-60;if(window.scrollY>top)window.scrollTo({top,behavior:'auto'});
+ saveUI();}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.tab)});
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=TABS.findIndex(t=>t[0]===S.tab);let n=e.key==='Home'?0:e.key==='End'?TABS.length-1:(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length;setTab(TABS[n][0],true)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)setTab(g.dataset.goto)});
+
+/* ── 01 한눈에 ── */
+$('#dirEx').innerHTML=ex('A-video');
+$('#tlNew').innerHTML=TL_N.map(([d,t,k])=>`<li${k?' class="k"':''}><time>${d}</time><p>${esc(t)}</p></li>`).join('');
+$('#tlRenew').innerHTML=TL_R.map(([d,t,k])=>`<li${k?' class="k"':''}><time>${d}</time><p>${esc(t)}</p></li>`).join('');
+let todo=store.get('q27-todo',{});
+function drawTodo(){$('#todo').innerHTML=TODO.map((t,i)=>`<li><label><input type="checkbox" data-td="${i}"${todo[i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('');$('#todoPill').textContent=`${Object.values(todo).filter(Boolean).length} / ${TODO.length}`;}
+drawTodo();$('#todo').addEventListener('change',e=>{const i=e.target.dataset.td;if(i==null)return;todo[i]=e.target.checked;store.set('q27-todo',todo);$('#todoPill').textContent=`${Object.values(todo).filter(Boolean).length} / ${TODO.length}`;});
+
+/* ── 02 신규 기획 ── */
+const FMT=['video','gif','blog','card','reels'];
+const VT={A:'A-card',B:'B-card',C:'C-card',D:'D-card'};
+function drawPickV(){$('#pickV').innerHTML=['A','B','C','D'].map(v=>{const c=V[v],e=EX[VT[v]];return `<button class="pc" aria-pressed="${S.v===v}" data-v="${v}"><img src="img/${e.img}" alt="" loading="lazy"><span class="pt"><b>${v} ${esc(c.name)}</b><small>${esc(c.type)}</small></span>${v==='A'||v==='D'?'<em>정함</em>':''}</button>`}).join('');}
+function drawPickF(){$('#pickF').innerHTML=FMT.map(f=>{const p=P.find(x=>x.v===S.v&&x.f===f);return `<button aria-pressed="${S.f===f}" data-f="${f}">${F[f].k}${f==='reels'&&p&&p.n?`<small>${p.n}편</small>`:''}</button>`}).join('');}
+function drawNew(){drawPickV();drawPickF();const c=V[S.v];
+ $('#cvLine').innerHTML=`<span class="sw">${c.sw.map(x=>`<i style="background:${x}"></i>`).join('')}</span><span><b>잘하는 것</b> ${esc(c.good)}</span><span><b>조심할 것</b> ${esc(c.risk)}</span>`;
+ const idx=P.findIndex(x=>x.v===S.v&&x.f===S.f),p=P[idx],k=S.v+'-'+S.f,e=EX[k];
+ $('#stageNew').innerHTML=`<div class="exbox">${ex(k)}<p class="cap">${esc(e&&e.cap?e.cap:'힉스필드 예시 시안 · 글씨는 실제 문구를 얹은 것')}</p>${S.f==='reels'?`<button class="btn s o" data-goto="reels">이 시리즈 콘티 보기</button>`:''}</div>${detHTML(p,`${S.v}안 · ${esc(c.name)} · ${F[S.f].k}`,`${FMT.indexOf(S.f)+1} / 5`)}`;
+ $('#stageNew').dataset.txt=planText(p,`[${S.v}안 ${c.name}] ${F[S.f].k}`);}
+$('#pickV').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.v=b.dataset.v;drawNew();saveUI();});
+$('#pickF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.f=b.dataset.f;drawNew();saveUI();});
+function stepNew(d){let i=FMT.indexOf(S.f)+d;const vs=['A','B','C','D'];let vi=vs.indexOf(S.v);if(i<0){i=4;vi=(vi+3)%4}if(i>4){i=0;vi=(vi+1)%4}S.f=FMT[i];S.v=vs[vi];drawNew();saveUI();}
+$('#stageNew').addEventListener('click',e=>{if(e.target.closest('[data-pcopy]'))copyNote($('#stageNew').dataset.txt,'기획을 복사했어요');const s=e.target.closest('[data-step]');if(s)stepNew(+s.dataset.step);});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable],.tabs')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const d=e.key==='ArrowRight'?1:-1;
+ if(S.tab==='new'){stepNew(d)}else if(S.tab==='renew'){S.r=(S.r+d+4)%4;drawRenew();saveUI()}else if(S.tab==='msg'){const l=visibleMsgs(),i=l.findIndex(m=>m.id===S.mid);if(l.length){S.mid=l[(i+d+l.length)%l.length].id;drawMsg();saveUI()}}});
+drawNew();
+
+/* ── 03 릴스 콘티 ── */
+const SBS={A:{sb:'sb-a',extra:['공통 끝','매 편 마지막 2초: 쿼카·붉은 양 손 인사 + "12. 13.–12. 31. 신청은 프로필 링크"']},B:{sb:'sb-b'},C:{sb:'sb-c'},D:{sb:'sb-d'}};
+function drawSB(){const v=S.sb,p=P.find(x=>x.v===v&&x.f==='reels'),cfg=SBS[v],s=SBI[cfg.sb],[c,r]=s.g,cellAR=(s.w/c)/(s.h/r),box=cellAR>.7?4/5:9/16;
+ const eps=p.flow.slice();if(cfg.extra)eps.push(cfg.extra);
+ $('#pickSB').innerHTML=['A','B','C','D'].map(x=>{const q=P.find(y=>y.v===x&&y.f==='reels');return `<button aria-pressed="${S.sb===x}" data-sb="${x}">${x} ${esc(q.tt)}<small>${q.n}편</small></button>`}).join('');
+ $('#sbTitle').textContent=`${v}안 · ${p.title}`;$('#sbSub').textContent=p.hook;
+ const ec=$('#eps');ec.className='eps'+(eps.length===4?' n4':'');ec.style.maxWidth=eps.length===4?'880px':'';
+ ec.innerHTML=eps.map(([k,t],i)=>`<figure class="ep"><button data-lb="${s.src}" data-cap="${esc(p.title)} · 콘티 전체"><div class="crop" style="aspect-ratio:${box===4/5?'4/5':'9/16'};${cropStyle(cfg.sb,i,box)}" role="img" aria-label="${esc(k)} 콘티 장면"></div><span class="en">${esc(k.split(' ')[0])}</span></button><figcaption><b>${esc(k)}</b>${esc(t)}</figcaption></figure>`).join('');
+ $('#sbFoot').innerHTML=`<div><h5>만드는 법</h5>${p.make.map(esc).join('<br>')}</div><div><h5>올리는 날</h5>${esc(p.when)}</div><div><h5>확인할 것</h5>${esc(p.check)}</div>`;
+ $('#sbWhole').dataset.lb=s.src;$('#sbWhole').dataset.cap=`${p.title} · 콘티 전체`;
+ $('#sbCopy').onclick=()=>copyNote(`[${v}안 릴스 콘티] ${p.title}\n${p.hook}\n규격: ${p.spec.join(' · ')}\n\n${eps.map(([k,t])=>`${k}: ${t}`).join('\n')}\n\n만드는 법: ${p.make.join(' / ')}\n확인: ${p.check}`,'콘티를 글로 복사했어요');}
+$('#pickSB').addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(!b)return;S.sb=b.dataset.sb;drawSB();saveUI();});
+drawSB();
+
+/* ── 04 갱신 ── */
+function drawRenew(){$('#pickR').innerHTML=R.map((r,i)=>`<button class="pc" aria-pressed="${S.r===i}" data-r="${i}"><img src="img/${EX['R'+i].img}" alt="" loading="lazy"><span class="pt"><b>${'ABCD'[i]} ${esc(r.title)}</b><small>${esc(r.tt)}</small></span></button>`).join('');
+ const r=R[S.r];$('#stageRenew').innerHTML=`<div class="exbox">${ex('R'+S.r)}<p class="cap">힉스필드 예시 시안 · 글씨는 실제 문구를 얹은 것</p></div>${detHTML(r,`기존 회원 갱신 · ${'ABCD'[S.r]}안`,`${S.r+1} / 4`)}`;
+ $('#stageRenew').dataset.txt=planText(r,`[갱신 ${'ABCD'[S.r]}안] ${r.title}`);}
+$('#pickR').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;S.r=+b.dataset.r;drawRenew();saveUI();});
+$('#stageRenew').addEventListener('click',e=>{if(e.target.closest('[data-pcopy]'))copyNote($('#stageRenew').dataset.txt,'기획을 복사했어요');const s=e.target.closest('[data-step]');if(s){S.r=(S.r+(+s.dataset.step)+4)%4;drawRenew();saveUI();}});
+drawRenew();
+
+/* ── 05 문자나라 ── */
+let fills=store.get('q27-fill',{}),edits=store.get('q27-edit',{}),sent=store.get('quoka27-sent',{}),editing=false;
+const mailOf=m=>{if(!m.sms)return null;if(m.mail)return m.mail;const L=txtOf(m).split('\n');const s=L[0].startsWith('[쿼카연구회]')?L[0]:'[쿼카연구회] '+L[0].replace(/^\[[^\]]*\]\s*/,'');const body=L.slice(1).filter(l=>!(l.startsWith('※')&&l.includes('이메일'))).join('\n').replace(/^\n+/,'');return {s,b:body+'\n\n'+MAIL_FOOT};};
+const txtOf=m=>edits[m.id]!=null?edits[m.id]:m.text;
+const PHS=[...new Set(M.flatMap(m=>[m.text,(m.mail||{}).b||''].join('\n').match(/【[^】]+】/g)||[]).map(x=>x.slice(1,-1)))];
+const PH_HINT={'신규 신청 링크':'구글 폼 · 신청 페이지 주소','갱신 신청 메뉴':'예: 내 정보 › 2027 갱신 신청','이름':'비워 두면 문자나라 이름 넣기','오픈카톡방 링크':'1월 초에 만들기','입장 코드':'','은행 · 계좌번호 · 예금주':'공개 채널 글엔 안 들어가요','예: 이름+학교':'예: 김쿼카쿼카초','가입 코드':'2027 모여라, 쿼카','모여라, 쿼카 주소':'','총회 시간 · 장소':'예: 14시 · ○○교육지원청','위임장 제출 방법':'예: 구글 폼 링크','문의 연락처':'대표 메일 · 번호','마감 시각':'예: 밤 12시','이메일 추가 방법':'예: 캘린더에서 갱신 신청 고치기'};
+const fill=t=>t.replace(/【([^】]+)】/g,(a,k)=>fills[k]?fills[k]:a);
+function bubble(t){return esc(t).split('\n').map(l=>{let h=l.replace(/【([^】]+)】/g,(a,k)=>fills[k]?`<mark class="fv">${esc(fills[k])}</mark>`:`<mark class="ph">${a}</mark>`);return /해외|이메일로도/.test(l)?`<mark class="tr">${h}</mark>`:h;}).join('\n');}
+function bytes(s){let b=0;for(const ch of s){const c=ch.codePointAt(0);b+=c===10?2:(c>127?2:1);}return b;}
+function drawFills(){$('#fills').innerHTML=PHS.map(k=>`<label>${esc(k)} <span>${esc(PH_HINT[k]||'')}</span><input data-ph="${esc(k)}" value="${esc(fills[k]||'')}" class="${fills[k]?'on':''}" autocomplete="off"></label>`).join('');pillFill();}
+function pillFill(){$('#fillPill').textContent=`채운 칸 ${PHS.filter(k=>fills[k]).length} / ${PHS.length}`;}
+$('#fills').addEventListener('input',e=>{const i=e.target.closest('[data-ph]');if(!i)return;const v=i.value.trim();if(v)fills[i.dataset.ph]=v;else delete fills[i.dataset.ph];i.classList.toggle('on',!!v);store.set('q27-fill',fills);pillFill();drawPhone();drawSide();});
+const MF=[['all','전체'],['new','신규'],['renew','갱신']];
+const GO={new:0,renew:1,both:2};const visibleMsgs=()=>M.filter(m=>S.mf==='all'||m.tr===S.mf||m.tr==='both').sort((a,b)=>GO[a.tr]-GO[b.tr]);
+const AV={new:{expression:'excited',accessory:['pom-beanie:pink']},renew:{expression:'happy',accessory:['beanie:mint']},both:{expression:'idea',accessory:['headphones:pink']}};
+function drawList(){$('#mFilter').innerHTML=MF.map(([k,l])=>`<button aria-pressed="${S.mf===k}" data-mf="${k}">${l}<small>${k==='all'?M.length:M.filter(m=>m.tr===k||m.tr==='both').length}</small></button>`).join('');
+ const L=visibleMsgs();let g='',h='';
+ L.forEach(m=>{const grp=m.tr==='new'?'신규 회원':m.tr==='renew'?'기존 회원 갱신':'함께 (신규 + 갱신)';if(grp!==g){h+=`<div class="ml-g">${grp}</div>`;g=grp;}
+  h+=`<button class="mi" aria-pressed="${S.mid===m.id}" data-mid="${m.id}"><span class="av ${m.tr}"><img src="${face(AV[m.tr])}" alt=""></span><span class="tx"><b><i class="mk ${m.sms?'sms':'ann'}">${m.k}</i>${mailOf(m)?'<i class="mk mail">+메일</i>':''}${esc(m.t)}</b><small>${esc(m.d)} · ${esc(m.to)}</small></span><span class="ck${sent[m.id]?' on':''}" aria-label="${sent[m.id]?'보냄':'안 보냄'}">✓</span></button>`;});
+ $('#mList').innerHTML=h;}
+function drawPhone(){const m=M.find(x=>x.id===S.mid)||M[0];S.mid=m.id;const t=fill(txtOf(m)),b=bytes(t),lim=m.sms?(b<=90?90:2000):0,kind=m.sms?(b<=90?'SMS':'LMS'):'';
+ $('#phone').innerHTML=`<div class="ph-h"><b>${esc(m.k)} · ${esc(m.t)}</b><span class="by${m.sms&&b>2000?' over':''}">${m.sms?`${kind} · ${b.toLocaleString()} / ${lim.toLocaleString()} byte`:`${[...t].length.toLocaleString()}자`}</span></div>
+ <div class="screen">${editing?`<textarea id="edTa" aria-label="글 고치기">${esc(txtOf(m))}</textarea>`:`<div class="chat-h"><span class="face"><quoka-face id="chatFace" live expression="${AV[m.tr].expression}" accessory="${AV[m.tr].accessory[0]}" size="40" sleep-after="0" label="쿼카연구회"></quoka-face></span><span><b>쿼카연구회</b><small>${esc(m.ch)}</small></span></div><span class="to">받는 분 · ${esc(m.to)}</span><div class="bubble">${bubble(txtOf(m))}</div>`}</div>
+ <div class="ph-f"><span>발신 · <b>쿼카연구회</b></span><span class="row" style="gap:6px"><button class="btn s" style="height:30px;background:rgba(255,255,255,.14);color:#fff" data-edit>${editing?'다 고쳤어요':'글 고치기'}</button>${edits[m.id]!=null?'<button class="btn s" style="height:30px;background:rgba(255,255,255,.14);color:#fff" data-reset>원래대로</button>':''}</span></div>
+ <div class="ph-btn"><button data-copy>복사하기</button>${m.sms?`<a class="go" href="${MZ}" target="_blank" rel="noopener" data-copygo>복사하고 문자나라 열기</a>`:`<button class="go" data-next>다음 글 ›</button>`}</div>`;
+ if(editing){const ta=$('#edTa');ta.focus();ta.addEventListener('input',()=>{edits[m.id]=ta.value;store.set('q27-edit',edits);const t2=fill(ta.value),b2=bytes(t2);$('.ph-h .by').textContent=m.sms?`${b2<=90?'SMS':'LMS'} · ${b2.toLocaleString()} / ${(b2<=90?90:2000).toLocaleString()} byte`:`${[...t2].length}자`;});}}
+function drawSide(){const m=M.find(x=>x.id===S.mid)||M[0],ml=mailOf(m);
+ let h=`<div class="box"><h4>보낼 때</h4><dl class="kv"><dt>언제</dt><dd>${esc(m.d)}</dd><dt>누구</dt><dd>${esc(m.to)}</dd><dt>어디</dt><dd>${esc(m.ch)}</dd></dl>${m.note?`<p class="note">확인할 것 · ${esc(m.note)}</p>`:''}
+ <label class="sw2"><span>보냄 표시</span><span class="switch"><input type="checkbox" id="sentSw"${sent[m.id]?' checked':''}><i></i></span></label></div>`;
+ if(ml){const s=fill(ml.s),b=fill(ml.b);h+=`<div class="box"><h4><span class="mk mail" style="font-size:12px;border-radius:6px;padding:2px 6px">이메일</span>이메일로도 보내기</h4><p>"이메일로도 안내해 주세요"에 체크한 선생님께 같은 날 숨은참조로.</p><div class="mailp"><b>${esc(s)}</b>${esc(b)}</div><div class="row"><button class="btn s" data-mcopy="s">제목 복사</button><button class="btn s" data-mcopy="b">본문 복사</button><a class="btn s o" href="mailto:?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}">메일 앱으로 열기</a></div><p class="note">받는 사람 명단은 06 신청서 탭에서 정리해 복사해요.</p></div>`;}
+ else h+=`<div class="box"><h4>단톡방 · SNS 글</h4><p>문자 대신 단톡방 공지나 게시판에 올리는 글이에요. 해외여행 안내 한 줄(보라색 표시)이 들어 있어요.</p><div class="row" style="margin-top:10px"><button class="btn s" data-goto="form">신청서 체크 칸 보기</button></div></div>`;
+ $('#mSide').innerHTML=h;
+ $('#sentSw').addEventListener('change',e=>{if(e.target.checked)sent[m.id]=1;else delete sent[m.id];store.set('quoka27-sent',sent);drawList();countSent();if(e.target.checked){toast('보냄으로 표시했어요','excited');const f=$('#mzFace');if(f&&f.react)f.react('giggle');}});}
+function countSent(){const n=Object.keys(sent).filter(k=>M.some(m=>m.id===k)).length;$('#sMsgS').textContent=`보냄 ${n} · 이메일 함께 ${M.filter(m=>m.sms).length}`;}
+function drawMsg(){drawList();drawPhone();drawSide();}
+$('#mFilter').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;S.mf=b.dataset.mf;const L=visibleMsgs();if(!L.some(m=>m.id===S.mid))S.mid=L[0].id;editing=false;drawMsg();saveUI();});
+$('#mList').addEventListener('click',e=>{const b=e.target.closest('[data-mid]');if(!b)return;S.mid=b.dataset.mid;editing=false;drawMsg();saveUI();});
+$('#phone').addEventListener('click',async e=>{const m=M.find(x=>x.id===S.mid);
+ if(e.target.closest('[data-edit]')){editing=!editing;drawPhone();if(!editing)drawSide();return;}
+ if(e.target.closest('[data-reset]')){delete edits[m.id];store.set('q27-edit',edits);editing=false;drawPhone();drawSide();return;}
+ if(e.target.closest('[data-next]')){const L=visibleMsgs(),i=L.findIndex(x=>x.id===m.id);S.mid=L[(i+1)%L.length].id;drawMsg();saveUI();return;}
+ if(e.target.closest('[data-copy]')||e.target.closest('[data-copygo]')){const t=fill(txtOf(m));const left=(t.match(/【[^】]+】/g)||[]).filter(x=>x!=='【이름】');const ok=await copy(t);
+  toast(ok?(left.length?`복사했어요 · 빈칸 ${left.length}개가 남았어요`:'복사했어요 · 붙여 넣으세요'):'복사가 막혔어요. 글을 길게 눌러 복사해 주세요',ok?(left.length?'worried':'happy'):'worried');
+  const f=$('#chatFace');if(f&&f.react)f.react(left.length?'shake':'hop');}});
+$('#mSide').addEventListener('click',e=>{const b=e.target.closest('[data-mcopy]');if(!b)return;const m=M.find(x=>x.id===S.mid),ml=mailOf(m);copyNote(fill(b.dataset.mcopy==='s'?ml.s:ml.b),b.dataset.mcopy==='s'?'메일 제목을 복사했어요':'메일 본문을 복사했어요');});
+drawFills();drawMsg();countSent();
+$('#hCount').textContent=M.length+'개';$('#sMsg').innerHTML=`${M.length}<i>개</i>`;
+
+/* ── 06 신청서 ── */
+const DIVS=['AI 사회정서','AI RAS','AI 콘텐츠 제작','AI 바이브코딩','피지컬AI'];
+const SIDO=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const mailBlock=(p)=>`<div class="mailopt"><div class="row1"><quoka-face id="${p}Face" live expression="smile" size="64" sleep-after="0" label="안내 쿼카"></quoka-face><label class="cb"><input type="checkbox" id="${p}Opt"><span>이메일로도 안내해 주세요<small>모든 안내는 문자로 가요. 해외여행이 예정되어 문자 확인이 어려울 수 있으면 체크해 주세요. 같은 안내를 이메일로도 보내 드려요.</small></span></label></div>
+<div class="reveal" id="${p}Rev" hidden><label class="f"><span>안내 받을 이메일 <small>필수</small></span><input type="email" id="${p}Mail" placeholder="name@school.kr" autocomplete="email" inputmode="email"><span class="err" id="${p}Err" aria-live="polite"></span></label>
+<div class="two2"><label class="f"><span>해외에 계시는 기간 <small>선택 · 출발</small></span><input type="date" id="${p}From" min="2026-12-01" max="2027-03-31"></label><label class="f"><span>&nbsp;<small>돌아오는 날</small></span><input type="date" id="${p}To" min="2026-12-01" max="2027-03-31"></label></div>
+<label class="cb" style="font-size:13.5px"><input type="checkbox" id="${p}MailOk"><span>(이메일 선택 시 필수) 이메일 주소와 해외 체류 기간을 2027 회원 안내에만 쓰는 데 동의해요<small>【2027. 2. 28.】 뒤에 지워요</small></span></label></div></div>`;
+const agree=`<details class="agree"><summary>개인정보 수집·이용 안내 펼쳐 보기</summary><table><tr><th>모으는 것</th><td>이름, 학교, 지역, 휴대폰 번호, 관심 분과 · (선택) 이메일 주소, 해외 체류 기간</td></tr><tr><th>쓰는 곳</th><td>2027 회원 안내(문자 · 이메일), 회비 확인, 총회 안내</td></tr><tr><th>두는 기간</th><td>【2027. 12. 31.】까지 · 이메일과 해외 기간은 【2027. 2. 28.】 뒤 지움</td></tr></table></details>`;
+$('#fNew').insertAdjacentHTML('beforeend',`<div class="two2"><label class="f"><span>이름</span><input type="text" placeholder="김쿼카" autocomplete="name"></label><label class="f"><span>학교</span><input type="text" placeholder="쿼카초등학교"></label></div>
+<div class="two2"><label class="f"><span>지역</span><select>${SIDO.map(s=>`<option>${s}</option>`).join('')}</select></label><label class="f"><span>휴대폰 번호</span><input type="tel" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></label></div>
+<p class="f" style="margin-top:-6px"><span class="hint">모집 · 입회 안내는 모두 이 번호로 문자로 보내요.</span></p>
+<div class="f"><span>관심 분과 <small>여러 개 골라도 돼요</small></span><div class="opt">${DIVS.map(d=>`<label><input type="checkbox">${d}</label>`).join('')}</div></div>
+${mailBlock('n')}${agree}<label class="cb" style="font-size:14px;margin-bottom:14px"><input type="checkbox" id="nAgree"><span>(필수) 개인정보 수집·이용에 동의해요</span></label><button class="btn p" type="submit" style="width:100%">신청하기</button>`);
+$('#fRenew').insertAdjacentHTML('beforeend',`<div class="two2"><label class="f"><span>이름 · 소속 <small>로그인 정보</small></span><input type="text" value="햇살쌤 · 쿼카초" readonly></label><label class="f"><span>휴대폰 번호 확인</span><input type="tel" value="010-••••-1042" inputmode="tel"></label></div>
+<p class="f" style="margin-top:-6px"><span class="hint">번호가 바뀌었으면 고쳐 주세요. 1월 안내 문자가 이 번호로 가요.</span></p>
+<div class="f"><span>2027 분과 <small>갱신 후에도 바꿀 수 있어요</small></span><div class="opt">${DIVS.map((d,i)=>`<label><input type="radio" name="rdiv"${i===0?' checked':''}>${d}</label>`).join('')}</div></div>
+${mailBlock('r')}<label class="cb" style="font-size:14px;margin-bottom:14px"><input type="checkbox" id="rAgree" checked><span>(필수) 2027 회원 안내를 위한 개인정보 이용에 동의해요</span></label><button class="btn p" type="submit" style="width:100%">2027 갱신 신청하기</button>`);
+const RE_MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+['n','r'].forEach(p=>{const opt=$('#'+p+'Opt'),rev=$('#'+p+'Rev'),mail=$('#'+p+'Mail'),err=$('#'+p+'Err'),fc=()=>$('#'+p+'Face');
+ opt.addEventListener('change',()=>{rev.hidden=!opt.checked;const f=fc();if(!f)return;if(opt.checked){f.setAttribute('accessory','sunglasses-up:pink');f.setAttribute('expression','excited');setTimeout(()=>f.react&&f.react('hop'),220);toast('즐거운 여행 되세요! 이메일로도 보내 드릴게요','excited');mail.focus();}else{f.setAttribute('accessory','');f.setAttribute('expression','smile');}});
+ mail.addEventListener('input',()=>{const v=mail.value.trim(),f=fc();if(!v){err.textContent='';err.className='err';f&&f.setAttribute('expression','excited');return;}if(RE_MAIL.test(v)){err.textContent='이 주소로도 보내 드려요';err.className='ok';f&&f.setAttribute('expression','happy');}else{err.textContent='주소 모양을 확인해 주세요 (예: name@school.kr)';err.className='err';f&&f.setAttribute('expression','worried');}});
+ $('#f'+(p==='n'?'New':'Renew')).addEventListener('submit',e=>{e.preventDefault();const probs=[];if(opt.checked){if(!RE_MAIL.test(mail.value.trim()))probs.push('이메일 주소');if(!$('#'+p+'MailOk').checked)probs.push('이메일 이용 동의');}if(!$('#'+p+'Agree').checked)probs.push('개인정보 동의');
+  if(probs.length){toast(`${probs.join(' · ')}을(를) 확인해 주세요`,'worried');const f=fc();f&&f.react&&f.react('shake');if(opt.checked&&!RE_MAIL.test(mail.value.trim()))mail.focus();}
+  else toast('견본이라 보내지지 않아요. 이대로 문항을 만들면 돼요 : )','happy');});});
+$('#specNew').textContent=`[2027 쿼카 신규 회원 신청서 문항]
+1. 이름 (필수 · 단답)
+2. 학교 (필수 · 단답)
+3. 지역 (필수 · 드롭다운: 시·도 17곳)
+4. 휴대폰 번호 (필수 · 단답)
+   설명: 모집 · 입회 안내는 모두 이 번호로 문자로 보내 드려요.
+5. 관심 분과 (필수 · 체크박스 여러 개)
+   AI 사회정서 / AI RAS(Reading·Art·Sports) / AI 콘텐츠 제작 / AI 바이브코딩 / 피지컬AI
+6. 안내 받는 방법 (필수 · 객관식)
+   ○ 문자로 충분해요
+   ○ 이메일로도 안내해 주세요
+   설명: 모든 안내는 문자로 가요. 해외여행이 예정되어 문자 확인이 어려울 수 있으면 "이메일로도 안내해 주세요"를 골라 주세요.
+   → 구글 폼: '답변을 기준으로 섹션 이동'으로 "이메일로도"를 고르면 7–9번 섹션으로
+7. 안내 받을 이메일 주소 (필수 · 단답 · 응답 확인: 이메일)
+8. 해외에 계시는 기간 (선택 · 단답, 예: 1. 2.–1. 20.)
+9. 이메일 · 해외 기간 이용 동의 (필수 · 체크박스)
+   "이메일 주소와 해외 체류 기간을 2027 회원 안내에만 쓰고 【2027. 2. 28.】 뒤에 지워요."
+10. 하고 싶은 것 · 궁금한 것 (선택 · 장문)
+11. 개인정보 수집·이용 동의 (필수)
+   모으는 것: 이름, 학교, 지역, 휴대폰 번호, 관심 분과 · (선택) 이메일 주소, 해외 체류 기간
+   쓰는 곳: 2027 회원 안내(문자 · 이메일), 회비 확인, 총회 안내
+   두는 기간: 【2027. 12. 31.】까지`;
+$('#specRenew').textContent=`[모여라, 쿼카 캘린더 · 2027 갱신 신청에 더할 것]
+화면
+- 갱신 신청 창에 "안내 받는 방법" 칸
+  □ 이메일로도 안내해 주세요 (해외여행 등으로 문자 확인이 어려울 때)
+  → 체크하면 "안내 받을 이메일", "해외에 계시는 기간(선택)", "이메일 이용 동의"가 열림
+  → 체크했는데 이메일이 비었거나 모양이 틀리면 신청 단추를 막고 이유를 보여 줌
+- 휴대폰 번호 확인 칸: 가입 때 번호를 가운데 가려 보여 주고 고칠 수 있게
+- 이미 갱신한 회원도 "이메일로도 받기"를 나중에 켜고 끌 수 있게 (내 정보)
+
+저장 (2027 갱신 기록)
+- email_opt_in (예/아니요) · notice_email · abroad_from · abroad_to · email_consent_at · phone_checked_at
+
+운영 관리 › 갱신 신청
+- 목록에 "이메일도" 표시 + 거르기
+- "이메일 받을 명단 복사" 단추 (쉼표로 이은 주소 → 숨은참조)
+- 문자 보낸 날 체크 옆에 "이메일도 보냄" 체크
+- 【2027. 2. 28.】 뒤 notice_email · abroad_* 지우기 (동의 문구와 같은 날)`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-pre]');if(b)copyNote($('#'+b.dataset.copyPre).textContent,'문항을 복사했어요');const l=e.target.closest('[data-copy-line]');if(l)copyNote(TRAVEL_LINE,'공지에 넣을 한 줄을 복사했어요');});
+let emails=[];
+function parseMails(){const raw=$('#ePaste').value;const found=raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];const seen=new Set();emails=[];found.forEach(m=>{const k=m.toLowerCase();if(!seen.has(k)){seen.add(k);emails.push(m)}});
+ const dup=found.length-emails.length;$('#eList').innerHTML=emails.map(m=>`<span>${esc(m)}</span>`).join('')+(dup?`<span class="bad">겹친 주소 ${dup}개 뺐어요</span>`:'');$('#ePill').textContent=emails.length+'명';$('#eCopy').disabled=!emails.length;}
+$('#ePaste').addEventListener('input',parseMails);
+$('#eCopy').addEventListener('click',()=>copyNote(emails.join(', '),`${emails.length}명 주소를 복사했어요 · 숨은참조에 붙여 넣으세요`));
+$('#eClear').addEventListener('click',()=>{$('#ePaste').value='';parseMails();});
+
+/* ── 08 모집 페이지 ── */
+$('#jView').addEventListener('click',e=>{const b=e.target.closest('[data-jv]');if(!b)return;$$('#jView button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jFrame').classList.toggle('m',b.dataset.jv==='m');});
+
+/* ── 07 리서치 ── */
+$('#notes').innerHTML=NOTES.map(([b,p,e])=>`<div class="box"><b>${esc(b)}</b><p>${esc(p)}</p><em>${esc(e)}</em></div>`).join('');
+
+/* ── 크게 보기 ── */
+const lb=$('#lb');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;$('#lbImg').src=b.dataset.lb;$('#lbImg').alt=b.dataset.cap||'';$('#lbCap').textContent=b.dataset.cap||'';try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+$('#lbX').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* 시작 */
+const h0=(location.hash||'').slice(1);setTab(TABS.some(t=>t[0]===h0)?h0:S.tab);
+
+}
+</script>
+
+</body>
+</html>
