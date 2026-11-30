@@ -86,6 +86,22 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-w
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ptrack{animation:none}.prow{overflow-x:auto}}
 @media(max-width:600px){.ptrack img{height:120px}}
+/* 연구하는 쿼카되기 */
+.star{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:end;border-radius:28px;padding:30px 34px 0;margin-bottom:14px;color:#1d1418;background:linear-gradient(115deg,#FFFFFF 0%,#FFF3F6 34%,#F9C2CD 62%,#E25570 84%,#B3142F 100%);box-shadow:inset 0 0 0 1px rgba(200,32,61,.12)}
+.star::before{content:"";position:absolute;right:-60px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);pointer-events:none}
+.star-t{position:relative;padding-bottom:30px}
+.star-k{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#fff;background:#C8203D;border-radius:999px;padding:6px 13px;letter-spacing:.02em}
+.star-k svg{width:15px;height:15px}
+.star h3{margin:14px 0 8px;font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.05em;font-weight:900}
+.star p{margin:0 0 16px;font-size:16px;line-height:1.6;color:#4a3d43;max-width:46em}
+.star-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px}
+.star-l li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:baseline;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+.star-l b{color:#C8203D;font-weight:900;font-variant-numeric:tabular-nums}
+.star-l li.next b{color:#1F3460}
+.star-fig{position:relative;align-self:end;justify-self:center}
+.star-fig img{display:block;width:210px;height:auto;filter:drop-shadow(0 14px 18px rgba(90,0,20,.28))}
+.star-fig .spk{color:#fff}
+@media(max-width:860px){.star{grid-template-columns:1fr;padding:24px 20px 0}.star-fig img{width:150px}.star-l li{grid-template-columns:4.6em minmax(0,1fr);font-size:14px}}
 /* achievements */
 .shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:30px}
 .shead .note{font-size:14px;color:var(--mute);text-align:right}
@@ -239,6 +255,20 @@ footer .lg{background:#fff;border-radius:999px;padding:7px 14px;display:flex}foo
 <section class="band" id="done">
   <div class="wrap">
     <div class="shead"><div><h2>2026년, 쿼카가<br>교실에서 해 본 것</h2><p class="lede">말로만 하는 연구가 아니라, 직접 수업하고 대회를 열고 자료를 만들었어요. 올해 쿼카가 남긴 열 가지 성과예요.</p></div><p class="note">2026 쿼카의 AI 스쿱마켓 사진 기록에서</p></div>
+    <article class="star" aria-labelledby="starT">
+      <div class="star-t">
+        <span class="star-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3zm0 4H6v1a3 3 0 0 0 1.4 2.5A7 7 0 0 1 7 8zm10 0v1a7 7 0 0 1-.4 2.5A3 3 0 0 0 18 8V7z"/></svg>2026 가장 눈부신 성과</span>
+        <h3 id="starT">연구하는 쿼카되기</h3>
+        <p>연구대회를 준비하는 선생님 곁에서 함께 쓰고 함께 고친 러닝메이트 프로젝트예요. 그 경험으로 쿼카연구회가 서울대학교 사범대학 교육행정연수원의 「연구하는 교사 되기」 과정을 직접 운영했고, 올해 회원 선생님들이 연구대회에서 줄줄이 입상했어요.</p>
+        <ul class="star-l">
+          <li><b>2026</b><span>서울대 사범대 교육행정연수원 「연구하는 교사 되기」 1기 · 2기 운영</span></li>
+          <li><b>4. 9.~</b><span>「연구하는 쿼카되기」 러닝메이트 특강 · 연구대회 컨설팅</span></li>
+          <li><b>2026</b><span>회원 선생님들의 연구대회 입상 소식이 이어졌어요</span></li>
+          <li class="next"><b>2027</b><span>「연구하는 교사 되기」 1기 · 2기 운영 예정 — 함께 연구할 선생님을 기다려요</span></li>
+        </ul>
+      </div>
+      <div class="star-fig"><img src="hooray.png" alt="두 팔을 들고 기뻐하는 양 옷 쿼카"><span class="spk" style="--s:26px;--d:.2s;left:-8%;top:14%"><svg viewBox="-1 -1 2 2"><path fill="currentColor" d="M0,-1C.12,-.12 .12,-.12 1,0C.12,.12 .12,.12 0,1C-.12,.12 -.12,.12 -1,0C-.12,-.12 -.12,-.12 0,-1Z"/></svg></span><span class="spk" style="--s:18px;--d:1.1s;right:0;top:4%"><svg viewBox="-1 -1 2 2"><path fill="currentColor" d="M0,-1C.12,-.12 .12,-.12 1,0C.12,.12 .12,.12 0,1C-.12,.12 -.12,.12 -1,0C-.12,-.12 -.12,-.12 0,-1Z"/></svg></span><span class="spk" style="--s:14px;--d:.6s;right:-6%;top:40%"><svg viewBox="-1 -1 2 2"><path fill="currentColor" d="M0,-1C.12,-.12 .12,-.12 1,0C.12,.12 .12,.12 0,1C-.12,.12 -.12,.12 -1,0C-.12,-.12 -.12,-.12 0,-1Z"/></svg></span></div>
+    </article>
     <div class="bento" id="bento"></div>
     <div class="tl" id="tl" aria-label="2026 큰 장면"></div>
     <div class="with">
@@ -277,7 +307,7 @@ footer .lg{background:#fff;border-radius:999px;padding:7px 14px;display:flex}foo
     <div class="tgrid">
       <div class="tc"><h3>하고 싶은 만큼</h3><p>기수제가 아니라 이어 가는 연구회예요. 바쁠 땐 조용히 지켜보고, 여유가 생기면 분과·연수·행사에 들어오면 돼요. 회원방은 말이 없어도 눈치 보지 않는 방이에요.</p></div>
       <div class="tc"><h3>우리 동네에서도</h3><p>지역연구회가 지금 시흥 · 부천 · 안산 · 평택에서 열려 있어요. 우리 지역에 없다면 지역 선생님이 직접 신청해서 열 수 있고, 운영 방법은 기획위원회가 함께 챙겨요.</p></div>
-      <div class="tc"><h3>2027년 한 해</h3><ul><li><b>1. 23.(토)</b><span>2027 총회</span></li><li><b>4–7·9·10·12월</b><span>대면 정기모임 (예정)</span></li><li><b>11월</b><span>제2회 JUST VUILD 교사 바이브코딩 해커톤 (예정)</span></li></ul></div>
+      <div class="tc"><h3>2027년 한 해</h3><ul><li><b>1. 23.(토)</b><span>2027 총회</span></li><li><b>4–7·9·10·12월</b><span>대면 정기모임 (예정)</span></li><li><b>1·2기</b><span>서울대 사범대 교육행정연수원 「연구하는 교사 되기」 운영 (예정)</span></li><li><b>11월</b><span>제2회 JUST VUILD 교사 바이브코딩 해커톤 (예정)</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -346,7 +376,7 @@ const DONE=[
 {c:'media',t:'AI미디어교육연구',d:'AI 영상과 미디어 리터러시를 교실 수업으로 잇는 방법을 연구했어요',k:'wide'}];
 const TL=[['7. 4.','쌤티나는 바이브코딩 교사 대회 · 비상교육'],['8. 12.–14.','에듀플러스위크 미래교육박람회 부스 · COEX'],['9. 18.','레고 에듀케이션 CSAI 11+ 사례 발표회'],['10. 13.','클리포 서·논술형 평가도구 연수'],['10. 24.','천재교육 T셀파 × 브루 AI 영상 워크숍'],['10. 29.','GESA Awards Korea with 러닝스파크'],['11. 7.','제1회 JUST VUILD IT 교사 바이브코딩 해커톤'],['11. 28.','경기교육연구 페스타 2026 · 쿼카의 AI 스쿱마켓 부스']];
 const PARTNERS=['한국교총','국가데이터처','경기온라인학교','천재교육 T셀파','비상교육','미래엔','미리캔버스','레고에듀케이션','티처빌','러니','클리포','위툰','러닝스파크'];
-const PROJECTS=['하이러닝 꾸러미 제작','AI 동화작가 데뷔 프로젝트','국가데이터처 통계교육 자료 개발','미래엔 사회 지역화 콘텐츠','미리캔버스 수업사례 TF','비상 샘퀴즈 제작단','비상 연구대회 러닝메이트','에듀플러스위크 박람회 팀','연구하는 쿼카되기'];
+const PROJECTS=['하이러닝 꾸러미 제작','AI 동화작가 데뷔 프로젝트','국가데이터처 통계교육 자료 개발','미래엔 사회 지역화 콘텐츠','미리캔버스 수업사례 TF','비상 샘퀴즈 제작단','비상 연구대회 러닝메이트','에듀플러스위크 박람회 팀','연구하는 쿼카되기 · 서울대 연구하는 교사 되기'];
 const IC={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="2"/>',cam:'<rect x="3" y="7" width="13" height="11" rx="2" fill="currentColor"/><path d="M16 11l5-3v9l-5-3z" fill="currentColor"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3" fill="currentColor"/><path d="M12 8V4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="3.5" r="1.6" fill="currentColor"/><circle cx="9.5" cy="13" r="1.4" fill="#fff"/><circle cx="14.5" cy="13" r="1.4" fill="#fff"/>'};
 const TYPES={
 S:{name:'마음 통역사 쿼카',div:'AI 사회정서',c:'#D9475A',ic:'heart',tags:['공감 레이더','마음 데이터','관계 설계'],line:'아이들 마음을 먼저 읽고, 데이터로 다음 발판을 놓는 선생님',act:'LUMOS로 마음 읽기',past:['AI 동화작가 프로젝트','AI사회정서 수업사례집']},
