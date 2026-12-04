@@ -197,10 +197,10 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
 <header class="top"><div class="wrap">
  <a class="brand" href="#home"><img src="../assets/tio-wave.webp" alt=""><span><span class="bf">교사크리에이터협회</span><span class="bs">교크협</span> 경기지회</span></a>
  <nav aria-label="바로가기"><a href="#flow">연수 흐름</a><a href="#pad">강의 자료</a><a href="#greet">인사 말씀</a><a href="#people">함께하는 선생님</a><a href="#join">교크협 소식</a></nav>
- <button type="button" class="bgm" id="bgm" aria-pressed="false" title="배경음악 켜기" aria-label="배경음악(캐롤) 켜고 끄기"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bl">음악 켜기</span></button>
+ <button type="button" class="bgm" id="bgm" aria-pressed="false" title="배경음악 켜기" aria-label="배경음악 켜고 끄기"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bl">음악 켜기</span></button>
  <a class="btn sm" data-link="padlet" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">강의자료 패들렛</a>
 </div></header>
-<audio id="bgmA" src="../assets/carol.mp3" loop preload="none"></audio>
+<audio id="bgmA" src="../assets/bgm-popup-market.mp3" loop preload="none"></audio>
 
 <div class="bigcd" id="bigcd" aria-live="assertive" aria-label="라이브 시작 카운트다운">
  <button class="bc-x" id="bcX" type="button" aria-label="닫기">×</button>
@@ -439,7 +439,7 @@ function bcOpen(){if(BC.shown)return;BC.shown=true;bcLayout();bc.classList.add('
   if(!au.paused)fade(.12,800);BC.raf=requestAnimationFrame(bcFrame)}
 function bcClose(){cancelAnimationFrame(BC.raf);bc.classList.remove('vis');setTimeout(function(){bc.classList.remove('on')},550)}
 $('#bcX').addEventListener('click',bcClose);$('#bcGo').addEventListener('click',bcClose);addEventListener('resize',function(){if(bc.classList.contains('on'))bcLayout()});
-/* 배경음악(캐롤): 처음 누르거나 키를 칠 때 시작(브라우저가 소리 자동 재생을 막아서) · 끄면 기억 */
+/* 배경음악: 처음 누르거나 키를 칠 때 시작(브라우저가 소리 자동 재생을 막아서) · 끄면 기억 */
 var au=$('#bgmA'),bb=$('#bgm'),BK='kk1215:bgm',fadeT=0,wasOn=false;
 function bpref(v){try{if(v===undefined)return localStorage.getItem(BK);localStorage.setItem(BK,v)}catch(e){return null}}
 function bui(on){bb.setAttribute('aria-pressed',on?'true':'false');$('.bl',bb).textContent=on?'음악 끄기':'음악 켜기';bb.title=on?'배경음악 끄기':'배경음악 켜기'}
