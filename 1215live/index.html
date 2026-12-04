@@ -193,7 +193,7 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
    <div class="legend">
     <div><b>발표 16분</b>수상작 한 줄 소개 → 준비 과정(언제·무엇을) → 보고서·영상에서 힘준 곳 → 첫 도전 팁 한 가지</div>
     <div><b>Q&amp;A 4분</b>연사 선생님이 직접 진행해요. 03 탭의 ★ 추천 질문이나 채팅 질문 중에서 골라 답해 주세요.</div>
-    <div><b>전환 1분 안</b>박수 + 축하 한 줄 → 교크협 모집 릴스 34초 → 다음 연사 소개</div>
+    <div><b>전환 1분 안</b>박수 → 교크협 모집 릴스 34초 → 다음 연사 축하 한 줄로 시작</div>
    </div>
    <p class="note">발표 14분쯤 채팅(또는 개인 메시지)으로 "⏰ 2분 남았어요" 신호를 드려요.</p>
   </div>
@@ -288,10 +288,10 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
  <details class="acc" open style="margin-top:0">
   <summary><span class="no">01</span><span class="tt">라이브 한 바퀴</span><span class="pill">다섯 번 반복</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
   <div class="acc-b"><div class="flow" style="margin-top:0">
-   <div><small>① 소개</small><b>사회자 소개 멘트</b><span>30초 · 수상명 + 사전 질문 한 줄</span></div>
+   <div><small>① 소개</small><b>사회자 축하 한 줄</b><span>대회명 + 수상 축하</span></div>
    <div><small>② 발표</small><b>연사 화면 공유</b><span>16분 · 14분에 시간 신호</span></div>
    <div><small>③ Q&amp;A</small><b>연사가 직접 진행</b><span>4분 · 추천 질문 + 채팅</span></div>
-   <div class="hot"><small>④ 전환</small><b>축하 한 줄 + 모집 릴스</b><span>사회자 화면 공유 · 34초</span></div>
+   <div class="hot"><small>④ 전환</small><b>교크협 모집 릴스</b><span>사회자 화면 공유 · 34초</span></div>
    <div><small>⑤ 다음</small><b>다음 연사 소개</b><span>연사는 미리 공유 준비</span></div>
   </div></div>
  </details>
@@ -311,7 +311,7 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
   </div>
  </details>
  <details class="acc">
-  <summary><span class="no">03</span><span class="tt">사회자 멘트 · 오프닝과 전환</span><span class="pill">복사해서 쓰기</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+  <summary><span class="no">03</span><span class="tt">사회자 멘트 · 오프닝과 연사 축하</span><span class="pill">복사해서 쓰기</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
   <div class="acc-b"><div class="script" id="mcScript"></div></div>
  </details>
  <details class="acc">
@@ -372,7 +372,7 @@ function drawTodo(){$('#todo').innerHTML=TODO.map((t,i)=>`<li><label><input type
 drawTodo();$('#todo').addEventListener('change',e=>{done[e.target.dataset.i]=e.target.checked;store.set('kk-todo',done);drawTodo();});
 
 /* order */
-const TR=[['20:00','오프닝','김햇살 팀장 인사 · 진행 방식 · 패들렛 안내','wave'],...SP.flatMap((s,i)=>{const n=APPS.filter(a=>a.q[s.qi]).length;const row=[s.t,`${s.name}<em>${s.award}</em>`,`${s.contest} ${s.grade} · 발표 16분 + Q&A 4분`,s.tio,n];return i<4?[row,['tr',`${['20:23','20:43','21:03','21:23'][i]}`,'축하 한 줄 · 교크협 모집 릴스 34초']]:[row]}),['21:45','클로징 · 공통 Q&A','다섯 분 한마디 · 패들렛 · 교크협 모집 알림','cheer']];
+const TR=[['20:00','오프닝','김햇살 팀장 인사 · 진행 방식 · 패들렛 안내','wave'],...SP.flatMap((s,i)=>{const n=APPS.filter(a=>a.q[s.qi]).length;const row=[s.t,`${s.name}<em>${s.award}</em>`,`${s.contest} ${s.grade} · 발표 16분 + Q&A 4분`,s.tio,n];return i<4?[row,['tr',`${['20:23','20:43','21:03','21:23'][i]}`,'교크협 모집 릴스 34초 → 다음 연사 축하 한 줄']]:[row]}),['21:45','클로징 · 공통 Q&A','다섯 분 한마디 · 패들렛 · 교크협 모집 알림','cheer']];
 $('#slots').innerHTML=TR.map(r=>r[0]==='tr'?`<li class="slot tr"><time>${r[1]}</time><p>${r[2]}</p></li>`:`<li class="slot"><time>${r[0]}</time><img src="assets/tio-${r[3]}.webp" alt=""><div><h3>${r[1]}</h3><p>${esc(r[2])}</p></div>${r[4]!=null?`<span class="q">사전 질문 ${r[4]}</span>`:'<span></span>'}</li>`).join('');
 
 /* applicants */
@@ -398,20 +398,20 @@ const PIN=`📂 강의자료 패들렛 → ${PAD}\n📢 알립니다! 교사크�
 $('#pinTxt').textContent=PIN;
 const MC=[
  ['20:00','오프닝','안녕하세요, 선생님들! 교사크리에이터협회 경기지회 콘텐츠팀 팀장 김햇살입니다 : )\n화요일 밤, 퇴근하고 쉬고 싶으실 시간에 이렇게 모여 주셔서 정말 감사해요.\n오늘은 「2026 경콘 AWARDS — 수상한 쌤들의 연구대회 경기 필승법!」 특별 라이브예요. 올해 연구대회에서 상을 받은 다섯 분이 결과보다 \'과정\'을 솔직하게 나눠 주실 거예요.\n한 분당 20분, 발표 듣고 짧게 질문 받을게요. 질문은 채팅창에 언제든 남겨 주세요. 미리 보내 주신 질문 35개도 다 읽어 봤어요.\n강의 자료는 채팅창에 고정한 패들렛에 연사별로 모아 둘게요. 그럼 바로 시작해 볼까요?'],
- ['20:23','한세웅 선생님 발표 후','포기하지 않고 다시 도전해 끝내 전국 1등급까지! 한세웅 선생님, 그 집념에 큰 박수 보냅니다 👏'],
- ['20:43','박경민 선생님 발표 후','경기를 넘어 전국까지 닿은 디지털 수업, 정말 대단해요. 박경민 선생님, 전국 2등급 축하드려요!'],
- ['21:03','이서연 선생님 발표 후','교실의 마음을 연구로 길러 낸 이야기, 오래 남을 것 같아요. 이서연 선생님, 경기 1등급 진심으로 축하드려요!'],
- ['21:23','양유선 선생님 발표 후','수업을 영상으로 담아낸다는 게 얼마나 손이 많이 가는 일인지 알기에 더 박수 보내요. 양유선 선생님, 경기 2등급 축하드려요!'],
- ['21:43','김영서 선생님 발표 후','넘어져도 다시 일어서는 오뚝이의 힘, 오늘 제대로 봤어요. 김영서 선생님, 경기 3등급 축하드리고 다음 도전도 응원할게요!'],
+ ['20:05','한세웅 선생님 발표 전','수업혁신사례연구대회에서 멋진 연구 성과를 거두셨는데요~ 한세웅 선생님, 수상을 진심으로 축하드려요! 👏'],
+ ['20:25','박경민 선생님 발표 전','디지털연구대회에서 빛나는 연구 성과를 거두셨어요. 박경민 선생님, 수상을 축하드려요!'],
+ ['20:45','이서연 선생님 발표 전','인성교육 실천사례 연구대회에서 입상하신 이서연 선생님! 교실에서 길러 낸 연구 성과, 정말 축하드려요!'],
+ ['21:05','양유선 선생님 발표 전','교육방송연구대회에서 멋진 연구 성과를 거두셨는데요~ 양유선 선생님, 입상을 축하해요!'],
+ ['21:25','김영서 선생님 발표 전','인성교육 실천사례 연구대회에서 입상하신 김영서 선생님! 꾸준히 도전해 오신 연구 열정에 박수 보내요. 수상 축하드려요!'],
  ['21:45','클로징','다섯 분 선생님, 정말 감사합니다!\n오늘 들으신 것 중에 딱 하나만 내일 해 보셔도 충분해요. 강의 자료는 패들렛에 계속 남겨 둘게요.\n그리고 알립니다~!! 교사크리에이터협회가 2027 신규회원을 모집하고 있어요. 오늘 만난 선생님들처럼 우수하고 연구 열정 가득한 동료들과 함께해요 ^^ 라이브에 함께한 선생님은 12월 16일 수요일까지 지원할 수 있어요. 지원서 링크는 채팅창에 고정해 둘게요.\n결국 사람이 남고, 함께한 시간이 다음 도전의 힘이 되더라고요. 2027 연구대회 현장에서, 그리고 교크협에서 다시 만나요. 감사합니다!']
 ];
 $('#mcScript').innerHTML=MC.map((m,i)=>`<div class="sc"><div class="sc-h"><span><time>${m[0]}</time><b>${m[1]}</b></span><button class="btn s" data-copyel="mc${i}">복사</button></div><p id="mc${i}">${esc(m[2])}</p></div>`).join('');
 const INTRO={
- han:'첫 번째 수상자는 \'4년 집념상\'의 주인공, 한세웅 선생님입니다! 수업혁신사례연구대회 전국 1등급이에요. 한 번에 된 결과가 아니라 포기하지 않고 다시 도전해서 얻은 결과라 더 궁금했는데요. 사전 질문에서도 \'주제는 어디서 얻었는지\', \'보고서 어디에 힘을 줬는지\'를 가장 많이 물어보셨어요. 한세웅 선생님, 모시겠습니다!',
- park:'두 번째는 \'전국 진출상\' 박경민 선생님! 디지털연구대회 전국 2등급이에요. \'에듀테크를 꼭 많이 써야 하나요?\', \'디지털 기기 원래 잘 다루세요?\' 같은 현실 질문이 많이 왔어요. 디지털이 아직 낯선 선생님도 고개를 끄덕이실 이야기, 박경민 선생님께 들어 볼게요!',
- lee:'세 번째는 \'인성 만렙상\' 이서연 선생님입니다. 인성교육 실천사례 연구대회 경기 1등급! \'점점 상향 평준화돼서 입상이 어렵다\'는 고민이 사전 질문에 있었는데요, 그 벽을 어떻게 넘으셨는지 들어 볼게요. 이서연 선생님, 반갑습니다!',
- yang:'네 번째는 \'온에어상\' 양유선 선생님! 교육방송연구대회 경기 2등급이에요. 영상 편집, 저작권, \'방송 원래 잘 아세요?\'까지 질문이 쏟아졌어요. 카메라 앞이 낯선 선생님들께 용기를 주실 거예요. 양유선 선생님, 모시겠습니다!',
- kim:'마지막은 \'오뚝이상\' 김영서 선생님입니다. 인성교육 실천사례 연구대회 경기 3등급! 넘어져도 다시 일어서는 오뚝이처럼, 첫 도전을 고민하는 선생님들께 가장 가까운 이야기를 들려주실 것 같아요. 김영서 선생님, 부탁드립니다!'
+ han:'첫 번째 수상자는 \'4년 집념상\'의 주인공, 한세웅 선생님입니다! 수업혁신사례연구대회에서 수상하셨어요. 한 번에 된 결과가 아니라 포기하지 않고 다시 도전해서 얻은 결과라 더 궁금했는데요. 사전 질문에서도 \'주제는 어디서 얻었는지\', \'보고서 어디에 힘을 줬는지\'를 가장 많이 물어보셨어요. 한세웅 선생님, 모시겠습니다!',
+ park:'두 번째는 \'전국 진출상\' 박경민 선생님! 디지털연구대회에서 수상하셨어요. \'에듀테크를 꼭 많이 써야 하나요?\', \'디지털 기기 원래 잘 다루세요?\' 같은 현실 질문이 많이 왔어요. 디지털이 아직 낯선 선생님도 고개를 끄덕이실 이야기, 박경민 선생님께 들어 볼게요!',
+ lee:'세 번째는 \'인성 만렙상\' 이서연 선생님입니다. 인성교육 실천사례 연구대회에서 입상하셨어요. \'점점 상향 평준화돼서 입상이 어렵다\'는 고민이 사전 질문에 있었는데요, 그 벽을 어떻게 넘으셨는지 들어 볼게요. 이서연 선생님, 반갑습니다!',
+ yang:'네 번째는 \'온에어상\' 양유선 선생님! 교육방송연구대회에서 입상하셨어요. 영상 편집, 저작권, \'방송 원래 잘 아세요?\'까지 질문이 쏟아졌어요. 카메라 앞이 낯선 선생님들께 용기를 주실 거예요. 양유선 선생님, 모시겠습니다!',
+ kim:'마지막은 \'오뚝이상\' 김영서 선생님입니다. 인성교육 실천사례 연구대회에서 입상하셨어요. 넘어져도 다시 일어서는 오뚝이처럼, 첫 도전을 고민하는 선생님들께 가장 가까운 이야기를 들려주실 것 같아요. 김영서 선생님, 부탁드립니다!'
 };
 const local=store.get('kk-intros')||{};
 $('#intros').innerHTML=SP.map(s=>`<div class="sc"><div class="sc-h"><span><time>${s.t}</time><b>${s.name} · ${s.award}</b></span><span class="row"><span class="st" id="st-${s.id}">초안</span><button class="btn s" data-save="${s.id}">저장</button><button class="btn s" data-copyta="ta-${s.id}">복사</button></span></div><textarea id="ta-${s.id}" aria-label="${s.name} 선생님 소개 멘트"></textarea></div>`).join('');
