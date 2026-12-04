@@ -180,11 +180,11 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
 </style>
 </head>
 <body>
-<div class="notice"><div class="wrap"><b>공지</b><span>교크협 경기지회 연구대회 특별 LIVE에 오신 선생님들, 반가워요! 화요일 밤, 다섯 분의 연구 이야기를 함께 들어요 : )</span></div></div>
+<div class="notice"><div class="wrap"><b>공지</b><span id="noticeTxt">교크협 경기지회 연구대회 특별 LIVE에 오신 선생님들, 반가워요! 화요일 밤, 다섯 분의 연구 이야기를 함께 들어요 : )</span></div></div>
 <header class="top"><div class="wrap">
  <a class="brand" href="#home"><img src="../assets/tio-wave.webp" alt="">교사크리에이터협회 경기지회</a>
  <nav aria-label="바로가기"><a href="#flow">연수 흐름</a><a href="#pad">강의 자료</a><a href="#greet">인사 말씀</a><a href="#people">함께하는 선생님</a><a href="#join">교크협 소식</a></nav>
- <a class="btn sm" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">강의자료 패들렛</a>
+ <a class="btn sm" data-link="padlet" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">강의자료 패들렛</a>
 </div></header>
 
 <div class="bigcd" id="bigcd" aria-live="assertive" aria-label="라이브 시작 카운트다운">
@@ -203,8 +203,8 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
    <span class="org">교사크리에이터협회 경기지회</span>
    <p class="nm"><small>지회장</small><b><span>조</span><span>재</span><span>범</span></b></p>
    <div class="hr"></div>
-   <p class="thx">귀한 나눔의 자리를 열어 주셔서<br>진심으로 감사드립니다.</p>
-   <p class="sub">인사 말씀에 이어 첫 번째 선생님의 이야기를 시작합니다.</p>
+   <p class="thx" id="welThx">귀한 나눔의 자리를 열어 주셔서<br>진심으로 감사드립니다.</p>
+   <p class="sub" id="welSub">인사 말씀에 이어 첫 번째 선생님의 이야기를 시작합니다.</p>
    <a class="go" href="#flow" id="bcGo">오늘의 흐름 보기 <span aria-hidden="true">→</span></a>
   </div>
  </div>
@@ -225,7 +225,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
     <div class="cdbox reveal d2" id="cdBox"><small><b id="cdLabel">라이브 시작까지</b>12. 15.(화) 20:00</small>
      <div class="cd" aria-live="off"><div><b id="cdD">0</b><span>일</span></div><div><b id="cdH">00</b><span>시간</span></div><div><b id="cdM">00</b><span>분</span></div><div><b id="cdS">00</b><span>초</span></div></div></div>
     <div class="facts reveal d3"><div><small>일시</small><b>12.15<i>(화)</i></b></div><div><small>시간</small><b>20:00–21:50</b></div><div><small>장소</small><b>온라인</b><span>〈구글 미트〉</span></div></div>
-    <div class="hx-cta reveal d3"><a class="btn" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">📂 강의자료 패들렛 ↗</a><a class="btn ghost" href="#flow">오늘의 흐름</a></div>
+    <div class="hx-cta reveal d3"><a class="btn" data-link="padlet" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">📂 강의자료 패들렛 ↗</a><a class="btn ghost" href="#flow">오늘의 흐름</a></div>
    </div>
    <div class="hx-art reveal d2" aria-hidden="true">
     <svg class="spk a" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
@@ -255,7 +255,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
   <div class="pad reveal">
    <div><span class="kicker" style="color:#FF8FA2">MATERIALS</span><h3>강의 자료는 패들렛에 모아 둬요</h3><p>연사 선생님별 칸에 발표 자료와 예시 파일이 올라와요. 라이브가 끝나도 그대로 볼 수 있어요.</p>
     <ol id="padList"></ol></div>
-   <a class="btn" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">패들렛 열기 ↗</a>
+   <a class="btn" data-link="padlet" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">패들렛 열기 ↗</a>
   </div>
  </div>
 </section>
@@ -270,9 +270,11 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
     <span class="org">교사크리에이터협회 경기지회</span>
     <p class="nm"><small>지회장</small>조재범</p>
     <div class="hr"></div>
+    <div id="greetParas">
     <p>안녕하세요, 교사크리에이터협회 경기지회 지회장 조재범입니다.<br>하루를 마치고 화요일 밤, 이렇게 함께해 주신 선생님들 반갑습니다.</p>
     <p>오늘은 올해 연구대회에서 값진 결실을 거둔 다섯 분이 결과가 아닌 '과정'을 나누는 자리입니다. 혼자였다면 막막했을 시간을 동료와 묻고 답하며 건너온 이야기들이, 선생님들의 다음 도전에 작은 등불이 되었으면 합니다.</p>
     <p>교실의 고민이 연구가 되고, 연구가 다시 동료의 힘이 되는 곳. 교사크리에이터협회 경기지회가 늘 선생님들 곁에 있겠습니다. 고맙습니다.</p>
+    </div>
    </div>
   </div>
  </div>
@@ -300,7 +302,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
      <li><b>선발 발표</b><span>12. 18.(금) · 서류심사(필요시 전화면접)</span></li>
      <li><b>정기총회</b><span>2027. 1. 16.(토) 14:00 · 코엑스</span></li>
     </ul>
-    <a class="btn" href="https://forms.gle/1iLd9vqVkbj84SYr6" target="_blank" rel="noopener">지원서 열기 ↗</a>
+    <a class="btn" data-link="form" href="https://forms.gle/1iLd9vqVkbj84SYr6" target="_blank" rel="noopener">지원서 열기 ↗</a>
    </div>
    <video src="../assets/join-reel-final.mp4" poster="../assets/join-reel-final.jpg" controls playsinline preload="none"></video>
   </div>
@@ -356,7 +358,7 @@ function dayTick(){var now=Date.now(),diff=Math.round((kstDay(START)-kstDay(now)
   $$('.slot').forEach(function(s){var a=s.dataset.s.split(':'),b=s.dataset.e.split(':'),k=new Date(now+9*3600e3),cur=k.getUTCHours()*60+k.getUTCMinutes();s.classList.toggle('cur',cur>=(+a[0]*60+ +a[1])&&cur<(+b[0]*60+ +b[1]))})}
  else if(now>=END){dd.textContent='함께해 주셔서 고마워요';dd.classList.remove('live');$('#cdBox').hidden=true}
  else dd.textContent=diff>0?'D-'+diff:'D-DAY'}
-function cdTick(){var ms=START-Date.now();if(ms<=11000&&ms>-1500&&!BC.shown)bcOpen();
+function cdTick(){var ms=START-Date.now();if(ms<=11000&&ms>-1500&&!BC.shown&&!(typeof NOCD!=='undefined'&&NOCD))bcOpen();
  if(ms<=0){$('#cdD').textContent='0';$('#cdH').textContent=$('#cdM').textContent=$('#cdS').textContent='00';dayTick();return}
  var t=Math.floor(ms/1000);$('#cdD').textContent=Math.floor(t/86400);$('#cdH').textContent=p2(Math.floor(t%86400/3600));$('#cdM').textContent=p2(Math.floor(t%3600/60));$('#cdS').textContent=p2(t%60)}
 
@@ -435,6 +437,19 @@ dayTick();cdTick();setInterval(cdTick,250);setInterval(dayTick,30000);if(WELQ)bc
   if(bs.length)raf=requestAnimationFrame(fr)}
  addEventListener('pointerdown',function(e){if(e.button)return;var n=reduce?0:7,base=Math.random()*6.28,d=[];for(var i=0;i<n;i++)d.push({a:base+6.283*i/n+(Math.random()-.5)*.5,d:.75+Math.random()*.45,r:1.1+Math.random()*1.3,c:COL[i%COL.length],ph:Math.random()*6.28});
   bs.push({x:e.clientX,y:e.clientY,t0:performance.now(),r:Math.random()*.5,d:d});if(bs.length>12)bs.shift();if(!raf)raf=requestAnimationFrame(fr)},{passive:true})})();
+
+/* ---------- 운영 관리(/flow/admin)에서 바꾼 설정 반영 ---------- */
+var NOCD=false;
+function applyConfig(c){if(!c)return;
+ if(c.notice)$('#noticeTxt').textContent=c.notice;
+ var L=c.links||{};if(L.padlet)$$('[data-link="padlet"]').forEach(function(a){a.href=L.padlet});if(L.form)$$('[data-link="form"]').forEach(function(a){a.href=L.form});
+ var G=c.greet||{},ps=(G.paras||[]).filter(function(x){return x&&x.trim()});
+ if(ps.length)$('#greetParas').innerHTML=ps.map(function(x){return '<p>'+esc(x).replace(/\n/g,'<br>')+'</p>'}).join('');
+ if(G.thx)$('#welThx').innerHTML=esc(G.thx).replace(/\n/g,'<br>');if(G.sub)$('#welSub').textContent=G.sub;
+ if(c.photoAt){var src='/api/photo?v='+c.photoAt;['#presPh','#gph'].forEach(function(sel){var el=$(sel);el.innerHTML='<img src="'+src+'" alt="교사크리에이터협회 경기지회 조재범 지회장">'})}
+ var H=c.hide||{};[['greet',H.greet],['people',H.people],['join',H.join]].forEach(function(x){var sec=$('#'+x[0]);if(sec)sec.hidden=!!x[1];$$('.top nav a[href="#'+x[0]+'"]').forEach(function(a){a.hidden=!!x[1]})});
+ NOCD=!!H.countdown&&!CDTEST&&!WELQ}
+fetch('/api/config',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ok)applyConfig(j.config)}).catch(function(){});
 
 /* ---------- 함께하는 선생님 프로필 ---------- */
 var HOST={host:true,name:'김햇살 교사',role:'교사크리에이터협회 경기지회 콘텐츠팀 팀장',bio:'평택 종덕초등학교 교사\n오늘 라이브 사회 · 진행',img:'../assets/host-quokka.webp',char:true,tall:true,
