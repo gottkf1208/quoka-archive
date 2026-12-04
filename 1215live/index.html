@@ -301,12 +301,12 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
     <div class="meet-top"><i></i>구글 미트 · 햇살쌤 화면 공유 중 (전환 2분)</div>
     <div class="stage">
      <div class="side l"><b>라이브 특전</b>오늘 오신 선생님은<br>12. 16.(수)까지 지원 OK<small>공식 마감 12. 14.(월)</small></div>
-     <video id="reel" src="assets/join-reel.mp4" poster="assets/join-reel.jpg" playsinline muted loop preload="metadata"></video>
+     <video id="reel" src="assets/join-reel-v2.mp4" poster="assets/join-reel-v2.jpg" playsinline muted loop preload="metadata"></video>
      <div class="side r"><b>QR 또는 채팅 링크</b>교사크리에이터협회<br>2027 신규회원 지원서<small>선발 발표 12. 18.(금)</small></div>
     </div>
-    <div class="meet-bot"><span class="pin">📌 채팅 고정 · 지원서 forms.gle/1iLd9vqVkbj84SYr6</span><button class="btn s" id="reelBtn" style="background:#3C4043;color:#fff">▶ 재생</button></div>
+    <div class="meet-bot"><span class="pin">📌 채팅 고정 · 교크협 지원서 링크 + 강의자료 패들렛</span><button class="btn s" id="reelBtn" style="background:#3C4043;color:#fff">▶ 재생</button></div>
    </div>
-   <p class="note">모션랩 키네틱 타이포 7장면 + 카드뉴스 색(그린·라임·먹색) + TIO 7포즈. 마지막 장 QR은 지원서로 바로 열려요. 소리 없는 영상이라 사회자 멘트를 얹어요.</p>
+   <p class="note">모션랩 13가지 모션 + 카드뉴스 색(그린·라임·먹색) + TIO 11가지 모습. 브루 무료 음악(120BPM) 박자에 맞춰 장면이 바뀌어요. 마지막 두 장면의 QR은 지원서로 바로 열려요. 미트에서 화면 공유할 때 <b>탭 오디오 공유</b>를 켜 주세요.</p>
   </div>
  </details>
  <details class="acc">
@@ -432,7 +432,7 @@ document.addEventListener('click',async e=>{
   else st.textContent='이 브라우저에만 저장됨 · 복사해서 보내 주세요';}
 });
 const reel=$('#reel'),rb=$('#reelBtn');
-rb.onclick=()=>{if(reel.paused){reel.play().then(()=>rb.textContent='❚❚ 멈춤').catch(()=>{})}else{reel.pause();rb.textContent='▶ 재생'}};
+rb.onclick=()=>{if(reel.paused){reel.muted=false;reel.play().then(()=>rb.textContent='❚❚ 멈춤').catch(()=>{})}else{reel.pause();rb.textContent='▶ 재생'}};
 }
 </script>
 </body>
