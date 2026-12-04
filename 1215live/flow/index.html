@@ -26,7 +26,20 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:p
 .top .wrap{display:flex;align-items:center;gap:18px;height:68px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.03em;text-decoration:none;font-size:16px}.brand img{width:34px;height:34px}
 .top nav{margin-left:auto;display:flex;gap:4px}.top nav a{padding:8px 11px;border-radius:10px;font-size:14.5px;font-weight:700;color:#4A4A55;text-decoration:none}.top nav a:hover{background:var(--acs);color:var(--ac)}
-@media(max-width:880px){.top nav{display:none}.top .btn{margin-left:auto}}
+/* 배경음악 버튼 */
+.bgm{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font:inherit;font-size:14px;font-weight:700;color:#4A4A55;cursor:pointer;flex:none;transition:border-color .2s,color .2s}
+.bgm:hover{border-color:var(--ac);color:var(--ac)}
+.bgm .eq{display:inline-flex;align-items:flex-end;gap:2px;width:16px;height:14px}
+.bgm .eq i{flex:1;height:30%;border-radius:1px;background:currentColor;opacity:.55}
+.bgm[aria-pressed=true]{color:var(--ac);border-color:#E9C6CE}
+.bgm[aria-pressed=true] .eq i{opacity:1;animation:eq 1s ease-in-out infinite}
+.bgm[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.35s}.bgm[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.7s}.bgm[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.bgm[aria-pressed=true] .eq i{animation:none;height:70%}}
+@media(max-width:880px){.top nav{display:none}.top .bgm{margin-left:auto}}
+.brand .bs{display:none}.bgm .eq i:nth-child(1){height:45%}.bgm .eq i:nth-child(2){height:80%}.bgm .eq i:nth-child(3){height:60%}.bgm .eq i:nth-child(4){height:35%}
+.bgm:not([aria-pressed=true]) .eq i{opacity:.75}
+@media(max-width:560px){.top .wrap{gap:10px}.bgm{padding:0 11px;height:38px}.bgm .bl{display:none}.brand{font-size:14.5px;white-space:nowrap}.brand .bf{display:none}.brand .bs{display:inline}.top .btn.sm{padding:0 12px;font-size:13.5px}}
 /* hero */
 .hero{position:relative;padding:40px 0 72px;overflow:hidden}
 .hx-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -182,10 +195,12 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
 <body>
 <div class="notice"><div class="wrap"><b>공지</b><span id="noticeTxt">교크협 경기지회 연구대회 특별 LIVE에 오신 선생님들, 반가워요! 화요일 밤, 다섯 분의 연구 이야기를 함께 들어요 : )</span></div></div>
 <header class="top"><div class="wrap">
- <a class="brand" href="#home"><img src="../assets/tio-wave.webp" alt="">교사크리에이터협회 경기지회</a>
+ <a class="brand" href="#home"><img src="../assets/tio-wave.webp" alt=""><span><span class="bf">교사크리에이터협회</span><span class="bs">교크협</span> 경기지회</span></a>
  <nav aria-label="바로가기"><a href="#flow">연수 흐름</a><a href="#pad">강의 자료</a><a href="#greet">인사 말씀</a><a href="#people">함께하는 선생님</a><a href="#join">교크협 소식</a></nav>
+ <button type="button" class="bgm" id="bgm" aria-pressed="false" title="배경음악 켜기" aria-label="배경음악(캐롤) 켜고 끄기"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bl">음악 켜기</span></button>
  <a class="btn sm" data-link="padlet" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">강의자료 패들렛</a>
 </div></header>
+<audio id="bgmA" src="../assets/carol.mp3" loop preload="none"></audio>
 
 <div class="bigcd" id="bigcd" aria-live="assertive" aria-label="라이브 시작 카운트다운">
  <button class="bc-x" id="bcX" type="button" aria-label="닫기">×</button>
@@ -382,7 +397,7 @@ function bcFrame(){var c=10-(START-Date.now())/1000,i=Math.floor(c),v=10-i,l=c-i
  var z=eIn((b-2.4)/.5),bo=eOut(b/.9),w=eOut((b-2.7)/.7);
  bcRays.style.opacity=b>0?((1-cl((b-.6)/.8))*(1-z)).toFixed(3):0;bcRays.style.transform='scale('+(.85+.35*bo).toFixed(3)+')';
  bcHi.style.opacity=b>0?(cl(b/.3)*(1-z)).toFixed(3):0;bcHi.style.transform='scale('+(.9+.1*eBack(b/.5,1.5)).toFixed(3)+')';
- if(b>0&&!BC.done){BC.done=true;[523,659,784,1047,1319].forEach(function(f,k){bcBeep(f,.8,'triangle',.14,k*.09)})}
+ if(b>0&&!BC.done){BC.done=true;[523,659,784,1047,1319].forEach(function(f,k){bcBeep(f,.8,'triangle',.14,k*.09)});if(!au.paused)fade(0,2500,function(){au.pause();bui(false)})}
  bcWel.style.opacity=b>2.7?w.toFixed(3):0;
  if(b>2.7&&!BC.wel){BC.wel=true;bcWel.classList.add('live');setTimeout(function(){hbBurst($('.pf',bcWel),130,1.15)},1100);setTimeout(function(){hbBurst($('.nm b',bcWel),100,1)},2250);setTimeout(function(){hbBurst($('.pf',bcWel),60,.9);hbBurst($('.thx',bcWel),60,.9)},3300);[784,988,1175].forEach(function(f,k){bcBeep(f,.5,'sine',.1,k*.12)})}
  if(b>3.6){BC.raf=0;return}
@@ -420,9 +435,23 @@ function hbTick(now){var c=HB.cx,d=HB.dpr;c.setTransform(1,0,0,1,0,0);c.clearRec
   else{c.globalAlpha=al*(.55+.45*Math.abs(Math.sin(now/110+p.w)));c.drawImage(hbSprite('star'),-16,-16,32,32)}
   return true});
  c.globalAlpha=1;HB.raf=HB.ps.length?requestAnimationFrame(hbTick):0}
-function bcOpen(){if(BC.shown)return;BC.shown=true;bcLayout();bc.classList.add('on');requestAnimationFrame(function(){bc.classList.add('vis')});BC.raf=requestAnimationFrame(bcFrame)}
+function bcOpen(){if(BC.shown)return;BC.shown=true;bcLayout();bc.classList.add('on');requestAnimationFrame(function(){bc.classList.add('vis')});
+  if(!au.paused)fade(.12,800);BC.raf=requestAnimationFrame(bcFrame)}
 function bcClose(){cancelAnimationFrame(BC.raf);bc.classList.remove('vis');setTimeout(function(){bc.classList.remove('on')},550)}
 $('#bcX').addEventListener('click',bcClose);$('#bcGo').addEventListener('click',bcClose);addEventListener('resize',function(){if(bc.classList.contains('on'))bcLayout()});
+/* 배경음악(캐롤): 처음 누르거나 키를 칠 때 시작(브라우저가 소리 자동 재생을 막아서) · 끄면 기억 */
+var au=$('#bgmA'),bb=$('#bgm'),BK='kk1215:bgm',fadeT=0,wasOn=false;
+function bpref(v){try{if(v===undefined)return localStorage.getItem(BK);localStorage.setItem(BK,v)}catch(e){return null}}
+function bui(on){bb.setAttribute('aria-pressed',on?'true':'false');$('.bl',bb).textContent=on?'음악 끄기':'음악 켜기';bb.title=on?'배경음악 끄기':'배경음악 켜기'}
+function fade(to,ms,done){clearInterval(fadeT);var from=au.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)}
+function bplay(){au.volume=0;var pr=au.play();bui(true);if(pr&&pr.then)pr.then(function(){fade(.35,1500)},function(){bui(false)});else fade(.35,1500);return pr}
+function bstop(){bui(false);fade(0,400,function(){au.pause()})}
+bb.addEventListener('click',function(){if(au.paused||bb.getAttribute('aria-pressed')!=='true'){bpref('on');bplay()}else{bpref('off');bstop()}});
+au.addEventListener('pause',function(){if(!document.hidden)bui(false)});
+function firstGo(e){if(e&&bb.contains(e.target))return;off();if(bpref()!=='off'&&au.paused&&!BC.done)bplay()}
+function off(){['pointerdown','keydown','touchstart'].forEach(function(t){document.removeEventListener(t,firstGo,true)})}
+if(bpref()!=='off'){var pr0=bplay();if(pr0&&pr0.then)pr0.then(off,function(){['pointerdown','keydown','touchstart'].forEach(function(t){document.addEventListener(t,firstGo,true)})})}
+document.addEventListener('visibilitychange',function(){if(document.hidden){wasOn=!au.paused;if(wasOn)au.pause()}else if(wasOn&&bpref()!=='off'){au.play().catch(function(){})}});
 dayTick();cdTick();setInterval(cdTick,250);setInterval(dayTick,30000);if(WELQ)bcOpen();
 /* 지회장 사진: assets/president.webp 가 생기면 자동으로 들어가요 */
 (function(){var im=new Image();im.onload=function(){['#presPh','#gph'].forEach(function(s){var el=$(s);el.innerHTML='';el.appendChild(im.cloneNode())})};im.alt='교사크리에이터협회 경기지회 조재범 지회장';im.src='../assets/president.webp'})();
