@@ -50,7 +50,7 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
   <div class="tio-pair" aria-hidden="true"><img class="tio-live" src="assets/tio-live.webp" alt=""></div>
   <div class="eyebrow">2026 경콘 AWARDS<span>연구대회 특별 LIVE · 라이브 준비 보드</span></div>
   <h1>수상한 쌤들의 <em>연구대회 경기 필승법!</em></h1>
-  <p><b>12. 15.(화) 20:00–21:50</b>, 구글 미트에서 다섯 분이 수상 과정을 나눠요. 지금까지 <b>63명</b>이 신청했고, 사전 질문은 <b>15명 · 35건</b>이 왔어요. 순서 사이에는 교크협 <b>2027 신규회원 모집</b> 소식도 함께 알려요.</p>
+  <p><b>12. 15.(화) 20:00–21:50</b>, 구글 미트에서 다섯 분이 수상 과정을 나눠요. 지금까지 <b id="hN">63명</b>이 신청했고, 사전 질문은 <b id="hQ">15명 · 35건</b>이 왔어요. 순서 사이에는 교크협 <b>2027 신규회원 모집</b> 소식도 함께 알려요.</p>
   <div class="hero-cta"><a class="btn p big" href="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h" target="_blank" rel="noopener">📂 강의자료 패들렛 바로가기 ↗</a><button class="btn big ghost" data-copy="https://padlet.com/gottkf12087/2026-awards-live-s0262bu3qzz4qqfdod6h">패들렛 링크 복사</button></div>
  </div>
  <div class="tabband"><nav class="tabs" role="tablist" aria-label="보드 목차" id="tabs">
@@ -68,7 +68,7 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stat{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px}
 .stat small{display:block;font-size:13px;color:var(--mute)}.stat b{display:block;font-size:clamp(22px,2.3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:5px 0 3px;color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat b.k{color:var(--ink)}.stat b i{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin-left:3px}.stat span{font-size:12.5px;color:var(--mute)}
+.stat b span{font-size:inherit;color:inherit}.stat b.k{color:var(--ink)}.stat b i{font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin-left:3px}.stat span{font-size:12.5px;color:var(--mute)}
 .acc{border:1px solid var(--line);border-radius:16px;margin-top:12px}
 .acc>summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none;border-radius:16px;min-height:56px}
 .acc>summary::-webkit-details-marker{display:none}.acc>summary:hover{background:var(--soft)}
@@ -77,7 +77,8 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
 .pill{margin-left:auto;background:var(--acs);color:var(--ac);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
 .chev{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;transition:transform .2s}.acc[open]>summary .chev{transform:rotate(180deg)}
 .acc-b{padding:2px 20px 20px}
-.lead{color:var(--body);font-size:15.5px;margin:0}.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.lead{color:var(--body);font-size:15.5px;margin:0}
+.sync{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--mute);margin:0 0 12px}.sync i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}.sync.on i{background:var(--ok);box-shadow:0 0 0 4px var(--oks)}.sync.warn i{background:var(--ac)}.sync .btn{margin-left:4px}.note{font-size:13px;color:var(--mute);margin:10px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:12px;border:0;background:var(--soft2);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .btn.p{background:var(--ac);color:#fff}.btn.p:hover{background:var(--ac2)}.btn.s{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -114,8 +115,8 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
   <div class="stat"><small>일시</small><b class="k">12.15<i>(화)</i></b><span>20:00 – 21:50 · 110분</span></div>
   <div class="stat"><small>방식</small><b class="k">구글 미트</b><span>초대장 QR로 사전 신청</span></div>
   <div class="stat"><small>연사</small><b>5<i>명</i></b><span>연구대회 4종 수상</span></div>
-  <div class="stat"><small>신청</small><b>63<i>명</i></b><span>12. 4. 11:38 응답 기준</span></div>
-  <div class="stat"><small>사전 질문</small><b>35<i>건</i></b><span>15명이 남겼어요</span></div>
+  <div class="stat"><small>신청</small><b><span class="dN">63</span><i>명</i></b><span class="dAt">12. 4. 11:38 응답 기준</span></div>
+  <div class="stat"><small>사전 질문</small><b><span id="oQ">35</span><i>건</i></b><span id="oQp">15명이 남겼어요</span></div>
   <div class="stat"><small>교크협 신규회원 모집</small><b>~12.16<i>(수)</i></b><span>라이브 참여 · 공식 12.14(월)</span></div>
  </div>
 
@@ -222,27 +223,28 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
 @media(max-width:800px){.bars,.ins{grid-template-columns:minmax(0,1fr)}.qs,.themes{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="panel" id="p-applicants" role="tabpanel" aria-labelledby="t-applicants" hidden>
+ <p class="sync" id="sync" role="status"><i></i><span id="syncTxt">신청서 응답을 불러오는 중이에요</span><button class="btn s" id="syncBtn" hidden>구글 시트 연결</button></p>
  <div class="stats">
-  <div class="stat"><small>신청</small><b>63<i>명</i></b><span>12. 4. 11:38 응답 기준</span></div>
-  <div class="stat"><small>아직 회원 아님</small><b>38<i>명</i></b><span>60% · 가입 홍보 핵심</span></div>
-  <div class="stat"><small>도전 고민 중</small><b class="k">42<i>명</i></b><span>67% · 첫 시작이 궁금</span></div>
-  <div class="stat"><small>이미 준비 중</small><b class="k">7<i>명</i></b><span>11%</span></div>
-  <div class="stat"><small>유치원 선생님</small><b class="k">21<i>명</i></b><span>가장 많은 학교급</span></div>
-  <div class="stat"><small>경기 밖에서</small><b class="k">22<i>명</i></b><span>16개 지역 · 부산~울산</span></div>
+  <div class="stat"><small>신청</small><b><span class="dN">63</span><i>명</i></b><span class="dAt">12. 4. 11:38 응답 기준</span></div>
+  <div class="stat"><small>아직 회원 아님</small><b><span id="sNon">38</span><i>명</i></b><span id="sNonP">60% · 가입 홍보 핵심</span></div>
+  <div class="stat"><small>도전 고민 중</small><b class="k"><span id="sGo">42</span><i>명</i></b><span id="sGoP">67% · 첫 시작이 궁금</span></div>
+  <div class="stat"><small>이미 준비 중</small><b class="k"><span id="sRd">7</span><i>명</i></b><span id="sRdP">11%</span></div>
+  <div class="stat"><small>유치원 선생님</small><b class="k"><span id="sKg">21</span><i>명</i></b><span id="sKgP">가장 많은 학교급</span></div>
+  <div class="stat"><small>경기 밖에서</small><b class="k"><span id="sOut">22</span><i>명</i></b><span id="sOutP">16개 지역</span></div>
  </div>
  <details class="acc" open>
   <summary><span class="no">01</span><span class="tt">누가 오나요</span><span class="pill">회원 · 마음 · 학교급</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
   <div class="acc-b">
    <div class="bars" id="bars"></div>
    <div class="ins">
-    <div><b>"처음"에 맞춰 주세요</b>3명 중 2명이 '도전해 볼까 고민 중'. 주제 잡기·시작 시기처럼 첫 단추 이야기가 가장 반가워요.</div>
-    <div><b>유치원 한 줄 팁</b>유치원 선생님이 21명으로 제일 많아요. 유아 교실에서도 되는 팁을 한마디 곁들이면 좋아요.</div>
-    <div><b>모집 안내는 릴스가</b>비회원 38명 · 다른 지회 13명. 전환 때 따로 멘트하지 않고 릴스로 알려요. 지원서·패들렛 링크는 채팅에 고정해요.</div>
+    <div><b>"처음"에 맞춰 주세요</b><span id="in1">3명 중 2명이 '도전해 볼까 고민 중'.</span> 주제 잡기·시작 시기처럼 첫 단추 이야기가 가장 반가워요.</div>
+    <div><b>유치원 한 줄 팁</b><span id="in2">유치원 선생님이 21명으로 제일 많아요.</span> 유아 교실에서도 되는 팁을 한마디 곁들이면 좋아요.</div>
+    <div><b>모집 안내는 릴스가</b><span id="in3">비회원 38명 · 다른 지회 13명.</span> 전환 때 따로 멘트하지 않고 릴스로 알려요. 지원서·패들렛 링크는 채팅에 고정해요.</div>
    </div>
   </div>
  </details>
  <details class="acc" open>
-  <summary><span class="no">02</span><span class="tt">사전 질문 · 연사별</span><span class="pill">35건</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+  <summary><span class="no">02</span><span class="tt">사전 질문 · 연사별</span><span class="pill" id="qPill">35건</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
   <div class="acc-b">
    <div class="seg" id="qSeg" role="group" aria-label="연사 고르기"></div>
    <div class="qs" id="qList"></div>
@@ -250,15 +252,15 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
   </div>
  </details>
  <details class="acc">
-  <summary><span class="no">03</span><span class="tt">질문이 몰린 주제</span><span class="pill">주제 선정 6명</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
-  <div class="acc-b"><div class="themes" id="themes"></div><p class="note">질문 내용을 진행 보드에서 묶은 것이에요. 한 사람이 여러 주제에 들어가기도 해요.</p></div>
+  <summary><span class="no">03</span><span class="tt">질문이 몰린 주제</span><span class="pill" id="thPill">주제 선정 6명</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
+  <div class="acc-b"><div class="themes" id="themes"></div><p class="note">질문에 나온 낱말로 자동으로 묶어요. 새 질문이 오면 숫자도 같이 바뀌어요. 한 사람이 여러 주제에 들어가기도 해요.</p></div>
  </details>
  <details class="acc">
   <summary><span class="no">04</span><span class="tt">신청자 명단 (마스킹)</span><span class="pill">이름 · 지역 · 학교급만</span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span></summary>
   <div class="acc-b">
    <div class="seg" id="mSeg" role="group" aria-label="회원 구분"></div>
    <div class="who" id="who"></div>
-   <p class="note">실명 가운데 글자·이메일·학교명은 지웠어요. '미트 링크 발송 기록' 시트는 아직 비어 있어요(12. 4. 기준).</p>
+   <p class="note">실명 가운데 글자·이메일·학교명은 지웠어요. 미트 링크 메일은 12/15(화) 오후 4시에 신청자 전원에게 자동으로 나가요.</p>
   </div>
  </details>
 </section>
@@ -360,13 +362,14 @@ button,input,textarea{font:inherit;color:inherit}a{color:inherit}button{cursor:p
 
 <div class="lb" id="lb" hidden><img src="assets/poster-lg.webp" alt="홍보 포스터 크게 보기"></div>
 
-<script type="application/json" id="apps">[{"n":"조*범","rg":"용인","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"인*정","rg":"경기","lv":"초","m":"경기","i":"구경","q":["","","","",""],"gg":true},{"n":"임*아","rg":"경기","lv":"고","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"정*아","rg":"부산","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"최*은","rg":"부천","lv":"유","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"오*은","rg":"인천","lv":"초","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"윤*경","rg":"성남","lv":"중","m":"비회원","i":"고민","q":["연구주제에 관한 힌트를 어디에서 얻으셨고 준비기간과 실행기간이 궁금합니다","디지털 조작기술을 주로 어디에서 배우시는지 궁금합니다","","",""],"gg":true},{"n":"박*빈","rg":"세종","lv":"고","m":"타지회","i":"구경","q":["","사용한 에듀테크 가짓수가 적어서 고민입니다.","","",""],"gg":false},{"n":"백*우","rg":"파주","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"박*진","rg":"전남","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"유*주","rg":"구리남양주","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"김*용","rg":"파주","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*연","rg":"안양과천","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"안*호","rg":"서울","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":false},{"n":"이*은","rg":"구리남양주","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"양*희","rg":"인천","lv":"중","m":"비회원","i":"고민","q":["운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","계획서 파일 공유 가능할까요?"],"gg":false},{"n":"구*실","rg":"인천","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"전*희","rg":"고양","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"최*선","rg":"충남","lv":"유","m":"타지회","i":"구경","q":["","","","",""],"gg":false},{"n":"기*란","rg":"고양","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"이*선","rg":"구리남양주","lv":"중","m":"비회원","i":"고민","q":["주제를 어떻게 선정하셨나요.","디지털 기기는 원래 잘 다루시나요?","주제는 어떻게 정하셨나요.","방송에 대해 잘 아시나요.","주제선정 수업연구 사례가 궁금해요"],"gg":true},{"n":"김*란","rg":"남양주","lv":"유","m":"경기","i":"고민","q":["","","","","주제선정 팁이 궁금합니다!!!"],"gg":true},{"n":"이*희","rg":"시흥","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"전*운","rg":"세종","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"권*은","rg":"인천","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"곽*미","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*은","rg":"수원","lv":"유","m":"경기","i":"고민","q":["","","","","언제부터 준비하셨는지, 주제는 어떻게 정하셨는지"],"gg":true},{"n":"김*자","rg":"전북","lv":"유","m":"타지회","i":"고민","q":["","","연구보고서 작성의 절차와 1년의 준비과정이 궁금합니다","",""],"gg":false},{"n":"오*주","rg":"양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*래","rg":"천안","lv":"유","m":"타지회","i":"구경","q":["","","","",""],"gg":false},{"n":"박*석","rg":"고양","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":true},{"n":"배*자","rg":"성남","lv":"초","m":"비회원","i":"준비","q":["","","","",""],"gg":true},{"n":"김*현","rg":"군포의왕","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"조*현","rg":"평택","lv":"유","m":"비회원","i":"준비","q":["","연구대회 준비 시 다양한 디지털을 사용해야만 하나요. 수상하기 위한 조건이 어떻게 되나요","인성교육실천사례 수상 비결….점점 상향 평준화가 되어 입상하기 어려워요ㅠㅠㅠㅠ","어떤 주제로 어떤 편집 프로그램을 사용해야하며, 저작권은 너무 어려워요ㅠㅠㅠ","Ai 를 사용할 경우 어디까지 사용해야하며 출처를 밝혀야하나요!"],"gg":true},{"n":"장*미","rg":"안산","lv":"중","m":"비회원","i":"고민","q":["수업 동영상 촬영 소리 녹음이 궁금합니다","","","",""],"gg":true},{"n":"이*해","rg":"울산","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":false},{"n":"이*혜","rg":"용인","lv":"유","m":"비회원","i":"고민","q":["","","","연구 대회 중 교육방송연구대회를 선택하신 이유",""],"gg":true},{"n":"차*경","rg":"원주","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"이*희","rg":"경북","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"정*영","rg":"시흥","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*형","rg":"창원","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":false},{"n":"하*열","rg":"무주","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"권*욱","rg":"남양주","lv":"고","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*연","rg":"수원","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"임*지","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*희","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*수","rg":"고양","lv":"중","m":"비회원","i":"고민","q":["","","연구계획서 단계에서 어떤걸 미리해놔야 보고서쓸때 조금더 편리할까요?","",""],"gg":true},{"n":"임*윤","rg":"경기","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*정","rg":"경남","lv":"초","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"장*희","rg":"고양","lv":"초","m":"비회원","i":"준비","q":["","","","",""],"gg":true},{"n":"김*아","rg":"안산","lv":"중","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"조*은","rg":"경남","lv":"고","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"김*영","rg":"부천","lv":"고","m":"비회원","i":"구경","q":["어느시기에 어디까지를 준비해야 하는지 대략적인 일정이나 계획을 짜두셨는지 궁금해요. 어떤 수업을 해봐야 겠다는 아이디어를 어디서 얻으셨는지도 궁금해요","디지털 연구대회와 수업혁신 연구대회가 유사하다고 느껴지는데. 어떤 차이점이 있나요? 디지털 연구대회 준비할때 가장 유의해야 할 부분이 있을까요?","인성교육 실천사례 연구대회를 도전하시게 된 동기가 궁금합니다.","교육방송 연구대회 준비하시면서 아이디어나 그런것들을 어디서 얻으셨는지 궁금해요","각 연구대회의 특성이 궁금해요. 연구대회에 대해서 막연하고 어렵다고 느껴져서. 선생님들이 도전하시게 된 이유나 과정에서 어떤 점이 어려웠는지 후기도 듣고 싶어요"],"gg":true},{"n":"양*실","rg":"구미","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"남*정","rg":"경기","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"최*란","rg":"경남","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"장*근","rg":"파주","lv":"고","m":"경기","i":"고민","q":["심사위원들이 가장 높게 본 것은?","디지털은 심사위원들이 어떤점을좋게 보았을까요?","인성교육의 일반화?","자신작품의 장점?","수업영상의 활용? 준비?"],"gg":true},{"n":"이*수","rg":"구리남양주","lv":"중","m":"비회원","i":"고민","q":["도대체 뭘 어디서부터 시작해야할지 도저히 모르겠어요.ㅠ 제목은 어떻게 지어야 하나요? 수업 아이디어는 어디서 얻으시나요? 연구대회니까 새로운 어떤것을 해야하는것인가요?","","","",""],"gg":true},{"n":"박*진","rg":"고양","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"성*호","rg":"평택","lv":"고","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"강*리","rg":"의정부","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"조*우","rg":"경기","lv":"초","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"오*영","rg":"광주","lv":"초","m":"비회원","i":"준비","q":["7전8기로 전국 1등급을 하셨는데 보고서의 어떤 부분에 힘을 줬는지, 동영상 촬영과 자막은 어떤 식으로 했는지 궁금합니다.","","","",""],"gg":false}]</script>
+<script type="application/json" id="appsAt">"2026. 12. 5 오후 3:00:37"</script>
+<script type="application/json" id="apps">[{"n":"조*범","rg":"용인","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"인*정","rg":"경기","lv":"초","m":"경기","i":"구경","q":["","","","",""],"gg":true},{"n":"임*아","rg":"경기","lv":"고","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"정*아","rg":"부산","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"최*은","rg":"부천","lv":"유","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"오*은","rg":"인천","lv":"초","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"윤*경","rg":"성남","lv":"중","m":"비회원","i":"고민","q":["연구주제에 관한 힌트를 어디에서 얻으셨고 준비기간과 실행기간이 궁금합니다","디지털 조작기술을 주로 어디에서 배우시는지 궁금합니다","","",""],"gg":true},{"n":"박*빈","rg":"세종","lv":"고","m":"타지회","i":"구경","q":["","사용한 에듀테크 가짓수가 적어서 고민입니다.","","",""],"gg":false},{"n":"백*우","rg":"파주","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"박*진","rg":"전남","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"유*주","rg":"구리남양주","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"김*용","rg":"파주","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*연","rg":"안양과천","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"안*호","rg":"서울","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":false},{"n":"이*은","rg":"구리남양주","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"양*희","rg":"인천","lv":"중","m":"비회원","i":"고민","q":["운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","운영 계획, 세부 내용, 입상노하우, 꼭 챙겨야 하는 것 등 비결이 궁금합니다","계획서 파일 공유 가능할까요?"],"gg":false},{"n":"구*실","rg":"인천","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"전*희","rg":"고양","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"최*선","rg":"충남","lv":"유","m":"타지회","i":"구경","q":["","","","",""],"gg":false},{"n":"기*란","rg":"고양","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"이*선","rg":"구리남양주","lv":"중","m":"비회원","i":"고민","q":["주제를 어떻게 선정하셨나요.","디지털 기기는 원래 잘 다루시나요?","주제는 어떻게 정하셨나요.","방송에 대해 잘 아시나요.","주제선정 수업연구 사례가 궁금해요"],"gg":true},{"n":"김*란","rg":"남양주","lv":"유","m":"경기","i":"고민","q":["","","","","주제선정 팁이 궁금합니다!!!"],"gg":true},{"n":"이*희","rg":"시흥","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"전*운","rg":"세종","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"권*은","rg":"인천","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"곽*미","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*은","rg":"수원","lv":"유","m":"경기","i":"고민","q":["","","","","언제부터 준비하셨는지, 주제는 어떻게 정하셨는지"],"gg":true},{"n":"김*자","rg":"전북","lv":"유","m":"타지회","i":"고민","q":["","","연구보고서 작성의 절차와 1년의 준비과정이 궁금합니다","",""],"gg":false},{"n":"오*주","rg":"양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*래","rg":"천안","lv":"유","m":"타지회","i":"구경","q":["","","","",""],"gg":false},{"n":"박*석","rg":"고양","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":true},{"n":"배*자","rg":"성남","lv":"초","m":"비회원","i":"준비","q":["","","","",""],"gg":true},{"n":"김*현","rg":"군포의왕","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"조*현","rg":"평택","lv":"유","m":"비회원","i":"준비","q":["","연구대회 준비 시 다양한 디지털을 사용해야만 하나요. 수상하기 위한 조건이 어떻게 되나요","인성교육실천사례 수상 비결….점점 상향 평준화가 되어 입상하기 어려워요ㅠㅠㅠㅠ","어떤 주제로 어떤 편집 프로그램을 사용해야하며, 저작권은 너무 어려워요ㅠㅠㅠ","Ai 를 사용할 경우 어디까지 사용해야하며 출처를 밝혀야하나요!"],"gg":true},{"n":"장*미","rg":"안산","lv":"중","m":"비회원","i":"고민","q":["수업 동영상 촬영 소리 녹음이 궁금합니다","","","",""],"gg":true},{"n":"이*해","rg":"울산","lv":"고","m":"비회원","i":"구경","q":["","","","",""],"gg":false},{"n":"이*혜","rg":"용인","lv":"유","m":"비회원","i":"고민","q":["","","","연구 대회 중 교육방송연구대회를 선택하신 이유",""],"gg":true},{"n":"차*경","rg":"원주","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"이*희","rg":"경북","lv":"초","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"정*영","rg":"시흥","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*형","rg":"창원","lv":"유","m":"비회원","i":"구경","q":["","","","",""],"gg":false},{"n":"하*열","rg":"무주","lv":"초","m":"타지회","i":"준비","q":["","","","",""],"gg":false},{"n":"권*욱","rg":"남양주","lv":"고","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*연","rg":"수원","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"임*지","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*희","rg":"구리남양주","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"김*수","rg":"고양","lv":"중","m":"비회원","i":"고민","q":["","","연구계획서 단계에서 어떤걸 미리해놔야 보고서쓸때 조금더 편리할까요?","",""],"gg":true},{"n":"임*윤","rg":"경기","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"이*정","rg":"경남","lv":"초","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"장*희","rg":"고양","lv":"초","m":"비회원","i":"준비","q":["","","","",""],"gg":true},{"n":"김*아","rg":"안산","lv":"중","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"조*은","rg":"경남","lv":"고","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"김*영","rg":"부천","lv":"고","m":"비회원","i":"구경","q":["어느시기에 어디까지를 준비해야 하는지 대략적인 일정이나 계획을 짜두셨는지 궁금해요. 어떤 수업을 해봐야 겠다는 아이디어를 어디서 얻으셨는지도 궁금해요","디지털 연구대회와 수업혁신 연구대회가 유사하다고 느껴지는데. 어떤 차이점이 있나요? 디지털 연구대회 준비할때 가장 유의해야 할 부분이 있을까요?","인성교육 실천사례 연구대회를 도전하시게 된 동기가 궁금합니다.","교육방송 연구대회 준비하시면서 아이디어나 그런것들을 어디서 얻으셨는지 궁금해요","각 연구대회의 특성이 궁금해요. 연구대회에 대해서 막연하고 어렵다고 느껴져서. 선생님들이 도전하시게 된 이유나 과정에서 어떤 점이 어려웠는지 후기도 듣고 싶어요"],"gg":true},{"n":"양*실","rg":"구미","lv":"유","m":"타지회","i":"고민","q":["","","","",""],"gg":false},{"n":"남*정","rg":"경기","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"최*란","rg":"경남","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":false},{"n":"장*근","rg":"파주","lv":"고","m":"경기","i":"고민","q":["심사위원들이 가장 높게 본 것은?","디지털은 심사위원들이 어떤점을좋게 보았을까요?","인성교육의 일반화?","자신작품의 장점?","수업영상의 활용? 준비?"],"gg":true},{"n":"이*수","rg":"구리남양주","lv":"중","m":"비회원","i":"고민","q":["도대체 뭘 어디서부터 시작해야할지 도저히 모르겠어요.ㅠ 제목은 어떻게 지어야 하나요? 수업 아이디어는 어디서 얻으시나요? 연구대회니까 새로운 어떤것을 해야하는것인가요?","","","",""],"gg":true},{"n":"박*진","rg":"고양","lv":"중","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"성*호","rg":"평택","lv":"고","m":"경기","i":"고민","q":["","","","",""],"gg":true},{"n":"강*리","rg":"의정부","lv":"유","m":"비회원","i":"고민","q":["","","","",""],"gg":true},{"n":"조*우","rg":"경기","lv":"초","m":"비회원","i":"구경","q":["","","","",""],"gg":true},{"n":"오*영","rg":"광주","lv":"초","m":"비회원","i":"준비","q":["7전8기로 전국 1등급을 하셨는데 보고서의 어떤 부분에 힘을 줬는지, 동영상 촬영과 자막은 어떤 식으로 했는지 궁금합니다.","","","",""],"gg":false},{"n":"마*원","rg":"고양","lv":"유","m":"비회원","i":"구경","q":["","주제선정 핵심","주제선정 핵심","주제선정 핵심","보고서 작성요령"],"gg":true},{"n":"류*숙","rg":"파주","lv":"초","m":"비회원","i":"준비","q":["보고서는 다들 잘 썼다고 하는데 수업 동영상 찍을 때 딴짓하는 어린이들이 몇몇 있어서 다시 찍었는데 그 어린이들이 또 딴짓했더라구요 다시 찍어도 똑같을 듯하여 이것이 실제 수업이지 하면서 보냈는데 주변에서 왜 그랬냐며 그래서 떨어진거다~ 했습니다 수업동영상 촬영에 대해서도 이야기 해주세요","","","",""],"gg":true},{"n":"윤*아","rg":"인천","lv":"초","m":"경기","i":"고민","q":["","","","",""],"gg":false},{"n":"안*수","rg":"미기재","lv":"중","m":"비회원","i":"고민","q":["수업 설계 팁 알수 있을까요?? 보고서와 영상 편집 노하우도 알고 싶습니다","","","",""],"gg":null}]</script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const APPS=JSON.parse($('#apps').textContent);
+let APPS=JSON.parse($('#apps').textContent),APPS_AT=JSON.parse($('#appsAt').textContent);
 const CHEV='<span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>';
 
 const SP=[
@@ -395,13 +398,15 @@ function drawTodo(){$('#todo').innerHTML=TODO.map((t,i)=>`<li><label><input type
 drawTodo();$('#todo').addEventListener('change',e=>{done[e.target.dataset.i]=e.target.checked;store.set('kk-todo',done);drawTodo();});
 
 /* order */
+function drawOrder(){
 const TR=[['20:00','오프닝','김햇살 팀장 인사 · 진행 방식 · 패들렛 안내','wave'],...SP.flatMap((s,i)=>{const n=APPS.filter(a=>a.q[s.qi]).length;const row=[s.t,`${s.name}<em>${s.award}</em>`,`${s.contest} ${s.grade} · 발표 16분 + Q&A 4분`,s.tio,n];return i<4?[row,['tr',`${['20:23','20:43','21:03','21:23'][i]}`,'교크협 모집 릴스 34초 → 다음 연사 축하 한 줄']]:[row]}),['21:45','클로징 · 공통 Q&A','다섯 분 한마디 · 패들렛 · 교크협 모집 알림','cheer']];
 $('#slots').innerHTML=TR.map(r=>r[0]==='tr'?`<li class="slot tr"><time>${r[1]}</time><p>${r[2]}</p></li>`:`<li class="slot"><time>${r[0]}</time><img src="assets/tio-${r[3]}.webp" alt=""><div><h3>${r[1]}</h3><p>${esc(r[2])}</p></div>${r[4]!=null?`<span class="q">사전 질문 ${r[4]}</span>`:'<span></span>'}</li>`).join('');
 
+}
 /* applicants */
-const cnt=(k,v)=>APPS.filter(a=>a[k]===v).length,N=APPS.length;
+const cnt=(k,v)=>APPS.filter(a=>a[k]===v).length;let N=APPS.length;
 const BARS=[['회원 구분',[['비회원','m','비회원'],['다른 지회','m','타지회'],['경기지회','m','경기']]],['라이브에 오는 마음',[['고민 중','i','고민'],['구경','i','구경'],['준비 중','i','준비']]],['학교급',[['유치원','lv','유'],['초등','lv','초'],['중학교','lv','중'],['고등','lv','고']]]];
-$('#bars').innerHTML=BARS.map(([h,rows])=>`<div class="bx"><h4>${h}</h4>${rows.map(([l,k,v])=>{const c=cnt(k,v);return `<div class="br"><span>${l}</span><i><s style="width:${(c/N*100).toFixed(1)}%"></s></i><em>${c}명 · ${Math.round(c/N*100)}%</em></div>`}).join('')}</div>`).join('');
+function drawBars(){$('#bars').innerHTML=BARS.map(([h,rows])=>`<div class="bx"><h4>${h}</h4>${rows.map(([l,k,v])=>{const c=cnt(k,v);return `<div class="br"><span>${l}</span><i><s style="width:${(c/N*100).toFixed(1)}%"></s></i><em>${c}명 · ${Math.round(c/N*100)}%</em></div>`}).join('')}</div>`).join('');}
 const QTABS=[...SP.filter(s=>s.id!=='kim').map(s=>({k:s.qi,label:s.id==='lee'?'이서연·김영서':s.name})),{k:4,label:'연구대회 전반'}];
 const STAR={0:['오*영','이*수'],1:['박*빈','김*영'],2:['조*현','김*수'],3:['조*현','이*혜'],4:['조*현','김*란']};
 let qk=0;
@@ -409,8 +414,35 @@ function drawQ(){$('#qSeg').innerHTML=QTABS.map(t=>`<button aria-pressed="${t.k=
  const list=APPS.filter(a=>a.q[qk]);
  $('#qList').innerHTML=list.map(a=>`<div class="qc${(STAR[qk]||[]).includes(a.n)?' star':''}"><p>${esc(a.q[qk])}</p><small>${esc(a.n)} · ${esc(a.rg)} ${esc(a.lv)} · ${a.m==='비회원'?'비회원':a.m==='경기'?'경기지회':'다른 지회'} · ${a.i==='고민'?'도전 고민 중':a.i==='준비'?'이미 준비 중':'구경'}</small></div>`).join('');}
 $('#qSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qk=+b.dataset.k;drawQ()}});drawQ();
-const THEMES=[['주제 선정 · 수업 아이디어',6,'한세웅 · 이서연 · 공통 클로징에서 모두에게'],['준비 일정 · 언제부터',4,'한세웅 · 이서연(1년 준비 과정)'],['디지털·에듀테크를 얼마나',4,'박경민 — "가짓수가 적어도 될까요?"'],['영상 촬영 · 편집 · 저작권',4,'양유선 · 한세웅(수업 영상 녹음·자막)'],['심사 포인트 · 입상 비결',3,'모두 — 심사위원이 좋게 본 한 가지'],['계획서 → 보고서 쓰기',3,'이서연 · 김영서 — 계획서 단계에서 미리 할 것'],['도전 동기 · 대회 고르기',2,'양유선(교육방송을 고른 이유) · 김영서'],['AI 활용 범위 · 출처 표기',1,'공통 클로징 — 다섯 분 한마디씩']];
-$('#themes').innerHTML=THEMES.map(t=>`<div class="th"><b>${t[0]}</b><em>${t[1]}명</em><span>누가 답하면 좋을까 → ${t[2]}</span></div>`).join('');
+const THEME_RX=[
+ ['주제 선정 · 수업 아이디어',/주제|아이디어|제목|수업 설계/,'한세웅 · 이서연 · 공통 클로징에서 모두에게'],
+ ['준비 일정 · 언제부터',/언제|시기|일정|기간|1년|준비과정|어디서부터|시작/,'한세웅 · 이서연(1년 준비 과정)'],
+ ['디지털·에듀테크를 얼마나',/디지털|에듀테크/,'박경민 — "가짓수가 적어도 될까요?"'],
+ ['영상 촬영 · 편집 · 저작권',/영상|촬영|녹음|자막|편집|저작권|방송에 대해/,'양유선 · 한세웅(수업 영상 녹음·자막)'],
+ ['심사 포인트 · 입상 비결',/심사|비결|노하우|입상|수상|장점/,'모두 — 심사위원이 좋게 본 한 가지'],
+ ['계획서 → 보고서 쓰기',/계획서|보고서/,'이서연 · 김영서 — 계획서 단계에서 미리 할 것'],
+ ['도전 동기 · 대회 고르기',/동기|이유|선택|특성|차이/,'양유선(교육방송을 고른 이유) · 김영서'],
+ ['AI 활용 범위 · 출처 표기',/AI|Ai|ai|출처/,'공통 클로징 — 다섯 분 한마디씩']];
+function drawThemes(){const T=THEME_RX.map(([n,rx,w])=>[n,APPS.filter(a=>a.q.some(q=>q&&rx.test(q))).length,w]).sort((a,b)=>b[1]-a[1]);
+ $('#themes').innerHTML=T.map(t=>`<div class="th"><b>${esc(t[0])}</b><em>${t[1]}명</em><span>누가 답하면 좋을까 → ${esc(t[2])}</span></div>`).join('');
+ $('#thPill').textContent=T[0]?`${T[0][0].split(' · ')[0]} ${T[0][1]}명`:'';}
+
+const pct=(c)=>N?Math.round(c/N*100):0;
+function fmtAt(s){const m=String(s||'').match(/(\d+)\.\s*(\d+)\.\s*(\d+)\s*(오전|오후)\s*(\d+):(\d+)/);if(!m)return'';let H=+m[5];if(m[4]==='오후'&&H<12)H+=12;if(m[4]==='오전'&&H===12)H=0;return `${+m[2]}. ${+m[3]}. ${String(H).padStart(2,'0')}:${m[6]}`}
+function drawNums(){N=APPS.length;const qn=APPS.reduce((s,a)=>s+a.q.filter(Boolean).length,0),qp=APPS.filter(a=>a.q.some(Boolean)).length;
+ const non=cnt('m','비회원'),oth=cnt('m','타지회'),go=cnt('i','고민'),rd=cnt('i','준비'),kg=cnt('lv','유');
+ const lvTop=['유','초','중','고'].map(v=>[v,cnt('lv',v)]).sort((a,b)=>b[1]-a[1])[0];
+ const out=APPS.filter(a=>a.gg===false),outR=new Set(out.map(a=>a.rg)).size,at=fmtAt(APPS_AT);
+ const T=(id,t)=>{const e=$(id);if(e)e.textContent=t};
+ T('#hN',`${N}명`);T('#hQ',`${qp}명 · ${qn}건`);document.querySelectorAll('.dN').forEach(e=>e.textContent=N);document.querySelectorAll('.dAt').forEach(e=>e.textContent=at?`${at} 응답까지`:'');
+ T('#oQ',qn);T('#oQp',`${qp}명이 남겼어요`);
+ T('#sNon',non);T('#sNonP',`${pct(non)}% · 가입 홍보 핵심`);T('#sGo',go);T('#sGoP',`${pct(go)}% · 첫 시작이 궁금`);T('#sRd',rd);T('#sRdP',`${pct(rd)}%`);
+ T('#sKg',kg);T('#sKgP',lvTop&&lvTop[0]==='유'?'가장 많은 학교급':`전체의 ${pct(kg)}%`);T('#sOut',out.length);T('#sOutP',`${outR}개 지역`);
+ T('#in1',`${N}명 중 ${go}명(${pct(go)}%)이 '도전해 볼까 고민 중'.`);
+ T('#in2',lvTop&&lvTop[0]==='유'?`유치원 선생님이 ${kg}명으로 제일 많아요.`:`유치원 선생님도 ${kg}명 오세요.`);
+ T('#in3',`비회원 ${non}명 · 다른 지회 ${oth}명.`);T('#qPill',`${qn}건`);
+ const mc0=$('#mc0');if(mc0)mc0.textContent=MC[0][2].replace(/미리 보내 주신 질문 \d+개/,`미리 보내 주신 질문 ${qn}개`);}
+function renderData(){N=APPS.length;drawNums();drawOrder();drawBars();drawQ();drawThemes();drawWho();}
 const MS=[['전체',null],['비회원','비회원'],['다른 지회','타지회'],['경기지회','경기']];let mf=null;
 function drawWho(){$('#mSeg').innerHTML=MS.map(([l,v])=>`<button aria-pressed="${v===mf}" data-v="${v??''}">${l}<small>${v?cnt('m',v):N}</small></button>`).join('');
  $('#who').innerHTML=APPS.filter(a=>!mf||a.m===mf).map(a=>`<div><b>${esc(a.n)}</b>${esc(a.rg)} · ${esc(a.lv)}<br><span class="tag ${a.m==='비회원'?'n':''}">${a.m==='비회원'?'비회원':a.m==='경기'?'경기지회':'다른 지회'}</span> <span class="tag ${a.i==='준비'?'r':''}">${a.i==='고민'?'고민 중':a.i==='준비'?'준비 중':'구경'}</span></div>`).join('');}
@@ -429,6 +461,7 @@ const MC=[
  ['21:45','클로징','다섯 분 선생님, 정말 감사합니다!\n오늘 들으신 것 중에 딱 하나만 내일 해 보셔도 충분해요. 강의 자료는 패들렛에 계속 남겨 둘게요.\n그리고 알립니다~!! 교사크리에이터협회가 2027 신규회원을 모집하고 있어요. 오늘 만난 선생님들처럼 우수하고 연구 열정 가득한 동료들과 함께해요 ^^ 라이브에 함께한 선생님은 12월 16일 수요일까지 지원할 수 있어요. 지원서 링크는 채팅창에 고정해 둘게요.\n결국 사람이 남고, 함께한 시간이 다음 도전의 힘이 되더라고요. 2027 연구대회 현장에서, 그리고 교크협에서 다시 만나요. 감사합니다!']
 ];
 $('#mcScript').innerHTML=MC.map((m,i)=>`<div class="sc"><div class="sc-h"><span><time>${m[0]}</time><b>${m[1]}</b></span><button class="btn s" data-copyel="mc${i}">복사</button></div><p id="mc${i}">${esc(m[2])}</p></div>`).join('');
+renderData();
 const INTRO={
  han:'첫 번째 수상자는 \'4년 집념상\'의 주인공, 한세웅 선생님입니다! 수업혁신사례연구대회에서 수상하셨어요. 한 번에 된 결과가 아니라 포기하지 않고 다시 도전해서 얻은 결과라 더 궁금했는데요. 사전 질문에서도 \'주제는 어디서 얻었는지\', \'보고서 어디에 힘을 줬는지\'를 가장 많이 물어보셨어요. 한세웅 선생님, 모시겠습니다!',
  park:'두 번째는 \'전국 진출상\' 박경민 선생님! 디지털연구대회에서 수상하셨어요. \'에듀테크를 꼭 많이 써야 하나요?\', \'디지털 기기 원래 잘 다루세요?\' 같은 현실 질문이 많이 왔어요. 디지털이 아직 낯선 선생님도 고개를 끄덕이실 이야기, 박경민 선생님께 들어 볼게요!',
@@ -456,6 +489,65 @@ document.addEventListener('click',async e=>{
   if(db&&dbOk){st.textContent='저장 중…';try{await db.doc('intros/'+id).set({text,at:Date.now()});st.textContent='공유 저장됨 · 김햇살 팀장도 봐요'}catch(err){if(err&&err.code==='invalid_argument')dbOk=false;st.textContent='이 브라우저에만 저장됨 · 복사해서 보내 주세요'}}
   else st.textContent='이 브라우저에만 저장됨 · 복사해서 보내 주세요';}
 });
+
+/* live: 구글 시트 응답 → 보드 자동 반영 (팀장님 보드에서 열 때마다 + 2분마다) */
+const SHEET='1B9fhw2GdmZUjW9BJTB6Kwva4ukI1dgGRvlsI8uu0Fus';
+function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+const RGN=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','수원','성남','고양','용인','부천','안산','안양','남양주','화성','평택','의정부','시흥','파주','김포','광명','군포','하남','오산','이천','안성','의왕','양주','구리','포천','여주','동두천','과천','가평','양평','연천'];
+const GG=['경기','수원','성남','고양','용인','부천','안산','안양','남양주','화성','평택','의정부','시흥','파주','김포','광명','군포','하남','오산','이천','안성','의왕','양주','구리','포천','여주','동두천','과천','가평','양평','연천','광주하남'];
+const QFIX={'디지털 기기는 원래.잘 다루시나요':'디지털 기기는 원래 잘 다루시나요?','교육방성 연구대회 준비하시면서 아이디어나 그런것들을 어디서 얻으셨는지 궁금해요':'교육방송 연구대회 준비하시면서 아이디어나 그런것들을 어디서 얻으셨는지 궁금해요','삼사위원들이 가장높게본깃은.':'심사위원들이 가장 높게 본 것은?'};
+function maskName(s){const a=[...s.replace(/\s+/g,'')];if(a.length<=1)return a.join('')+'*';if(a.length===2)return a[0]+'*';return a[0]+'*'.repeat(a.length-2)+a[a.length-1]}
+function region(s){const t=s.trim();const tok=t.split(/[\/\s]+/).filter(Boolean);if(/[\/\s]/.test(t)&&tok.length>1)return tok[0];const p=RGN.filter(r=>t.startsWith(r)).sort((a,b)=>b.length-a.length)[0];return p||'미기재'}
+function level(s){const t=s.trim();if(/유치원|병설|병유|유$/.test(t))return'유';if(/고등학교|고$|여고/.test(t))return'고';if(/중학교|중$/.test(t))return'중';if(/초등학교|초$/.test(t))return'초';return'기타'}
+function cleanQ(s){let t=String(s||'').trim().replace(/[ \t]+/g,' ');if(/^[\s.\-ㆍ·,]*$/.test(t))return'';return QFIX[t]||t}
+function toApps(csv){const rows=parseCSV(csv);const h=rows[0]||[];const col=k=>h.findIndex(x=>x.includes(k));
+ const iN=col('성함'),iR=col('지역'),iM=col('회원'),iI=col('연구대회, 어떠세요'),iT=col('타임스탬프');
+ const qIdx=[col('한세웅'),col('박경민'),col('이서연'),col('양유선'),col('그 밖에')];
+ if(iN<0||iR<0||iM<0)throw new Error('columns');
+ const apps=rows.slice(1).filter(r=>(r[iN]||'').trim()).map(r=>{const rg=region(r[iR]||'');const m=(r[iM]||'');const iv=(r[iI]||'');
+  return{n:maskName(r[iN].trim()),rg,lv:level(r[iR]||''),m:m.includes('경기지회')?'경기':m.includes('다른')?'타지회':'비회원',i:iv.includes('고민')?'고민':iv.includes('준비')?'준비':'구경',q:qIdx.map(k=>k<0?'':cleanQ(r[k])),gg:rg==='미기재'?null:GG.some(g=>rg.includes(g))}});
+ const last=rows.length>1?(rows[rows.length-1][iT]||''):'';return{apps,last}}
+
+let liveOk=false,lastSaved='';
+const hm=d=>`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+function setSync(state,txt,btn){const s=$('#sync');if(!s)return;s.className='sync'+(state?' '+state:'');$('#syncTxt').textContent=txt;$('#syncBtn').hidden=!btn}
+function applyApps(apps,last){const changed=JSON.stringify(apps)!==JSON.stringify(APPS)||(last||'')!==(APPS_AT||'');APPS=apps;if(last)APPS_AT=last;if(changed)renderData();}
+function clean(v){const S=x=>typeof x==='string'?x.slice(0,600):'';return(Array.isArray(v)?v:[]).slice(0,500).map(a=>({n:S(a&&a.n),rg:S(a&&a.rg),lv:S(a&&a.lv),m:S(a&&a.m),i:S(a&&a.i),q:[0,1,2,3,4].map(k=>S(a&&Array.isArray(a.q)?a.q[k]:'')),gg:a&&typeof a.gg==='boolean'?a.gg:null}))}
+function findCsv(o,d){d=d||0;if(d>7||o==null)return null;
+ if(typeof o==='string'){if(o.includes('타임스탬프'))return o;if(o.length>64&&/^[A-Za-z0-9+/=\s]+$/.test(o)){try{const b=atob(o.replace(/\s+/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const t=new TextDecoder('utf-8').decode(u);if(t.includes('타임스탬프'))return t}catch(e){}}return null}
+ if(Array.isArray(o)){for(const x of o){const r=findCsv(x,d+1);if(r)return r}return null}
+ if(typeof o==='object'){for(const k of Object.keys(o)){const r=findCsv(o[k],d+1);if(r)return r}}return null}
+setSync('',`${fmtAt(APPS_AT)} 응답까지 ${APPS.length}명이 담겨 있어요`);
+/* claude.ai 밖(1215live.dumokquoka.com)에서는 신청서 요약 창구에서 읽어요: 이름 가운데·이메일·학교명은 이미 지워진 자료 */
+const FEED='https://script.google.com/macros/s/AKfycbxAfrRHvq5-eCpftZtscGb55UOHGgOFCdsJn07-zJN-puvyrKzjHiumAo23gcUH8ZDZkQ/exec';
+async function pullFeed(){if(!/^https:\/\/script\.google\.com\//.test(FEED)||window.claude)return;
+ try{const r=await fetch(FEED,{cache:'no-store'});const j=await r.json();if(!j||!j.ok)return;const a=clean(j.apps);if(!a.length)return;
+  liveOk=true;applyApps(a,typeof j.last==='string'?j.last:'');setSync('on',`신청서와 자동 연결됨 · ${hm(new Date())} 확인 · ${fmtAt(APPS_AT)} 응답까지 ${a.length}명`)}catch(e){}}
+pullFeed();setInterval(()=>{if(!document.hidden)pullFeed()},120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullFeed()});
+(async()=>{let d=null;try{d=await claude.use('db')}catch(e){}
+ const save=async r=>{if(!d)return;const sig=r.apps.length+'|'+r.last+'|'+JSON.stringify(r.apps).length;if(sig===lastSaved)return;lastSaved=sig;try{await d.doc('board/apps').set({apps:r.apps,last:r.last,at:Date.now()})}catch(e){}};
+ if(d){try{d.collection('board').onSnapshot(snap=>{if(liveOk)return;const doc=snap.docs.find(x=>x.id==='apps');if(!doc)return;const v=doc.data()||{};const a=clean(v.apps);if(!a.length||a.length<APPS.length)return;applyApps(a,typeof v.last==='string'?v.last:'');setSync('on',`${fmtAt(APPS_AT)} 응답까지 ${a.length}명 · 새 응답이 오면 자동으로 맞춰져요`)})}catch(e){}}
+ let mcp=null;try{mcp=await claude.use('mcp')}catch(e){}
+ if(!mcp)return;
+ const IN={fileId:SHEET,exportMimeType:'text/csv'};let unsub=null,retried=false;
+ const onRes=res=>{const csv=findCsv(res);if(!csv){setSync('warn','시트 내용을 읽지 못했어요 · 마지막 자료로 보여 드려요');return}
+  let r;try{r=toApps(csv)}catch(e){setSync('warn','신청서 시트 열 이름이 바뀐 것 같아요 · 마지막 자료로 보여 드려요');return}
+  if(!r.apps.length)return;liveOk=true;applyApps(r.apps,r.last);
+  const when=res&&res.cache&&res.cache.storedAt?new Date(res.cache.storedAt):new Date();
+  setSync('on',`구글 시트와 자동 연결됨 · ${hm(when)} 확인 · ${fmtAt(r.last)} 응답까지 ${r.apps.length}명`);save(r)};
+ const onErr=err=>{const c=err&&err.code;
+  if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required')setSync('warn','구글 드라이브 연결을 허용하면 새 응답이 바로 반영돼요',true);
+  else if(c==='needs_reauth')setSync('warn','claude.ai 설정 → 커넥터에서 Google Drive를 다시 연결해 주세요');
+  else if(c==='server_not_connected'||c==='selection_required')setSync('warn','Google Drive 커넥터가 없어 마지막 자료로 보여 드려요');
+  else if(c==='tool_error')setSync('warn','이 계정으로는 신청서 시트를 읽을 수 없어 마지막 자료로 보여 드려요');
+  else if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed')return;
+  else setSync('warn','잠깐 연결이 안 돼요 · 마지막 자료로 보여 드려요');};
+ const watch=()=>{if(unsub)return;unsub=mcp.watchTool('Google Drive','download_file_content',IN,ev=>{if(ev.type==='data')onRes(ev.result);else onErr(ev.error)},{refetchInterval:120000})};
+ const first=async()=>{try{const res=await mcp.callTool('Google Drive','download_file_content',IN,{cache:false});onRes(res);watch()}catch(err){onErr(err);if(err&&err.retryable&&!retried){retried=true;setTimeout(first,(err.retryAfterMs||3000)+Math.random()*2000)}}};
+ $('#syncBtn').onclick=()=>{$('#syncBtn').hidden=true;retried=false;first()};
+ first();
+})();
 const reel=$('#reel'),rb=$('#reelBtn');
 rb.onclick=()=>{if(reel.paused){reel.muted=false;reel.play().then(()=>rb.textContent='❚❚ 멈춤').catch(()=>{})}else{reel.pause();rb.textContent='▶ 재생'}};
 }
