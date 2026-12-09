@@ -327,7 +327,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
    <p class="nm"><small>지회장</small><b><span>조</span><span>재</span><span>범</span></b></p>
    <div class="hr"></div>
    <p class="thx" id="welThx">귀한 나눔의 자리를 열어 주셔서<br>진심으로 감사드립니다.</p>
-   <p class="sub" id="welSub">인사 말씀과 교사크리에이터협회 회장님의 축하 말씀에 이어 첫 번째 선생님의 이야기를 시작합니다.</p>
+   <p class="sub" id="welSub">인사 말씀에 이어 첫 번째 선생님의 이야기를 시작합니다.</p>
    <a class="go" href="#flow" id="bcGo">오늘의 흐름 보기 <span aria-hidden="true">→</span></a>
   </div>
  </div>
@@ -553,7 +553,7 @@ if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(fu
 
 /* flow */
 var spSlot=function(x){return {s:x.t,e:x.e,h:x.name+' 선생님',p:x.contest+(x.hl?' · 마지막 하이라이트':''),tio:x.tio,cls:x.hl?' hl':''}};
-var SL=[{s:'20:00',e:'20:05',h:'오프닝',p:'지회장 여는 말 · 교크협 회장 축하 · 진행 안내',tio:'wave'}].concat(SP.slice(0,3).map(spSlot),[{s:'21:05',e:'21:20',h:'마이클AI 미니 연수',p:'15분 · 미션 참여하면 추첨',img:'../assets/mycl-char.webp',cls:' my'}],SP.slice(3).map(spSlot),[{s:'22:00',e:'22:05',h:'클로징 · 추첨',p:'반반교무수첩 추첨 · 교크협 소식',tio:'cheer'}]);
+var SL=[{s:'20:00',e:'20:05',h:'오프닝',p:'지회장 여는 말 · 진행 안내',tio:'wave'}].concat(SP.slice(0,3).map(spSlot),[{s:'21:05',e:'21:20',h:'마이클AI 미니 연수',p:'15분 · 미션 참여하면 추첨',img:'../assets/mycl-char.webp',cls:' my'}],SP.slice(3).map(spSlot),[{s:'22:00',e:'22:05',h:'클로징 · 추첨',p:'반반교무수첩 추첨 · 교크협 소식',tio:'cheer'}]);
 $('#slots').innerHTML=SL.map(function(x){return '<div class="slot'+(x.cls||'')+'" data-s="'+x.s+'" data-e="'+x.e+'"><img src="'+(x.img||'../assets/tio-'+x.tio+'.webp')+'" alt=""><time>'+x.s+'</time><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p></div>'}).join('');
 $('#padList').innerHTML=['📢 교크협 2027 신규회원 모집'].concat(SP.map(function(x){return '🎤 '+x.t+' '+x.name+' 선생님'})).map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
 
