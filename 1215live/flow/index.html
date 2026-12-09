@@ -194,6 +194,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
 .fbar .m{flex:15;background:#41B0A8}
 .slot.my time{color:#2A8F87}.slot.my img{width:38px;top:-34px;right:8px}
 .slot.cur.my time{color:#7FDCD3}
+.slot.hl{box-shadow:inset 0 0 0 1.5px var(--ac)}.slot.hl p{color:var(--ac);font-weight:700}.slot.cur.hl p{color:#FF8FA2}
 .mini{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px 28px;align-items:end;margin-top:34px;padding:34px 34px 26px;border-radius:28px;background:#fff;box-shadow:0 24px 60px -40px rgba(140,20,45,.45),inset 0 0 0 1px var(--line);overflow:hidden}
 .mini .pn{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .mini .pn b{font-size:12.5px;font-weight:900;letter-spacing:.16em;color:#fff;padding:6px 13px;border-radius:999px;background:var(--ac)}
@@ -206,7 +207,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
 .mini li::before{content:"";flex:none;margin-top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ac)}
 .mission{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--acs)}
 .mission i{flex:none;font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.1em;color:#fff;background:var(--ac);padding:4px 9px;border-radius:999px;margin-top:2px}
-.mission p{margin:0;font-size:15.5px;font-weight:600;line-height:1.55}.mission b{color:var(--ac)}
+.mission p{margin:0;font-size:15.5px;font-weight:600;line-height:1.55;word-break:keep-all}.mission b{color:var(--ac)}
 .mini .art{align-self:end;justify-self:center;width:190px;filter:drop-shadow(0 14px 14px rgba(35,20,32,.2));transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-4px)}}
 .mini .enter{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mute)}
@@ -397,7 +398,7 @@ footer{padding:36px 0 70px;text-align:center;font-size:13.5px;color:var(--mute)}
      <li>한글(HWP) 양식 그대로 계획서·가정통신문 채우기</li>
      <li>장바구니 캡처 한 장으로 품의서 뚝딱, 3분 맛보기</li>
     </ul>
-    <div class="mission"><i>MISSION</i><p>미니 연수 중 채팅창에 <b>#마이클 + 맡기고 싶은 업무 한 가지</b>를 남겨 주세요. 남긴 분 중 <b>2분</b>께 반반교무수첩을 드려요.</p></div>
+    <div class="mission"><i>MISSION</i><p>미니 연수 중 채팅창에 <b>#마이클 + 맡기고 싶은 업무 한 가지</b>를 남겨 주세요. 추첨으로 반반교무수첩 드려요.</p></div>
    </div>
    <img class="art" src="../assets/mycl-char.webp" alt="마이클 캐릭터">
    <div class="enter"><span><i class="dot"></i>경기지회 콘텐츠팀 팀장이 직접 보여 드려요</span><a class="btn ghost sm" href="https://mycl.io" target="_blank" rel="noopener">마이클 둘러보기 ↗</a></div>
@@ -541,17 +542,17 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var SP=[
- {id:'han',t:'20:05',e:'20:25',name:'한세웅',contest:'수업혁신사례연구대회',tio:'proud'},
- {id:'park',t:'20:25',e:'20:45',name:'박경민',contest:'디지털연구대회',tio:'running'},
- {id:'lee',t:'20:45',e:'21:05',name:'이서연',contest:'인성교육 실천사례 연구대회',tio:'heart'},
- {id:'yang',t:'21:20',e:'21:40',name:'양유선',contest:'교육방송연구대회',tio:'surprised'},
- {id:'kim',t:'21:40',e:'22:00',name:'김영서',contest:'인성교육 실천사례 연구대회',tio:'reading'}];
+ {id:'park',t:'20:05',e:'20:25',name:'박경민',contest:'디지털연구대회',tio:'running'},
+ {id:'lee',t:'20:25',e:'20:45',name:'이서연',contest:'인성교육 실천사례 연구대회',tio:'heart'},
+ {id:'yang',t:'20:45',e:'21:05',name:'양유선',contest:'교육방송연구대회',tio:'surprised'},
+ {id:'kim',t:'21:20',e:'21:40',name:'김영서',contest:'인성교육 실천사례 연구대회',tio:'reading'},
+ {id:'han',t:'21:40',e:'22:00',name:'한세웅',contest:'수업혁신사례연구대회',tio:'proud',hl:1}];
 
 /* reveal */
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)})}else $$('.reveal').forEach(function(el){el.classList.add('in')});
 
 /* flow */
-var spSlot=function(x){return {s:x.t,e:x.e,h:x.name+' 선생님',p:x.contest,tio:x.tio}};
+var spSlot=function(x){return {s:x.t,e:x.e,h:x.name+' 선생님',p:x.contest+(x.hl?' · 마지막 하이라이트':''),tio:x.tio,cls:x.hl?' hl':''}};
 var SL=[{s:'20:00',e:'20:05',h:'오프닝',p:'지회장 여는 말 · 교크협 회장 축하 · 진행 안내',tio:'wave'}].concat(SP.slice(0,3).map(spSlot),[{s:'21:05',e:'21:20',h:'마이클AI 미니 연수',p:'15분 · 미션 참여하면 추첨',img:'../assets/mycl-char.webp',cls:' my'}],SP.slice(3).map(spSlot),[{s:'22:00',e:'22:05',h:'클로징 · 추첨',p:'반반교무수첩 추첨 · 교크협 소식',tio:'cheer'}]);
 $('#slots').innerHTML=SL.map(function(x){return '<div class="slot'+(x.cls||'')+'" data-s="'+x.s+'" data-e="'+x.e+'"><img src="'+(x.img||'../assets/tio-'+x.tio+'.webp')+'" alt=""><time>'+x.s+'</time><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p></div>'}).join('');
 $('#padList').innerHTML=['📢 교크협 2027 신규회원 모집'].concat(SP.map(function(x){return '🎤 '+x.t+' '+x.name+' 선생님'})).map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
