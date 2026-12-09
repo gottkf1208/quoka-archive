@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모여라, 전국 연구회장</title>
+<meta name="claude:search" content="전국 교사연구회 회장 30명이 비상교육 사옥에 모여 친목을 다지고 AI 시대 서·논술형 평가 서비스 미니 아이디어톤을 여는 행사 기획안이자 운영 가이드북. 탭으로 한눈에 보기, 배경, 분 단위 진행표, 아이디어톤 키트, 참가자·운영진 가이드북, 비상 협업안, 연장협 로고와 영문 이름 SPAN을 넘겨 봅니다. 흰 바탕에 하늘색 띠와 파스텔 카드, 알약 탭을 쓴 교사 포털풍 페이지. 행사 제안서, 플레이북, 운영 매뉴얼.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 일하는 문서: 파트너에게 건네는 제안서 겸 운영 매뉴얼, 밝고 또렷하게
+   IDEA 비바샘 교사 포털의 화면 문법(흰 바탕, 하늘색 띠, 파스텔 카테고리 카드, 알약 탭)으로 짠 행사 플레이북
+   PICTURE 여섯 테이블이 평가의 한 바퀴를 나눠 맡는 원형 배치도(가운데 너트 = 연장협 로고)
+   COLOUR 흰 바탕, 하늘 띠 #EAF9FF, 잉크 #121212, 비바 블루 #0087FF, 오렌지 #FF7007, 트랙 파스텔 6색
+   TYPE Noto Sans KR 900 제목 + 400/500/700 본문
+   LAYOUT 머리띠 → 하늘 띠(제목 가로 → 정보표 | 배치도) → 붙는 알약 탭 → 탭 본문. 휴대폰은 한 줄씩 */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E131C);--ink:light-dark(#121212,#EEF1F6);--ink2:light-dark(#53565D,#AEB6C4);--ink3:light-dark(#6E7177,#8A93A3);--line:light-dark(#E9E9ED,#263042);--sky:light-dark(#EAF9FF,#10243A);--panel:light-dark(#F4F7FF,#151C29);--card:light-dark(#FFFFFF,#131A26);--blue:light-dark(#0087FF,#4DAEFF);--navy:light-dark(#273FA1,#9DB4FF);--orange:light-dark(#FF7007,#FF8A3D);--orange-ink:light-dark(#D45200,#FF9A57);--fill:light-dark(#0A74E0,#4DAEFF);--onfill:light-dark(#FFFFFF,#0E131C);--t1b:light-dark(#E9F8F6,#0F2622);--t1:light-dark(#0B8A73,#5FD6BE);--t2b:light-dark(#E2F7FF,#0E2433);--t2:light-dark(#0A86C2,#62C3F2);--t3b:light-dark(#E9EFFB,#141E33);--t3:light-dark(#2F55D4,#8FA8FF);--t4b:light-dark(#FFEFF1,#2A161A);--t4:light-dark(#E0475E,#FF8A9B);--t5b:light-dark(#F5F0FF,#1D1830);--t5:light-dark(#7A4FD6,#B79BFF);--t6b:light-dark(#EFF6EB,#17241A);--t6:light-dark(#3E8A3A,#8FD08A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:100px;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.btn.pri:hover{color:var(--onfill)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px 18px;min-height:66px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;color:var(--ink)}
+.brand svg{height:36px;width:auto;display:block}
+.ctx{color:var(--ink2);font-size:14px}
+.top .btn{margin-left:auto}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#overview" aria-label="연장협, 한눈에 보기로"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279.76 120" role="img" aria-label="연장협 로고"><g><path fill="#1F5BFF" d="M42 10H78C96.8 10 112 25.2 112 44V62C112 80.8 96.8 96 78 96H50.5C45.2 101.7 37.4 107.6 22.6 111.4C20.9 111.8 19.8 109.8 21 108.6C26.2 103.3 28.6 98.4 29.4 93.4C16.4 88.3 8 76.1 8 62V44C8 25.2 23.2 10 42 10Z"/><g transform="translate(60.5 52.5) rotate(-45)"><mask id="S1m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><rect x="13.82" y="-6.2" width="30" height="12.4" fill="#000"/><circle cx="-25.5" cy="0" r="3.1" fill="#000"/></mask><g mask="url(#S1m)" fill="#FFFFFF"><rect x="-33" y="-6.6" width="48" height="13.2" rx="6.6"/><circle cx="15" cy="0" r="16.5"/></g><polygon points="24.56,0 20.98,6.2 13.82,6.2 10.24,0 13.82,-6.2 20.98,-6.2" fill="#FF6A13"/><circle cx="17.4" cy="0" r="2.5" fill="#1F5BFF"/></g></g><path transform="translate(140.11 72.81)" fill="currentColor" d="M43.30-44.38L35.57-44.38L35.57-37.68L24.70-37.68C22.30-40.11 18.95-41.57 15.19-41.57C7.62-41.57 1.84-36.05 1.89-28.54C1.84-21.13 7.62-15.62 15.19-15.62C18.92-15.62 22.27-17.05 24.65-19.46L35.57-19.46L35.57-8.22L43.30-8.22ZM44.43-1.84L17.84-1.84L17.84-11.84L10.05-11.84L10.05 4.38L44.43 4.38ZM15.19-34.65C18.43-34.65 20.97-32.49 20.97-28.54C20.97-24.65 18.43-22.49 15.19-22.49C11.68-22.49 9.24-24.65 9.24-28.54C9.24-32.49 11.68-34.65 15.19-34.65ZM28.05-31.51L35.57-31.51L35.57-25.68L28.05-25.68C28.27-26.59 28.38-27.54 28.38-28.54C28.38-29.57 28.24-30.57 28.05-31.51ZM75.74-41.19L48.61-41.19L48.61-35.03L58.34-35.03C58.01-29.19 54.69-23.16 46.56-20.65L50.50-14.54C56.39-16.41 60.28-20.19 62.50-24.97C64.69-20.95 68.37-17.81 73.80-16.22L77.47-22.32C69.69-24.54 66.55-29.70 66.28-35.03L75.74-35.03ZM86.99-44.43L79.20-44.43L79.20-15.13L86.99-15.13L86.99-26.97L93.42-26.97L93.42-33.24L86.99-33.24ZM70.61-14.32C60.07-14.32 53.47-10.76 53.47-4.59C53.47 1.57 60.07 5.24 70.61 5.19C80.99 5.24 87.47 1.57 87.47-4.59C87.47-10.76 80.99-14.32 70.61-14.32ZM70.61-8.27C76.72-8.32 79.80-7.14 79.80-4.59C79.80-2.00 76.72-0.81 70.61-0.81C64.45-0.81 61.20-2.00 61.26-4.59C61.20-7.14 64.45-8.32 70.61-8.27ZM121.16-40.38L111.76-40.38L111.76-44.81L103.97-44.81L103.97-40.38L93.81-40.38L93.81-34.27L121.16-34.27ZM107.76-33.19C100.89-33.19 96.03-29.46 96.03-24.16C96.03-18.76 100.89-15.13 107.76-15.13C114.62-15.13 119.65-18.76 119.70-24.16C119.65-29.46 114.62-33.19 107.76-33.19ZM107.76-27.41C110.52-27.41 112.46-26.32 112.46-24.16C112.46-21.89 110.52-20.70 107.76-20.70C105.06-20.70 103.27-21.89 103.27-24.16C103.27-26.32 105.06-27.41 107.76-27.41ZM135.65-44.43L127.92-44.43L127.92-34.16L121.92-34.16L121.92-27.95L127.92-27.95L127.92-24.32L121.76-24.32L121.76-18.16L127.92-18.16L127.92-14.81L135.65-14.81ZM109.65-13.03L101.87-13.03L101.87 4.65L135.65 4.65L135.65-13.03L127.92-13.03L127.92-9.84L109.65-9.84ZM109.65-1.30L109.65-4.11L127.92-4.11L127.92-1.30Z"/></svg></a>
+  <span class="ctx">2027 첫 제안 · 비상교육 협업안 · 제안 두목쿼카</span>
+  <button class="btn pri" type="button" data-copy="pdmsg">PD님께 보낼 요약 복사</button>
+</div></header>
+
+<style>
+.hero{background:var(--sky);padding-block:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(34px,5.2vw,54px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.ask{font-size:18px;line-height:1.65;color:var(--ink2);margin:0;max-width:66ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:24px;margin-top:28px}
+.facts{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:6px 22px}
+.facts dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.facts dt{font-weight:700;color:var(--navy);padding:13px 18px 13px 0;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.facts dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts dt:last-of-type,.facts dd:last-of-type{border-bottom:0}
+.facts .muted{display:block}
+.ringcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:12px 18px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.muted{color:var(--ink3);font-size:14px}
+@media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{padding:4px 14px}.facts dt{padding-right:12px}.fig{min-height:330px}}
+</style>
+<section class="hero"><div class="wrap">
+  <h1>모여라, 전국 연구회장!</h1>
+  <p class="ask">연구회장 30명이 비상교육 사옥에 모여 반나절 동안 친목을 다지고, “AI 시대 서·⁠논술형 평가, 비상이 만든다면?”이라는 질문 하나를 여섯 테이블이 나눠 풀어요. 비상은 자리와 식사를, 연장협은 기획·모집·진행·결과보고를 맡습니다.</p>
+  <div class="hgrid">
+    <div class="facts"><dl>
+      <dt>일시(안)</dt><dd>2027. 1. 27.(수) 12:00–17:30<span class="muted">겨울방학 중 평일 · 2안 1. 20.(수)</span></dd>
+      <dt>장소</dt><dd>비상교육 과천 사옥 세미나실<span class="muted">40석 · 원탁 6개 · 점심과 간식 포함</span></dd>
+      <dt>참가</dt><dd>전국 교사연구회 회장 30명<span class="muted">6팀 × 5명 · 팀마다 비상 메이트 1명</span></dd>
+      <dt>질문</dt><dd>AI 시대 서·⁠논술형 평가, 비상이 만든다면 어떤 서비스가 있어야 할까?</dd>
+      <dt>남는 것</dt><dd>서비스 아이디어 6건 · 비바샘 개선 제안 60건 이상 · D+14 결과보고서</dd>
+      <dt>함께</dt><dd>주최 연장협(가칭, 전국교사연구회장협의회)<span class="muted">후원 비상교육 · 제안 두목쿼카(AI융합교육 교사연구회 쿼카 회장)</span></dd>
+    </dl></div>
+    <figure class="ringcard">
+      <div class="fig"><svg id="ringsvg" role="img" aria-label="여섯 테이블이 평가의 한 바퀴를 나눠 맡는 배치도. 설계, 쓰기, 채점, 피드백, 신뢰, 기록 순서로 돌고, 가운데에 AI는 돕고 판단은 교사가라는 원칙이 있다."></svg></div>
+      <figcaption class="legend">
+        <span><i class="dot" style="background:var(--t1)"></i>1 설계 · 문항·루브릭</span>
+        <span><i class="dot" style="background:var(--t2)"></i>2 쓰기 · 쓰는 과정</span>
+        <span><i class="dot" style="background:var(--t3)"></i>3 채점 · 판단 돕기</span>
+        <span><i class="dot" style="background:var(--t4)"></i>4 피드백 · 다시 쓰게</span>
+        <span><i class="dot" style="background:var(--t5)"></i>5 신뢰 · 설명·공정</span>
+        <span><i class="dot" style="background:var(--t6)"></i>6 기록 · 성장·생기부</span>
+        <span><i class="dot" style="background:var(--navy)"></i>연구회장 5명</span>
+        <span><i class="dot" style="background:var(--orange)"></i>비상 메이트 1명</span>
+      </figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tb{flex:none;font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:44px;white-space:nowrap}
+.tb b{font-weight:500;font-size:13px;color:var(--ink3);margin-right:6px}
+.tb:hover{color:var(--blue);border-color:var(--blue)}
+.tb[aria-selected=true]{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.tb[aria-selected=true] b{color:var(--onfill)}
+.tab{display:none;padding-block:clamp(28px,4vw,48px) 56px}
+.tab.on{display:block}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;line-height:1.4;margin:0 0 6px;font-weight:700}
+.lead{font-size:17px;color:var(--ink2);max-width:74ch;margin:0}
+.sec{margin-top:44px}
+.sec>h3{font-size:22px;margin-bottom:14px;font-weight:900;letter-spacing:-.01em}
+.cols{display:grid;gap:14px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card p{margin:6px 0 0;color:var(--ink2)}
+.card h3+p{margin-top:2px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:100px;padding:2px 11px;border:1px solid currentColor;line-height:1.6;white-space:nowrap;background:var(--card)}
+ul.dots{margin:8px 0 0;padding-left:1.1em;color:var(--ink2)}
+ul.dots li{margin:3px 0}
+.note{background:var(--panel);border-radius:10px;padding:16px 20px;margin-top:16px}
+.note .lab{display:block;font-size:14px;font-weight:700;color:var(--orange-ink);margin-bottom:2px}
+.note p{margin:0;color:var(--ink2)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--panel);text-align:left;font-weight:700;color:var(--navy);padding:10px 14px;font-size:14px;white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+td b{font-weight:700}
+@media (max-width:900px){.c3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.c2{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-top:1px solid var(--line)}.stack tr:first-child{border-top:0}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px}.stack td::before{content:attr(data-l);color:var(--ink3);font-size:13px;font-weight:700}.stack td:empty{display:none}}
+</style>
+<nav class="tabs" aria-label="기획안 목차"><div class="wrap" role="tablist">
+  <button class="tb" type="button" role="tab" id="b-overview" aria-controls="overview" data-tab="overview"><b>01</b>한눈에</button>
+  <button class="tb" type="button" role="tab" id="b-why" aria-controls="why" data-tab="why"><b>02</b>왜 지금</button>
+  <button class="tb" type="button" role="tab" id="b-day" aria-controls="day" data-tab="day"><b>03</b>하루 진행</button>
+  <button class="tb" type="button" role="tab" id="b-kit" aria-controls="kit" data-tab="kit"><b>04</b>아이디어톤 키트</button>
+  <button class="tb" type="button" role="tab" id="b-member" aria-controls="member" data-tab="member"><b>05</b>참가자 가이드북</button>
+  <button class="tb" type="button" role="tab" id="b-staff" aria-controls="staff" data-tab="staff"><b>06</b>운영 가이드북</button>
+  <button class="tb" type="button" role="tab" id="b-partner" aria-controls="partner" data-tab="partner"><b>07</b>비상 협업안</button>
+  <button class="tb" type="button" role="tab" id="b-logo" aria-controls="logo" data-tab="logo"><b>08</b>로고·영문 이름</button>
+</div></nav>
+
+<main>
+
+<style>
+.wins .pill{margin-bottom:10px}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.big{font-size:clamp(34px,4.4vw,46px);font-weight:900;color:var(--orange-ink);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.arrowrow{position:relative}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.strip div{background:var(--panel);border-radius:10px;padding:12px 14px;font-weight:500}
+.strip b{display:block;color:var(--blue);font-variant-numeric:tabular-nums;font-size:15px}
+@media (max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.reach{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="tab" id="overview" role="tabpanel" aria-labelledby="b-overview"><div class="wrap">
+  <h2>반나절, 연구회장 30명이 비상과 한 테이블에 앉아요</h2>
+  <p class="lead">연구회장은 혼자 고민하는 자리예요. 동시에 수십 명 선생님의 목소리가 모이는 자리이기도 하고요. 이 행사는 그 두 가지를 함께 살립니다. 점심을 먹으며 서로의 운영 고통을 털어놓고, 오후에는 서·⁠논술형 평가라는 질문 하나를 여섯 테이블이 끝까지 파고들어요.</p>
+
+  <div class="sec cols c3 wins">
+    <div class="card"><span class="pill" style="color:var(--navy)">연구회장이 얻는 것</span><h3>동료와 목소리</h3><ul class="dots"><li>지역·교과를 넘는 회장 동료 29명</li><li>우리 연구회에 바로 쓸 운영 노하우</li><li>현장의 고민이 실제 서비스 기획에 닿는 경험</li></ul></div>
+    <div class="card"><span class="pill" style="color:var(--orange-ink)">비상이 얻는 것</span><h3>현장에서 나온 설계도</h3><ul class="dots"><li>서·⁠논술형 평가 서비스 아이디어 6건 (문제 정의 · 화면 3컷 · 첫 실험 계획)</li><li>비바샘 개선 제안 60건 이상</li><li>후속 FGI·베타 테스트를 함께할 연구회 네트워크</li></ul></div>
+    <div class="card"><span class="pill" style="color:var(--t1)">교실이 얻는 것</span><h3>판단은 교사, 성장은 학생</h3><ul class="dots"><li>교사의 첫 판단을 지키는 AI 평가 도구</li><li>점수보다 다시 쓰기로 이어지는 피드백</li><li>학생·학부모가 납득하는 채점 근거</li></ul></div>
+  </div>
+
+  <div class="sec"><h3>한 사람이 한 연구회의 눈이 돼요</h3>
+    <div class="reach">
+      <div class="card"><div class="big">30명</div><p>지역·학교급·연구회 유형을 고르게 섞은 연구회장</p></div>
+      <div class="card"><div class="big">약 900명</div><p>회장들이 대표하는 회원 선생님 <span class="muted">연구회당 회원 30명으로 가정</span></p></div>
+      <div class="card"><div class="big">2만 명+</div><p>그 선생님들이 만나는 학생 <span class="muted">교사 1명이 한 학급(25명)만 맡는다고 본 최소값</span></p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>하루는 이렇게 흘러가요</h3>
+    <div class="strip">
+      <div><b>12:00</b>웰컴 런치 · 명함 빙고</div>
+      <div><b>13:15</b>연구회장 고통 월드컵</div>
+      <div><b>13:40</b>브리프: 서·⁠논술형 평가 지금</div>
+      <div><b>14:00</b>아이디어톤 STEP 1–3</div>
+      <div><b>15:25</b>STEP 4 서비스 한 장</div>
+      <div><b>16:25</b>피치 · 시상 · 단체사진</div>
+    </div>
+    <p class="muted">분 단위 진행표는 03 하루 진행에 있어요.</p>
+  </div>
+
+  <div class="sec"><h3>JUST VUILD 2026에서 배운 것을 그대로 담았어요</h3>
+    <div class="cols c3">
+      <div class="card"><h3>팀마다 도우미 한 명</h3><p>팀별 퍼실리테이터는 ‘꼭 유지’ 88%. 이번에도 테이블마다 비상 메이트가 앉아요.</p></div>
+      <div class="card"><h3>팀은 다섯 명</h3><p>‘8명은 많다’는 의견을 받아 다섯 명이 한 테이블을 맡아요.</p></div>
+      <div class="card"><h3>투표는 단순하게</h3><p>갤러리워크는 유지 48% 대 바꾸자 48%로 갈렸어요. 전 팀 피치 뒤 1인 2표, 결과는 시상까지 비공개, 종이 투표도 함께 준비해요.</p></div>
+    </div>
+    <p class="muted">근거: JUST VUILD 2026 회고 · 당일 설문 120명</p>
+  </div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:22px}
+.tl .d{font-weight:900;color:var(--navy);white-space:nowrap;padding:13px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tl .x{padding:13px 0;border-top:1px solid var(--line)}
+.tl .x a{font-size:14px;white-space:nowrap}
+.rules{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:r}
+.rules li{background:var(--panel);border-radius:10px;padding:16px;counter-increment:r}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--onfill);font-weight:900;margin-bottom:10px}
+.rules b{display:block;font-size:17px;margin-bottom:4px}
+.rules span{color:var(--ink2);font-size:15px}
+@media (max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}.tl{column-gap:14px}}
+</style>
+<section class="tab" id="why" role="tabpanel" aria-labelledby="b-why"><div class="wrap">
+  <h2>평가는 서·⁠논술형으로, 채점은 AI로. 그 사이에서 교사의 판단을 지킬 도구가 필요해요</h2>
+  <p class="lead">2026년 한 해 동안 교육부와 시·도교육청이 AI 서·⁠논술형 평가 체계를 잇달아 내놓았어요. 그래도 현장의 질문은 남아 있어요. 믿고 써도 되는지, 내 판단이 AI에 끌려가지 않는지, 학생이 정말 다시 쓰게 되는지. 연구회장들이 이 질문을 들고 비상 테이블에 앉습니다.</p>
+
+  <div class="sec"><h3>2026년, 이렇게 움직였어요</h3>
+    <div class="tl">
+      <div class="d">2024. 9.~</div><div class="x">경기도교육청 하이러닝 AI 논술진단 서비스 개통. 교과 성취기준과 루브릭에 따른 자동채점·피드백을 지원 <a href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2025/11/6b926081-60e5-4d74-8ea6-c11f9a368dd4.pdf">경기도교육청 자료</a></div>
+      <div class="d">2026. 2.</div><div class="x">서울시교육청, AI 서·⁠논술형 평가 실천학교를 66곳에서 120곳으로 늘리고 2027년 중등 전면 도입을 준비 <a href="https://www.fnnews.com/news/202602101003488926">파이낸셜뉴스</a></div>
+      <div class="d">2026. 8.</div><div class="x">교육부 하반기 업무계획: 서·⁠논술형 평가를 단계적으로 늘리기 위해 2029년까지 17개 시·도교육청에 AI 채점 체계를 갖춤 <a href="https://www.mt.co.kr/policy/2026/08/05/2026080416122870996">머니투데이</a></div>
+      <div class="d">2026. 9.</div><div class="x">한국교육과정평가원, 전문가 채점·피드백 데이터로 AI와 전문가 채점을 함께 쓰는 혼합형 모델 연구 공개 <a href="https://hangyo.com/mobile/article.html?no=109319">한국교육신문</a> · 서울·전남광주·전북교육청 AI 서·⁠논술형 평가 시스템 공동 운영 협약 <a href="https://news.mtn.co.kr/news-detail/2026091714075215472">MTN</a></div>
+      <div class="d">2026. 10.</div><div class="x">부산시교육청, 출제부터 AI 채점·교사 검수·학생 피드백까지 잇는 시스템 착수, 2027년까지 실천학교 단계 확대 <a href="https://www.fnnews.com/news/202610061831244402">파이낸셜뉴스</a></div>
+      <div class="d">2026. 11.</div><div class="x">대구시교육청 ‘뎁스’ 공개: 교사가 1차 채점을 마쳐야 AI 채점 결과와 근거를 열어 볼 수 있게 설계, 내년 희망·선도학교 시범 <a href="https://kbmaeil.com/article/20261126500601">경북매일</a></div>
+      <div class="d">2027. 3.</div><div class="x">경북교육청, 문항·채점기준·피드백을 묶은 서·⁠논술형 평가자료 보급 예정, AI 채점·피드백 지원도 준비 <a href="https://www.inews24.com/view/2009279">아이뉴스24</a></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>현장은 아직 이런 걸 걱정해요</h3>
+    <div class="cols c3">
+      <div class="card"><h3>믿고 써도 될까</h3><p>경기 교사 105명 조사에서 ‘AI 채점 결과를 신뢰할 수 있다’는 5점 만점에 3.84점, ‘교사의 판단과 일치한다’는 3.82점이었어요. <a href="https://www.koreadaily.com/article/20260822140046546">기사</a></p></div>
+      <div class="card"><h3>내 판단이 끌려가지 않을까</h3><p>AI 점수가 먼저 보이면 교사가 그 점수를 기준점 삼아 더 엄하게 줄지 후하게 줄지만 고민하는 앵커링이 생길 수 있어요. <a href="https://www.hangyo.com/mobile/article.html?no=110010">기사</a></p></div>
+      <div class="card"><h3>일관되면 다 된 걸까</h3><p>초등 과학탐구보고서 322개를 비교한 연구에서 AI 채점은 사람보다 일관됐지만, 점수를 더 후하게 주기도 했어요. <a href="https://www.hangyo.com/mobile/article.html?no=110012">기사</a></p></div>
+      <div class="card"><h3>학생이 정말 고쳐 쓸까</h3><p>피드백 비교 연구에서 점수가 가장 많이 오른 쪽은 교사 피드백 집단, 만족도 평균이 가장 높은 쪽은 AI 피드백 집단이었어요. 듣기 좋은 피드백과 고치게 하는 피드백은 다를 수 있어요. <a href="https://www.hangyo.com/mobile/article.html?no=110013">기사</a></p></div>
+      <div class="card"><h3>품도 많이 들고 말도 많다</h3><p>채점 기준의 일관성, 교사의 업무 부담, 학생·학부모 민원은 서·⁠논술형 평가의 오래된 숙제예요. <a href="https://www.hangyo.com/mobile/article.html?no=110013">기사</a></p></div>
+      <div class="card"><h3>답안은 어디로 가나</h3><p>외부 AI를 쓰면 개인정보 유출이, 자체 AI를 쓰면 비용이 걱정이라는 지적이 함께 나와요. <a href="https://www.koreadaily.com/article/20260822140046546">기사</a></p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>그래서 이번 아이디어톤의 기준은 다섯 가지예요</h3>
+    <ol class="rules">
+      <li><b>AI가 먼저 말하지 않게</b><span>교사의 첫 판단을 지키는 화면 순서</span></li>
+      <li><b>점수보다 다시 쓰기</b><span>피드백이 고쳐 쓰기로 이어지는 흐름</span></li>
+      <li><b>납득되는 근거</b><span>학생·학부모에게 보여 줄 수 있는 채점 이유</span></li>
+      <li><b>초등도 쓸 수 있게</b><span>손글씨, 짧은 서술, 그림·도식으로 쓴 생각까지</span></li>
+      <li><b>학생 데이터는 학교 안에</b><span>답안과 개인정보가 새지 않는 구조</span></li>
+    </ol>
+    <div class="note"><span class="lab">비상과 이어 붙일 출발점</span><p>비바샘에는 이미 문제은행, AI 스마트 평가, 샘보드 수행평가, AI 생기부 같은 평가 관련 도구가 있어요. 이 도구들과 이어지는 아이디어를 특히 반겨요. <span class="muted">비바샘 메인 화면 기준, 2026. 12. 9.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);gap:10px;font-size:14px;font-weight:700}
+.plan>div{border-radius:10px;display:grid;place-items:center;text-align:center;padding:12px;background:var(--panel);color:var(--ink2)}
+.plan .stage{grid-column:1/4;background:var(--fill);color:var(--onfill);min-height:54px}
+.plan .side{min-height:220px}
+.plan .door{grid-column:1/4;background:transparent;border:1px dashed var(--line)}
+.plan .tables{background:transparent;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;place-items:stretch}
+.plan .tables span{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;background:var(--tb);color:var(--tf);border:2px solid var(--tf);font-size:15px;max-width:120px;width:100%;justify-self:center;align-self:center}
+.t1{--tb:var(--t1b);--tf:var(--t1)}.t2{--tb:var(--t2b);--tf:var(--t2)}.t3{--tb:var(--t3b);--tf:var(--t3)}.t4{--tb:var(--t4b);--tf:var(--t4)}.t5{--tb:var(--t5b);--tf:var(--t5)}.t6{--tb:var(--t6b);--tf:var(--t6)}
+.planwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.planwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.plan{font-size:13px}.plan .tables span{font-size:13px}.plan .side{min-height:180px;padding:6px}}
+</style>
+<section class="tab" id="day" role="tabpanel" aria-labelledby="b-day"><div class="wrap">
+  <h2>12시 점심부터 17시 30분 단체사진까지, 다섯 시간 반을 이렇게 써요</h2>
+  <p class="lead">방학 중 평일이라 선생님들은 근무지 외 연수나 출장으로 오시고, 비상은 주말 근무 없이 운영할 수 있어요. 점심을 행사 안으로 넣어 먼 지역에서 오시는 분도 여유 있게 도착하도록 했어요.</p>
+
+  <div class="sec"><h3>분 단위 진행표</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>시간</th><th>순서</th><th>내용</th><th>진행</th><th>준비물</th></tr></thead>
+      <tbody>
+        <tr><td class="t">12:00–13:00</td><td><b>웰컴 런치·체크인</b></td><td>명찰과 팀 배지를 받고 도시락 점심. ‘연구회 명함 빙고’로 같은 테이블 사람과 먼저 인사</td><td>접수 2 · MC</td><td>명찰, 빙고 카드, 도시락</td></tr>
+        <tr><td class="t">13:00–13:15</td><td><b>여는 마당</b></td><td>연장협 소개 3분, 비상 환영 인사 3분, 오늘의 질문·규칙·심사 방식 미리 안내</td><td>MC 두목쿼카 · 비상</td><td>여는 슬라이드</td></tr>
+        <tr><td class="t">13:15–13:40</td><td><b>연구회장 고통 월드컵</b></td><td>사전 설문으로 모은 연구회 운영 고통 8개로 8강 실시간 투표 → 1위 고통 공감 토크 → 우리 연구회 한 줄 소개</td><td>MC</td><td>투표 화면, 손팻말</td></tr>
+        <tr><td class="t">13:40–14:00</td><td><b>브리프: 서·⁠논술형 평가 지금</b></td><td>정책 흐름 7분, 사전 설문으로 본 현장 고통 5분, 비상의 평가 도구 둘러보기 8분</td><td>MC · 비상 기획자</td><td>브리프 한 장</td></tr>
+        <tr><td class="t">14:00–14:30</td><td><b>STEP 1·2 고통 꺼내기 → 질문 바꾸기</b></td><td>트랙 카드를 열고 포스트잇에 고통 장면 3장씩 → 묶어서 하나 고르기 → “우리는 어떻게 하면 ~할 수 있을까?” 한 문장</td><td>테이블 · 메이트</td><td>트랙 카드, 포스트잇, 전지</td></tr>
+        <tr><td class="t">14:30–15:00</td><td><b>STEP 3 아이디어 쏟기</b></td><td>크레이지 8(8분 8칸 스케치) → 1분씩 설명 → 스티커 3개로 고르기</td><td>테이블</td><td>8칸 종이, 스티커</td></tr>
+        <tr><td class="t">15:00–15:25</td><td><b>간식 · 갤러리 산책</b></td><td>다른 테이블의 질문 구경, ‘비바샘에 바란다’ 우체통에 제안 카드 2장씩</td><td>전체</td><td>다과, 제안 카드</td></tr>
+        <tr><td class="t">15:25–16:15</td><td><b>STEP 4 서비스 한 장</b></td><td>서비스 캔버스 9칸 + 핵심 화면 3컷. 메이트가 “실제로 만들면?”을 묻고 스케치를 도움</td><td>테이블 · 메이트</td><td>캔버스 A2, 네임펜</td></tr>
+        <tr><td class="t">16:15–16:25</td><td><b>STEP 5 피치 준비</b></td><td>4분 대본과 발표자 정하기, 캔버스 사진을 샘보드에 올리기</td><td>테이블</td><td>피치 카드</td></tr>
+        <tr><td class="t">16:25–17:05</td><td><b>피치 쇼다운</b></td><td>6팀 × 4분 발표 + 비상 코멘트 2분</td><td>MC · 심사단</td><td>큰 타이머, 무선 마이크</td></tr>
+        <tr><td class="t">17:05–17:15</td><td><b>투표·집계</b></td><td>1인 2표(자기 팀 제외) + 심사단 점수 합산, 결과는 시상 전까지 비공개</td><td>운영</td><td>투표지</td></tr>
+        <tr><td class="t">17:15–17:30</td><td><b>시상 · 마무리</b></td><td>세 가지 상 시상, 다음 연장협 예고, 단체사진, 만족도 QR</td><td>MC · 비상</td><td>상장·상품, QR</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sec planwrap">
+    <div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:14px">공간은 이렇게 꾸며요</h3>
+      <div class="plan" aria-label="행사장 배치도">
+        <div class="stage">무대 · 스크린 · 큰 타이머</div>
+        <div class="side">갤러리 벽<br>팀 캔버스</div>
+        <div class="tables">
+          <span class="t1">1 설계</span><span class="t2">2 쓰기</span><span class="t3">3 채점</span>
+          <span class="t4">4 피드백</span><span class="t5">5 신뢰</span><span class="t6">6 기록</span>
+        </div>
+        <div class="side">케이터링<br>· 우체통</div>
+        <div class="door">입구 · 접수 · 명찰</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>배치 포인트</h3>
+      <ul class="dots">
+        <li>테이블 번호 = 트랙 번호. 트랙 색 깃발을 꽂아 멀리서도 보이게</li>
+        <li>갤러리 벽에는 크레이지 8과 캔버스를 붙여 간식 시간에 둘러봐요</li>
+        <li>‘비바샘에 바란다’ 우체통은 케이터링 옆. 오가다 넣게</li>
+        <li>타이머는 무대 스크린에 계속 띄워 둬요</li>
+        <li>입구에서 사진 촬영 동의 스티커를 명찰에 붙여요</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec"><h3>누가 무엇을 맡나요</h3>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>역할</th><th>누가</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><b>총괄 MC</b></td><td>두목쿼카 · 연장협</td><td>흐름과 시간 권한. 여는 말, 전환, 시상</td></tr>
+        <tr><td><b>부진행 · 타임키퍼</b></td><td>연장협 운영진 1</td><td>구간 타이머, 테이블 순회, 늦어지는 팀 돕기</td></tr>
+        <tr><td><b>비상 메이트 6</b></td><td>비상 서비스 기획·개발·콘텐츠 담당</td><td>테이블의 여섯 번째 의자. 질문하고 스케치를 돕되 아이디어는 선생님 몫</td></tr>
+        <tr><td><b>심사단 3</b></td><td>비상 서비스 책임자 2 · 연장협 대표 1</td><td>피치 채점, 팀마다 한 줄 코멘트</td></tr>
+        <tr><td><b>접수 · 안내 2</b></td><td>비상</td><td>명찰, 참가 확인서, 주차·동선</td></tr>
+        <tr><td><b>기록 · 사진 1</b></td><td>비상 또는 연장협</td><td>단계별 사진, 동의한 분만 촬영</td></tr>
+        <tr><td><b>화면 · 투표 1</b></td><td>연장협</td><td>슬라이드, 타이머, 투표 집계</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<style>
+.trks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trk{border-radius:10px;padding:20px;background:var(--tb)}
+.trk .pill{color:var(--tf);border-color:var(--tf)}
+.trk h4{color:var(--tf);font-size:21px;line-height:1.3;margin:10px 0 6px;font-weight:900;letter-spacing:-.01em}
+.trk .q{margin:0 0 12px;font-weight:500}
+.trk dl{margin:0;display:grid;gap:8px}
+.trk dt{font-size:13px;font-weight:700;color:var(--ink)}
+.trk dd{margin:0;color:var(--ink2);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps li{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+.steps .s{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:900;color:var(--blue)}
+.steps .s em{font-style:normal;font-size:14px;color:var(--orange-ink);white-space:nowrap}
+.steps h4{margin:6px 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--ink2);font-size:15px}
+.canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--blue);border-radius:10px;overflow:hidden;background:var(--card)}
+.canvas div{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.canvas div:nth-child(3n){border-right:0}
+.canvas b{display:block;color:var(--navy);margin-bottom:2px}
+.canvas span{color:var(--ink2);font-size:15px}
+.canvas .foot{grid-column:1/4;background:var(--panel);border:0}
+.rub{display:grid;gap:10px}
+.rub div{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:14px;align-items:center}
+.rub i{display:block;height:12px;border-radius:100px;background:var(--blue)}
+.rub b{white-space:nowrap}
+.rub small{grid-column:2/4;color:var(--ink2);font-size:14px;margin-top:-6px}
+.rub span{font-weight:900;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.awards .card{border:2px solid var(--line)}
+.awards .card:first-child{border-color:var(--orange)}
+@media (max-width:1000px){.trks{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trks,.steps{grid-template-columns:minmax(0,1fr)}.canvas{grid-template-columns:minmax(0,1fr)}.canvas div{border-right:0}.canvas .foot{grid-column:1}.rub div{grid-template-columns:7em minmax(0,1fr) 2.6em;gap:10px}}
+</style>
+<section class="tab" id="kit" role="tabpanel" aria-labelledby="b-kit"><div class="wrap">
+  <h2>평가의 한 바퀴를 여섯 테이블이 나눠 맡아요</h2>
+  <p class="lead">모두가 ‘자동채점’만 이야기하면 하루가 아까워요. 그래서 테이블마다 평가의 한 구간을 맡깁니다. 설계에서 기록까지 한 바퀴를 돌면, 비상은 서비스 전체 흐름을 하루 만에 받아 볼 수 있어요.</p>
+
+  <div class="sec trks">
+    <article class="trk t1"><span class="pill">트랙 1 · 설계</span><h4>좋은 질문과 기준 만들기</h4><p class="q">성취기준에서 서·⁠논술형 문항과 루브릭까지, 덜 헤매고 더 잘 만들 수 있을까?</p><dl><dt>이런 장면</dt><dd>루브릭 문장이 애매해서 채점 때 흔들려요. 동학년끼리 기준을 맞추는 회의가 길어져요.</dd><dt>비상과 잇기</dt><dd>문제은행·AI 스마트 평가의 문항을 서·⁠논술형 문항과 루브릭으로 바꾸는 흐름</dd><dt>지킬 선</dt><dd>문항과 기준의 최종 결정은 교사</dd></dl></article>
+    <article class="trk t2"><span class="pill">트랙 2 · 쓰기</span><h4>학생이 쓰는 과정을 보기</h4><p class="q">답안 한 장이 아니라 구상, 초안, 고쳐쓰기의 과정을 어떻게 남기고 볼까? AI를 써도 되는 평가는 어떻게 설계할까?</p><dl><dt>이런 장면</dt><dd>생성형 AI로 쓴 건지 의심이 들어요. 손글씨 답안을 옮기는 일이 버거워요(초등).</dd><dt>비상과 잇기</dt><dd>샘보드 수행평가에 쓰기 과정 기록을 붙이는 흐름</dd><dt>지킬 선</dt><dd>학생을 감시하는 도구가 되지 않게</dd></dl></article>
+    <article class="trk t3"><span class="pill">트랙 3 · 채점</span><h4>교사의 판단을 돕는 채점</h4><p class="q">AI가 점수를 먼저 말하지 않으면서 채점 시간을 줄이려면?</p><dl><dt>이런 장면</dt><dd>120장째가 되면 기준이 흔들려요. AI 점수를 보면 내 판단이 끌려가요.</dd><dt>참고할 흐름</dt><dd>대구 ‘뎁스’의 교사 먼저, AI 나중 순서</dd><dt>지킬 선</dt><dd>AI 혼자 점수를 확정하지 않기</dd></dl></article>
+    <article class="trk t4"><span class="pill">트랙 4 · 피드백</span><h4>다시 쓰게 만드는 피드백</h4><p class="q">학생이 피드백을 읽고 실제로 고쳐 쓰게 하려면?</p><dl><dt>이런 장면</dt><dd>피드백을 써 줘도 점수만 봐요. 서른 명에게 다 다른 말을 쓸 시간이 없어요.</dd><dt>비상과 잇기</dt><dd>교사의 피드백을 대신하지 않고 키워 주는 방향</dd><dt>지킬 선</dt><dd>듣기 좋은 말보다 고칠 수 있는 말</dd></dl></article>
+    <article class="trk t5"><span class="pill">트랙 5 · 신뢰</span><h4>학생·학부모가 납득하는 평가</h4><p class="q">점수의 근거를 쉽게 보여 주고, 이의제기를 줄이고, 공정함을 보여 주려면?</p><dl><dt>이런 장면</dt><dd>“왜 이 점수예요?” 민원이 와요. 교사마다 기준이 다르다는 의심을 받아요.</dd><dt>비상과 잇기</dt><dd>채점 근거를 보여 주는 화면, 교사끼리 눈높이 맞추기</dd><dt>지킬 선</dt><dd>답안과 개인정보는 학교 밖 AI로 보내지 않기</dd></dl></article>
+    <article class="trk t6"><span class="pill">트랙 6 · 기록</span><h4>성장으로 남기는 평가</h4><p class="q">한 학기 서·⁠논술형 결과를 학생의 성장과 연구회의 자료로 남기려면?</p><dl><dt>이런 장면</dt><dd>평가가 끝나면 답안은 서랍으로 가요. 생기부 문장을 처음부터 다시 써요.</dd><dt>비상과 잇기</dt><dd>AI 생기부와 성장 기록을 잇는 흐름</dd><dt>지킬 선</dt><dd>AI가 쓴 문장을 그대로 기록하지 않기, 기재 요령 지키기</dd></dl></article>
+  </div>
+
+  <div class="sec"><h3>다섯 걸음, 120분</h3>
+    <ol class="steps">
+      <li><div class="s">STEP 1<em>15분</em></div><h4>고통 꺼내기</h4><p>포스트잇 3장에 최근 서·⁠논술형 평가에서 가장 힘들었던 장면을 쓰고, 비슷한 것끼리 묶어 하나를 골라요.</p></li>
+      <li><div class="s">STEP 2<em>15분</em></div><h4>질문 바꾸기</h4><p>“우리는 어떻게 하면 120장을 채점해도 마지막 장까지 같은 기준을 지킬 수 있을까?”처럼 한 문장으로.</p></li>
+      <li><div class="s">STEP 3<em>30분</em></div><h4>아이디어 쏟기</h4><p>크레이지 8로 8분 동안 8칸을 그리고 1분씩 설명해요. 비판 대신 “그리고”를 붙여 키워요.</p></li>
+      <li><div class="s">STEP 4<em>50분</em></div><h4>서비스 한 장</h4><p>캔버스 9칸과 핵심 화면 3컷. 메이트가 “실제로 만들면?”을 물어 줘요.</p></li>
+      <li><div class="s">STEP 5<em>준비 10분</em></div><h4>4분 피치</h4><p>고통 장면, 서비스, 화면, 역할 나누기, 첫 실험 순서로 말해요.</p></li>
+    </ol>
+  </div>
+
+  <div class="sec"><h3>서비스 한 장: 캔버스 9칸</h3>
+    <div class="canvas">
+      <div><b>① 누구의 어떤 순간</b><span>어떤 교사나 학생이, 언제, 어디서</span></div>
+      <div><b>② 지금은 어떻게 버티나</b><span>쓰는 도구, 드는 시간, 나만의 꼼수</span></div>
+      <div><b>③ 이름과 한 줄</b><span>“○○가 ○○하게 돕는다”</span></div>
+      <div><b>④ 핵심 기능 셋</b><span>꼭 필요한 것만 세 개</span></div>
+      <div><b>⑤ AI가 하는 일</b><span>찾기, 묶기, 초안 만들기</span></div>
+      <div><b>⑥ 교사가 결정하는 일</b><span>점수 확정, 최종 피드백, 공개 여부</span></div>
+      <div><b>⑦ 학생이 얻는 것</b><span>근거, 다시 쓸 기회, 성장 기록</span></div>
+      <div><b>⑧ 지킬 선</b><span>개인정보, 앵커링, 과의존</span></div>
+      <div><b>⑨ 다음 학기 첫 실험</b><span>우리 연구회에서 언제, 몇 명과, 무엇으로 확인할지</span></div>
+      <div class="foot"><b>바닥줄 · 비상 도구와 잇는 지점</b><span>문제은행, AI 스마트 평가, 샘보드, AI 생기부 중 무엇과 붙일 수 있나</span></div>
+    </div>
+  </div>
+
+  <div class="sec cols c2">
+    <div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:14px">4분 피치 순서</h3>
+      <div class="tw"><table>
+        <thead><tr><th>시간</th><th>말할 것</th></tr></thead>
+        <tbody>
+          <tr><td class="t">0:00–0:30</td><td>고통 장면 하나, 숫자 하나</td></tr>
+          <tr><td class="t">0:30–1:30</td><td>서비스 이름, 한 줄, 기능 셋</td></tr>
+          <tr><td class="t">1:30–2:30</td><td>화면 3컷 따라가기</td></tr>
+          <tr><td class="t">2:30–3:15</td><td>AI와 교사의 역할 나누기</td></tr>
+          <tr><td class="t">3:15–4:00</td><td>첫 실험 계획과 비상에 바라는 것</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:14px">심사 100점</h3>
+      <div class="rub">
+        <div><b>현장 공감</b><i style="width:100%"></i><span>20</span><small>고통이 실제 교실 장면에서 나왔나</small></div>
+        <div><b>교사 판단 존중</b><i style="width:100%"></i><span>20</span><small>AI와 교사의 역할이 분명하고 앵커링·과의존을 막나</small></div>
+        <div><b>학생 성장</b><i style="width:100%"></i><span>20</span><small>피드백에서 고쳐 쓰기, 기록까지 이어지나</small></div>
+        <div><b>실현 가능성</b><i style="width:100%"></i><span>20</span><small>비상의 지금 서비스와 이어 1년 안에 시범할 수 있나</small></div>
+        <div><b>확산성</b><i style="width:100%"></i><span>20</span><small>연구회가 다음 학기에 바로 써 볼 수 있나</small></div>
+      </div>
+      <p class="muted" style="margin-top:12px">최종 점수 = 심사단 70% + 참가자 투표 30%(1인 2표, 자기 팀 제외). 기준은 행사 전에 공개해요.</p>
+    </div>
+  </div>
+
+  <div class="sec"><h3>시상은 세 가지</h3>
+    <div class="cols c3 awards">
+      <div class="card"><span class="pill" style="color:var(--orange-ink)">대상</span><h3 style="margin-top:10px">바로 만들고 싶은 상</h3><p>최종 점수 1위. 비상과 후속 FGI를 가장 먼저 함께해요.</p></div>
+      <div class="card"><span class="pill" style="color:var(--blue)">참가자 투표</span><h3 style="margin-top:10px">교실이 기다리는 상</h3><p>참가자 투표 1위. 회장님들이 가장 먼저 써 보고 싶은 서비스.</p></div>
+      <div class="card"><span class="pill" style="color:var(--t5)">심사단 선정</span><h3 style="margin-top:10px">고통 해결상</h3><p>문제 정의가 가장 날카로웠던 팀. 질문을 잘 바꾼 팀이 받아요.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.toolbar{display:flex;justify-content:flex-end;margin:20px 0 4px}
+details.ch{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:12px}
+details.ch>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;font-weight:700;font-size:18px;min-height:56px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary .n{color:var(--blue);font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+details.ch>summary .pill{margin-left:auto;color:var(--blue);font-size:12px;font-weight:700}
+details.ch>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);margin:0 4px 4px 4px;flex:none;transition:transform .2s}
+details.ch[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 4px}
+details.ch>.in{padding:2px 20px 22px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
+.kv dt{font-weight:700;color:var(--navy);padding:11px 18px 11px 0;border-top:1px solid var(--line);white-space:nowrap}
+.kv dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.copybox{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px}
+.copyhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.copyhead .btn{min-height:38px;padding:6px 14px}
+.copybox pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.75;color:var(--ink)}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink2)}
+.promise{margin:0;padding-left:1.2em}
+.promise li{margin:8px 0}
+@media (max-width:520px){details.ch>summary{font-size:16px;padding:14px 16px;flex-wrap:wrap}details.ch>summary .pill{margin-left:0}details.ch>.in{padding:2px 16px 18px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-bottom:0}.kv dd{border-top:0;padding-top:2px}}
+</style>
+<section class="tab" id="member" role="tabpanel" aria-labelledby="b-member"><div class="wrap">
+  <h2>참가 선생님 가이드북: 오시기 전 10분, 오셔서 다섯 시간 반</h2>
+  <p class="lead">회장님들은 늘 챙기는 쪽이었잖아요. 이날만큼은 챙김받는 회원으로 오세요. 오시기 전에 알아야 할 것과 당일에 쓸 것을 일곱 장에 나눠 담았어요.</p>
+  <div class="toolbar"><button class="btn" type="button" data-expand="member">모두 펼치기</button></div>
+
+  <details class="ch" open><summary><span class="n">1</span>한 장 요약<span class="pill">일시 · 장소 · 복무</span></summary><div class="in">
+    <dl class="kv">
+      <dt>일시</dt><dd>2027. 1. 27.(수) 12:00–17:30 (11:40부터 접수)</dd>
+      <dt>장소</dt><dd>비상교육 과천 사옥, 경기 과천시 과천대로2길 54 그라운드브이. 층과 호실은 확정되면 안내해요.</dd>
+      <dt>오시는 길</dt><dd>대중교통을 권해요. 차로 오시면 사전 신청한 분만 주차 지원(협의 중).</dd>
+      <dt>준비물</dt><dd>우리 연구회 한 줄 소개, 최근 서·⁠논술형 평가에서 힘들었던 장면 하나(기억으로), 노트북은 선택</dd>
+      <dt>복무</dt><dd>방학 중 평일이라 근무지 외 연수나 출장으로 학교 결재를 받아 주세요. 비상 명의 협조 공문과 참가 확인서를 드려요.</dd>
+      <dt>비용</dt><dd>참가비 없음. 점심과 간식은 참가자 모두에게 같게 준비해요.</dd>
+    </dl>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">2</span>사전 과제 10분<span class="pill">1. 20.(수)까지</span></summary><div class="in">
+    <p>설문 일곱 문항이에요. 여기서 모인 답이 고통 월드컵 후보와 브리프 자료가 돼요.</p>
+    <div class="copybox"><div class="copyhead">사전 설문 문항<button class="btn" type="button" data-copy="pre-survey">복사</button></div>
+<pre id="pre-survey">1. 우리 연구회 이름과 한 줄 소개
+2. 연구회를 운영하며 가장 고통스러웠던 순간 하나 (고통 월드컵 후보가 돼요)
+3. 서·논술형 평가에서 가장 힘든 순간은? (출제 / 채점 / 피드백 / 민원 / 기록 / 기타)
+4. 써 본 AI 채점·피드백 도구와 한 줄 평 (없으면 ‘없음’)
+5. 비바샘 서비스에 바라는 것 하나
+6. 희망 트랙 1·2순위 (설계 · 쓰기 · 채점 · 피드백 · 신뢰 · 기록)
+7. 사진 촬영·공개 동의 / 개인정보 수집·이용 동의 (행사 안내와 결과보고에만 사용, 행사 후 6개월 뒤 파기)</pre></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">3</span>우리 테이블의 다섯 역할<span class="pill">5명 + 메이트</span></summary><div class="in">
+    <div class="tw"><table class="stack">
+      <thead><tr><th>역할</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><b>사회자</b></td><td>순서대로 말할 기회를 돌리고, 한 사람이 길어지면 정리해요</td></tr>
+        <tr><td><b>기록자</b></td><td>캔버스 9칸을 채우고, 버린 아이디어도 사진으로 남겨요</td></tr>
+        <tr><td><b>타임키퍼</b></td><td>STEP마다 남은 시간을 알려요. 무대 타이머와 맞춰요</td></tr>
+        <tr><td><b>스케치 담당</b></td><td>핵심 화면 3컷을 그려요. 그림 실력보다 순서가 보이면 충분해요</td></tr>
+        <tr><td><b>발표자</b></td><td>4분 피치를 맡아요. 질문은 팀 모두가 함께 받아요</td></tr>
+        <tr><td><b>비상 메이트</b></td><td>여섯 번째 의자. “실제로 만들면?”을 묻고 스케치를 돕지만, 아이디어는 선생님 몫이에요</td></tr>
+      </tbody>
+    </table></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">4</span>캔버스 작성 예시<span class="pill">예시 · 채점 트랙</span></summary><div class="in">
+    <p>‘두 번 보는 채점’이라는 가상의 아이디어로 채운 견본이에요. 실제 아이디어는 테이블에서 새로 만들어요.</p>
+    <div class="canvas" style="margin-top:12px">
+      <div><b>① 누구의 어떤 순간</b><span>중학교 2학년 국어 교사, 서·⁠논술형 답안 120장을 주말에 채점할 때</span></div>
+      <div><b>② 지금은 어떻게 버티나</b><span>기준표를 옆에 두고 한 장씩. 뒤로 갈수록 기준이 흔들려 앞 장을 다시 확인</span></div>
+      <div><b>③ 이름과 한 줄</b><span>두 번 보는 채점: 교사가 먼저 보고, AI는 다른 의견만 짚어 준다</span></div>
+      <div><b>④ 핵심 기능 셋</b><span>AI 점수를 가린 1차 채점 / 기준별 근거 문장 표시 / 교사와 AI 판단이 다른 답안만 모아 다시 보기</span></div>
+      <div><b>⑤ AI가 하는 일</b><span>기준별 근거 찾기, 판단이 다른 답안 표시, 고칠 한 문장 초안</span></div>
+      <div><b>⑥ 교사가 결정하는 일</b><span>모든 점수 확정, 피드백 문장 최종 선택</span></div>
+      <div><b>⑦ 학생이 얻는 것</b><span>근거가 보이는 점수와 ‘다음에 고칠 한 문장’</span></div>
+      <div><b>⑧ 지킬 선</b><span>AI 점수를 먼저 보여 주지 않기, 답안은 학교 밖으로 보내지 않기</span></div>
+      <div><b>⑨ 다음 학기 첫 실험</b><span>연구회 세 학교가 1단원 평가에 시범. 채점 시간과 다시 본 답안 비율을 비교</span></div>
+      <div class="foot"><b>바닥줄 · 비상 도구와 잇는 지점</b><span>문제은행 문항을 서·⁠논술형으로 바꾸고, 결과는 AI 생기부의 성장 기록으로</span></div>
+    </div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">5</span>피치 대본 틀<span class="pill">4분</span></summary><div class="in">
+    <div class="copybox"><div class="copyhead">빈칸만 채우면 되는 대본<button class="btn" type="button" data-copy="pitch">복사</button></div>
+<pre id="pitch">안녕하세요, ○번 테이블 ○○ 트랙입니다.
+[고통] 지난 학기 ○○ 장면에서 ○○가 가장 힘들었어요. (숫자 하나: ○○)
+[서비스] 그래서 ‘○○’를 생각했어요. ○○가 ○○하게 돕는 서비스예요.
+[화면] 첫 화면에서는 ○○, 두 번째에서는 ○○, 세 번째에서는 ○○.
+[역할] AI는 ○○까지만 하고, ○○는 교사가 결정해요.
+[실험] 다음 학기 우리 연구회 ○명이 ○○ 단원에서 써 보고 ○○로 확인할게요.
+[부탁] 비상에는 ○○를 부탁드려요. 감사합니다!</pre></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">6</span>함께 지킬 약속<span class="pill">5가지</span></summary><div class="in">
+    <ol class="promise">
+      <li>우리 반 학생 이름과 답안 원본은 가져오지 않아요. 장면은 말로 전해요.</li>
+      <li>다른 연구회의 아이디어를 이어 쓸 땐 출처를 밝혀요.</li>
+      <li>비난보다 제안. 기관과 사람 이름은 빼고 장면만 이야기해요.</li>
+      <li>사진은 동의한 분만 찍고, 공개용 사진은 얼굴을 흐려요.</li>
+      <li>아이디어 활용 범위는 동의서로 미리 확인해요(07 비상 협업안).</li>
+    </ol>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">7</span>자주 묻는 질문<span class="pill">6문항</span></summary><div class="in">
+    <dl class="faq">
+      <dt>회장이 아니면 못 오나요?</dt><dd>이번에는 현직 회장과 직전 회장이 대상이에요. 회장이 어려우면 부회장이 대신 신청할 수 있어요.</dd>
+      <dt>중등 연구회도 되나요?</dt><dd>그럼요. 초·중등을 섞어 팀을 짜요. 초등 손글씨 고민과 중등 내신 고민이 한 테이블에서 만나요.</dd>
+      <dt>참가비가 있나요?</dt><dd>없어요. 점심과 간식은 모두에게 같은 구성으로 준비해요.</dd>
+      <dt>교통비는요?</dt><dd>먼 지역 참가자 교통비 지원은 비상과 협의 중이에요. 정해지면 선정 안내 때 알려 드려요.</dd>
+      <dt>아이디어는 누구 것이 되나요?</dt><dd>비상 서비스 개선에 쓰되 팀과 연구회 이름을 함께 적고, 서비스로 만들 때는 그 팀 선생님께 자문과 테스트를 먼저 제안하는 원칙이에요.</dd>
+      <dt>AI 도구를 잘 몰라도 되나요?</dt><dd>네. 이번 질문은 기술보다 교실 장면에서 출발해요. 회장님의 평가 경험이 가장 큰 재료예요.</dd>
+    </dl>
+  </div></details>
+</div></section>
+
+<style>
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--blue);flex:none}
+.chk input:checked+span{color:var(--ink3);text-decoration:line-through}
+.chk .when{font-weight:700;color:var(--navy);margin-right:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt{font-variant-numeric:tabular-nums}
+.tl.dd .d small{display:block;font-size:13px;font-weight:500;color:var(--ink3)}
+.tl .x b{display:block}
+.tl .x span{color:var(--ink2)}
+.today{color:var(--orange-ink)!important}
+.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi div{background:var(--panel);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:24px;font-weight:900;color:var(--blue);white-space:nowrap}
+.kpi span{font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="tab" id="staff" role="tabpanel" aria-labelledby="b-staff"><div class="wrap">
+  <h2>운영 가이드북: D-49에 시작해 D+30에 끝나요</h2>
+  <p class="lead">오늘(2026. 12. 9.) 제안을 시작점으로, 1안 날짜 2027. 1. 27.(수)를 D-day로 계산했어요. 날짜가 바뀌면 D 숫자대로 다시 맞추면 돼요. 체크 표시는 이 브라우저에 남아요.</p>
+  <div class="toolbar"><button class="btn" type="button" data-expand="staff">모두 펼치기</button></div>
+
+  <details class="ch" open><summary><span class="n">1</span>운영 원칙 세 가지<span class="pill">먼저 읽기</span></summary><div class="in">
+    <div class="cols c3">
+      <div class="card"><h3>시간은 MC에게</h3><p>구간마다 큰 타이머. 늦어지면 MC가 다음 구간을 줄여요. 피치 4분은 칼같이.</p></div>
+      <div class="card"><h3>아이디어는 선생님에게</h3><p>비상 메이트는 묻고 돕되 정하지 않아요. 결정은 테이블의 다섯 명이 해요.</p></div>
+      <div class="card"><h3>기록은 남김없이</h3><p>포스트잇, 버린 스케치, 캔버스, 피치까지 사진으로. 모두 결과보고서 재료예요.</p></div>
+    </div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">2</span>마스터 타임라인<span class="pill">D-49 → D+30</span></summary><div class="in">
+    <div class="tl dd">
+      <div class="d today">D-49<small>12. 9.(수)</small></div><div class="x"><b>기획안 공유</b><span>PD님께 이 페이지 전달, 비상 내부 검토 요청</span></div>
+      <div class="d">D-42<small>12. 16.(수)</small></div><div class="x"><b>비상 회신 · 범위 확정</b><span>장소, 케이터링, 메이트 6명, 지원 범위. 아이디어 활용 동의서 법무 검토 요청</span></div>
+      <div class="d">D-35<small>12. 23.(수)</small></div><div class="x"><b>모집 공고 열기</b><span>연장협과 각 연구회 채널에 같은 날 올리기, 신청폼 열기</span></div>
+      <div class="d">D-21<small>1. 6.(수)</small></div><div class="x"><b>모집 마감 · 30명 선정</b><span>지역·학교급·연구회 유형을 고르게, 대기자 5명</span></div>
+      <div class="d">D-19<small>1. 8.(금)</small></div><div class="x"><b>선정 안내 · 사전 설문</b><span>협조 공문과 참가 확인서 안내, 사전 설문 링크 발송</span></div>
+      <div class="d">D-14<small>1. 13.(수)</small></div><div class="x"><b>팀 편성 · 메이트 브리핑</b><span>6팀 × 5명(지역·학교급 섞기), 트랙 배정, 메이트 온라인 브리핑 30분</span></div>
+      <div class="d">D-7<small>1. 20.(수)</small></div><div class="x"><b>참석 최종 확인</b><span>대기자 충원, 사전 설문 마감 → 고통 월드컵 후보 8개와 브리프 확정</span></div>
+      <div class="d">D-5<small>1. 22.(금)</small></div><div class="x"><b>리허설 · 인쇄</b><span>장소, 마이크, 환기, 화면, 투표 도구 점검. 트랙 카드·캔버스·명찰 출력</span></div>
+      <div class="d">D-1<small>1. 26.(화)</small></div><div class="x"><b>세팅</b><span>테이블 키트 6세트, 깃발, 갤러리 벽, 우체통</span></div>
+      <div class="d">D-day<small>1. 27.(수)</small></div><div class="x"><b>모여라, 전국 연구회장!</b><span>11:00 운영진 도착 · 11:30 메이트 브리핑 · 11:40 접수</span></div>
+      <div class="d">D+2<small>1. 29.(금)</small></div><div class="x"><b>감사 문자 · 만족도 설문</b><span>단체사진(얼굴 흐림 공개본)과 함께, 설문은 D+7 마감</span></div>
+      <div class="d">D+14<small>2. 10.(수)</small></div><div class="x"><b>결과보고서 · 아이디어북 전달</b><span>비상용 전체본과 참가자 공유본 두 가지</span></div>
+      <div class="d">D+30<small>2. 26.(금)</small></div><div class="x"><b>비상 회신 미팅</b><span>채택·검토 아이디어, FGI와 베타 테스트 일정</span></div>
+    </div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">3</span>역할과 담당<span class="pill">연장협 · 비상</span></summary><div class="in">
+    <div class="tw"><table class="stack">
+      <thead><tr><th>시기</th><th>연장협</th><th>비상교육</th></tr></thead>
+      <tbody>
+        <tr><td><b>준비</b></td><td>기획, 모집·선정, 팀 편성, 트랙 카드·캔버스 시안, 사전 설문 분석</td><td>장소·케이터링 확정, 메이트 6명 지정, 협조 공문·참가 확인서, 인쇄</td></tr>
+        <tr><td><b>당일</b></td><td>진행(MC·타임키퍼), 화면·투표, 심사 1인</td><td>접수·안내, 메이트, 심사 2인, 사진, 시설</td></tr>
+        <tr><td><b>사후</b></td><td>결과보고서·아이디어북, 참가자 공유, 만족도 분석</td><td>회신 미팅, 후속 FGI·베타 제안, 개선 제안 검토</td></tr>
+      </tbody>
+    </table></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">4</span>MC 큐시트<span class="pill">멘트 6</span></summary><div class="in">
+    <div class="copybox"><div class="copyhead">13:00 여는 말<button class="btn" type="button" data-copy="mc1">복사</button></div>
+<pre id="mc1">안녕하세요, 전국에서 모인 연구회장님들! : )
+오늘만큼은 회장님이 아니라 회원으로 오셨어요. 늘 챙기기만 하셨잖아요. 오늘은 챙김받으셔도 돼요.
+자리를 내어 주신 비상교육에도 감사드려요. 오늘 질문은 하나예요. AI 시대 서·논술형 평가, 비상이 만든다면?
+규칙도 하나만 기억해 주세요. 판단은 교사가, AI는 돕는 쪽. 시작해 볼까요?</pre></div>
+    <div class="copybox"><div class="copyhead">13:15 고통 월드컵<button class="btn" type="button" data-copy="mc2">복사</button></div>
+<pre id="mc2">사전 설문에 써 주신 운영 고통 중에 가장 많이 나온 여덟 개를 모았어요.
+지금부터 8강입니다. 더 아픈 쪽에 손을 들어 주세요. 웃으면서 아파하는 시간이에요 ㅎㅎ</pre></div>
+    <div class="copybox"><div class="copyhead">14:00 아이디어톤 시작<button class="btn" type="button" data-copy="mc3">복사</button></div>
+<pre id="mc3">이제 테이블마다 트랙 카드를 열어 주세요. 여섯 테이블이 평가의 한 바퀴를 나눠 맡아요.
+세 가지만 지켜 주세요. 비판 대신 “그리고”를 붙이기, AI가 먼저 점수를 말하지 않게 하기, 타이머 지키기.
+메이트 선생님들은 질문만 해 주세요. 정하는 건 선생님들이에요.</pre></div>
+    <div class="copybox"><div class="copyhead">16:25 피치 쇼다운<button class="btn" type="button" data-copy="mc4">복사</button></div>
+<pre id="mc4">이제 여섯 팀이 4분씩 발표해요. 4분이 되면 마이크가 아쉽게 꺼집니다 ㅎㅎ
+듣는 분들은 투표지에 마음에 드는 팀 둘을 적어 주세요. 우리 팀은 빼고요!</pre></div>
+    <div class="copybox"><div class="copyhead">17:15 시상<button class="btn" type="button" data-copy="mc5">복사</button></div>
+<pre id="mc5">고통 해결상, 교실이 기다리는 상, 그리고 바로 만들고 싶은 상까지 세 가지 상을 드려요.
+상을 못 받은 팀도 아이디어북에 똑같이 실려 비상에 전해져요. 오늘 나온 여섯 장이 모두 결과예요.</pre></div>
+    <div class="copybox"><div class="copyhead">17:25 닫는 말<button class="btn" type="button" data-copy="mc6">복사</button></div>
+<pre id="mc6">오늘 정말 감사했어요. 결국 사람이 남고, 오늘 만난 회장님들이 서로의 연장이 되면 좋겠어요.
+결과보고서는 2주 안에 보내 드릴게요. 다음 연장협 모임에서 또 만나요. 단체사진 찍고 가실게요!</pre></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">5</span>준비물 체크리스트<span class="pill cnt" data-count="kit-list">0 / 18</span></summary><div class="in">
+    <ul class="chk" id="kit-list">
+      <li><label><input type="checkbox" data-key="k1"><span>명찰 40개 (사진 촬영 동의 스티커 포함)</span></label></li>
+      <li><label><input type="checkbox" data-key="k2"><span>팀 배지 6색 · 테이블 깃발 6개</span></label></li>
+      <li><label><input type="checkbox" data-key="k3"><span>연구회 명함 빙고 카드 40장</span></label></li>
+      <li><label><input type="checkbox" data-key="k4"><span>트랙 카드 6종 (테이블마다 1세트)</span></label></li>
+      <li><label><input type="checkbox" data-key="k5"><span>포스트잇 3색 × 6묶음</span></label></li>
+      <li><label><input type="checkbox" data-key="k6"><span>전지 6장 · 마스킹테이프</span></label></li>
+      <li><label><input type="checkbox" data-key="k7"><span>크레이지 8 종이(8칸) 40장</span></label></li>
+      <li><label><input type="checkbox" data-key="k8"><span>서비스 캔버스 A2 6장 + 여분 3장</span></label></li>
+      <li><label><input type="checkbox" data-key="k9"><span>네임펜 40개 · 도트 스티커</span></label></li>
+      <li><label><input type="checkbox" data-key="k10"><span>피치 카드 6장 · 투표지 40장 · 투표함</span></label></li>
+      <li><label><input type="checkbox" data-key="k11"><span>‘비바샘에 바란다’ 제안 카드 80장 · 우체통</span></label></li>
+      <li><label><input type="checkbox" data-key="k12"><span>무대 타이머 화면 · 여는 슬라이드 · 브리프 한 장</span></label></li>
+      <li><label><input type="checkbox" data-key="k13"><span>무선 마이크 2 · 여분 건전지</span></label></li>
+      <li><label><input type="checkbox" data-key="k14"><span>투표 도구 · 종이 투표 백업</span></label></li>
+      <li><label><input type="checkbox" data-key="k15"><span>참가 확인서 30장</span></label></li>
+      <li><label><input type="checkbox" data-key="k16"><span>상장·상품 3종</span></label></li>
+      <li><label><input type="checkbox" data-key="k17"><span>참가자 공통 기념품 30개</span></label></li>
+      <li><label><input type="checkbox" data-key="k18"><span>만족도 설문 QR 안내판</span></label></li>
+    </ul>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">6</span>당일 현장 체크<span class="pill cnt" data-count="day-list">0 / 8</span></summary><div class="in">
+    <ul class="chk" id="day-list">
+      <li><label><input type="checkbox" data-key="d1"><span><span class="when">11:00</span>운영진 도착, 테이블 6개와 깃발 배치</span></label></li>
+      <li><label><input type="checkbox" data-key="d2"><span><span class="when">11:15</span>마이크, 화면, 타이머, 투표 도구 작동</span></label></li>
+      <li><label><input type="checkbox" data-key="d3"><span><span class="when">11:20</span>실내 온도와 환기 확인, 시설 담당 연락처 받기</span></label></li>
+      <li><label><input type="checkbox" data-key="d4"><span><span class="when">11:30</span>비상 메이트 브리핑 10분: “질문하고 돕되 정하지 않기”</span></label></li>
+      <li><label><input type="checkbox" data-key="d5"><span><span class="when">11:40</span>접수 열기, 도시락 수령 위치 확인</span></label></li>
+      <li><label><input type="checkbox" data-key="d6"><span><span class="when">13:10</span>불참자 자리를 대기자나 다른 팀으로 조정</span></label></li>
+      <li><label><input type="checkbox" data-key="d7"><span><span class="when">17:05</span>투표·심사 합산, 결과는 시상 직전까지 비공개</span></label></li>
+      <li><label><input type="checkbox" data-key="d8"><span><span class="when">17:30</span>캔버스 원본 회수, 사진 백업, 상품 수령자 기록</span></label></li>
+    </ul>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">7</span>리스크와 대응<span class="pill">10가지</span></summary><div class="in">
+    <div class="tw"><table class="stack">
+      <thead><tr><th>리스크</th><th>이렇게 막아요</th></tr></thead>
+      <tbody>
+        <tr><td><b>신청이 모자람</b></td><td>발기인 연구회 네트워크로 1:1 초대, 마감 연장보다 대기자 명단을 먼저</td></tr>
+        <tr><td><b>당일 불참</b></td><td>D-7 참석 확인, 대기자 5명, 4명 팀용 역할표도 준비</td></tr>
+        <tr><td><b>아이디어가 자동채점 하나로 쏠림</b></td><td>트랙 카드로 평가의 한 바퀴를 나눠 배정</td></tr>
+        <tr><td><b>홍보 행사처럼 보임</b></td><td>비상 서비스 소개는 브리프 안 8분, 판촉물과 교과서 홍보 없음</td></tr>
+        <tr><td><b>시간이 늘어짐</b></td><td>구간마다 큰 타이머, MC에게 시간 권한, 피치 4분 엄수</td></tr>
+        <tr><td><b>투표 불만</b></td><td>1인 2표(자기 팀 제외), 결과 비공개, 종이 투표 백업 (JVI 교훈)</td></tr>
+        <tr><td><b>개인정보</b></td><td>학생 이름·답안 원본 반입 금지, 사진은 동의자만, 공개본은 얼굴 흐림</td></tr>
+        <tr><td><b>아이디어 귀속 다툼</b></td><td>사전 동의서로 활용 범위, 출처 표기, 후속 참여 우선 원칙 확인</td></tr>
+        <tr><td><b>현장 환경</b></td><td>온도, 환기, 마이크 소리를 리허설 항목으로 (JVI 의견 반영)</td></tr>
+        <tr><td><b>지원 확정 지연</b></td><td>D-42까지 범위 확정, 미확정 항목은 빼고 진행하는 축소안 준비</td></tr>
+      </tbody>
+    </table></div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">8</span>첫 회의에서 정할 것<span class="pill cnt" data-count="tf-list">0 / 9</span></summary><div class="in">
+    <ul class="chk" id="tf-list">
+      <li><label><input type="checkbox" data-key="f1"><span>날짜: 1안 1. 27.(수) / 2안 1. 20.(수)</span></label></li>
+      <li><label><input type="checkbox" data-key="f2"><span>장소: 세미나실 규모와 원탁 6개 가능 여부</span></label></li>
+      <li><label><input type="checkbox" data-key="f3"><span>정원: 30명 6팀 / 40명 8팀</span></label></li>
+      <li><label><input type="checkbox" data-key="f4"><span>케이터링 구성: 도시락 점심 + 오후 다과</span></label></li>
+      <li><label><input type="checkbox" data-key="f5"><span>먼 지역 참가자 교통비 지원 여부와 방식</span></label></li>
+      <li><label><input type="checkbox" data-key="f6"><span>시상 세 가지의 상품</span></label></li>
+      <li><label><input type="checkbox" data-key="f7"><span>아이디어 활용 동의서 문안 (비상 법무 검토)</span></label></li>
+      <li><label><input type="checkbox" data-key="f8"><span>결과 공유 범위: 공개 아이디어북 / 비상 내부용</span></label></li>
+      <li><label><input type="checkbox" data-key="f9"><span>주최·후원 표기와 ‘연장협(가칭)’ 명칭 사용</span></label></li>
+    </ul>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">9</span>끝난 뒤: 결과보고서와 목표<span class="pill">D+14</span></summary><div class="in">
+    <div class="cols c2">
+      <div><h3>결과보고서 목차</h3>
+        <ol class="promise">
+          <li>행사 개요와 참가 현황 (지역 · 학교급 · 연구회 유형)</li>
+          <li>고통 월드컵 결과: 연구회 운영 고통 8강</li>
+          <li>사전 설문으로 본 서·⁠논술형 평가 현장</li>
+          <li>서비스 아이디어 6건: 캔버스 · 화면 3컷 · 심사 코멘트</li>
+          <li>비바샘 개선 제안 분류표 (지금 불편한 것 / 있으면 좋을 것)</li>
+          <li>만족도와 다음 행사 제안</li>
+          <li>후속 협업 제안: FGI · 베타 테스트</li>
+        </ol>
+      </div>
+      <div><h3>목표(안)</h3>
+        <div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><b>90%+</b><span>참석률 (27명 이상)</span></div>
+          <div><b>4.5 / 5</b><span>만족도 평균</span></div>
+          <div><b>6건</b><span>완성된 서비스 캔버스</span></div>
+          <div><b>60건+</b><span>비바샘 개선 제안</span></div>
+          <div><b>50%+</b><span>후속 FGI·베타 참여 의향</span></div>
+          <div><b>D+14</b><span>결과보고서 전달</span></div>
+        </div>
+      </div>
+    </div>
+  </div></details>
+
+  <details class="ch"><summary><span class="n">10</span>모집 공지문<span class="pill">복사해서 쓰기</span></summary><div class="in">
+    <div class="copybox"><div class="copyhead">단톡방·SNS용 공지<button class="btn" type="button" data-copy="recruit">복사</button></div>
+<pre id="recruit">[모집] 모여라, 전국 연구회장!
+연구회장 친목 × AI 시대 서·논술형 평가 미니 아이디어톤
+
+연구회 회장님들, 올 한 해도 정말 고생 많으셨어요.
+이번엔 회장님이 ‘회원’이 되는 날을 준비했어요.
+
+· 일시 2027. 1. 27.(수) 12:00–17:30 (방학 중 평일)
+· 장소 비상교육 과천 사옥 (점심·간식 제공)
+· 대상 전국 교사연구회 현직 회장 또는 직전 회장 30명
+· 내용 연구회장 고통 월드컵 / “AI 시대 서·논술형 평가, 비상이 만든다면?” 여섯 테이블 아이디어톤 / 비바샘에 바라는 점 직접 전하기
+· 신청 1. 6.(수)까지 (지역·학교급·연구회 유형을 고르게 30명 선정)
+· 참가 확인서와 협조 공문을 드려요
+
+혼자 버티던 운영 고민, 이번엔 같이 풀어요 : )
+신청 ▶ (신청 링크)
+
+연장협(가칭, 전국교사연구회장협의회) · 후원 비상교육</pre></div>
+  </div></details>
+</div></section>
+
+<style>
+.asks td:nth-child(3){white-space:nowrap}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.model{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--card)}
+.model.rec{border:2px solid var(--blue)}
+.model .pill{color:var(--ink3)}
+.model.rec .pill{color:var(--onfill);background:var(--fill);border-color:var(--fill)}
+.model h3{margin-top:10px}
+.model ul{margin:8px 0 0;padding-left:1.1em;color:var(--ink2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.two .card h3{display:flex;align-items:center;gap:8px}
+.law{display:grid;gap:12px}
+.law .card p{margin-top:4px}
+.law .card a{font-size:14px;white-space:nowrap}
+@media (max-width:900px){.models{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tab" id="partner" role="tabpanel" aria-labelledby="b-partner"><div class="wrap">
+  <h2>비상은 자리와 식사를, 연장협은 사람과 아이디어를 모아요</h2>
+  <p class="lead">비상의 몫은 하루의 장소, 점심과 간식, 그리고 테이블마다 앉을 메이트 여섯 명이에요. 연장협은 전국 연구회장 30명을 모아 서비스 설계에 쓸 현장의 고통과 아이디어를 정리해 드려요.</p>
+
+  <div class="sec"><h3>비상에 요청드리는 것</h3>
+    <div class="tw"><table class="stack asks">
+      <thead><tr><th>항목</th><th>내용</th><th>규모</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td><b>장소</b></td><td>과천 사옥 세미나실, 원탁 6개, 스크린, 무선 마이크 2, 와이파이</td><td>하루</td><td>D-5 리허설 1시간</td></tr>
+        <tr><td><b>케이터링</b></td><td>웰컴 런치 도시락 + 오후 다과</td><td>약 45인분</td><td>참석자 모두 같은 구성, 통상적인 범위</td></tr>
+        <tr><td><b>비상 메이트</b></td><td>서비스 기획·개발·콘텐츠 담당자</td><td>6명</td><td>D-14 온라인 브리핑 30분</td></tr>
+        <tr><td><b>운영 지원</b></td><td>접수, 사진, 시설</td><td>3명</td><td>사진은 동의자만</td></tr>
+        <tr><td><b>인쇄·키트</b></td><td>트랙 카드, 캔버스 A2, 명찰</td><td>6세트</td><td>시안은 연장협 제작</td></tr>
+        <tr><td><b>기념품</b></td><td>참가자 공통 기념품</td><td>30개</td><td>모두에게 같은 소정의 기념품</td></tr>
+        <tr><td><b>시상 상품</b></td><td>세 가지 상</td><td>3팀</td><td>공개 경연, 기준 사전 공개</td></tr>
+        <tr><td><b>협조 공문</b></td><td>참가자 소속 학교에 보낼 비상 명의 공문 + 참가 확인서</td><td>30부</td><td>공식 초청의 근거</td></tr>
+        <tr><td><b>선택</b></td><td>먼 지역 참가자 교통비, 주차 지원</td><td>협의</td><td>거리별 차등 지원 가능 여부 확인</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sec"><h3>역할 나누기</h3>
+    <div class="two">
+      <div class="card"><h3><span class="pill" style="color:var(--navy)">연장협</span>사람과 내용</h3><ul class="dots"><li>기획안·진행표·트랙 카드·캔버스</li><li>모집과 선정, 팀 편성</li><li>당일 진행(MC·타임키퍼·투표)</li><li>결과보고서와 아이디어북, 참가자 공유</li></ul></div>
+      <div class="card"><h3><span class="pill" style="color:var(--orange-ink)">비상교육</span>자리와 실현</h3><ul class="dots"><li>장소·케이터링·인쇄·기념품·상품</li><li>메이트 6명과 심사 2명</li><li>협조 공문과 참가 확인서</li><li>결과 검토와 후속 FGI·베타 제안</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>협업 방식은 세 가지 중에 골라요</h3>
+    <div class="models">
+      <div class="model"><span class="pill">A안</span><h3>한 번의 행사</h3><p class="muted">가볍게 시작</p><ul><li>이번 행사만 함께</li><li>결과보고서와 아이디어북 전달로 마무리</li></ul></div>
+      <div class="model rec"><span class="pill">B안 · 추천</span><h3>행사 + 자문 연계</h3><p class="muted">아이디어가 서비스까지 가는 길</p><ul><li>A안 전부</li><li>우수 세 팀과 2~3월 온라인 FGI 2회</li><li>희망 연구회가 1학기 베타 테스트</li><li>자문은 비상 기준과 관련 규정에 맞춰 계약</li></ul></div>
+      <div class="model"><span class="pill">C안</span><h3>방학마다 라운드테이블</h3><p class="muted">연 2회 정례화</p><ul><li>겨울·여름방학마다 연구회장 모임</li><li>회차마다 주제 하나 (예: AI 생기부, 학급 경영)</li><li>연장협의 대표 행사로 자리 잡기</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec cols c2">
+    <div><h3 style="font-size:22px;font-weight:900;margin-bottom:14px">아이디어 활용 원칙 <span class="muted" style="font-weight:500">동의서 초안</span></h3>
+      <ol class="promise">
+        <li>비상은 행사에서 나온 아이디어를 서비스 기획과 개선에 쓸 수 있어요.</li>
+        <li>결과물에는 팀과 연구회 이름을 함께 적어요.</li>
+        <li>서비스로 만들 때는 그 팀 선생님께 자문·테스트 참여를 먼저 제안해요.</li>
+        <li>학생 개인정보와 실제 답안은 행사에서 다루지 않아요.</li>
+        <li>공개 아이디어북은 참가자가 동의한 범위 안에서만 나눠요.</li>
+      </ol>
+      <p class="muted">비상 법무 검토 전 초안이에요.</p>
+    </div>
+    <div><h3 style="font-size:22px;font-weight:900;margin-bottom:14px">행사 뒤 이어지는 길</h3>
+      <div class="tl">
+        <div class="d">D+14</div><div class="x">결과보고서와 아이디어북 전달</div>
+        <div class="d">D+30</div><div class="x">회신 미팅: 채택·검토 아이디어 공유</div>
+        <div class="d">2~3월</div><div class="x">우수 팀 FGI 2회 (B안)</div>
+        <div class="d">1학기</div><div class="x">희망 연구회 베타 테스트 (B안)</div>
+        <div class="d">여름방학</div><div class="x">2회 라운드테이블 (C안)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>청렴·복무는 이렇게 챙겨요</h3>
+    <div class="law">
+      <div class="card"><h3>점심·간식·교통</h3><p>공직자의 직무와 관련된 공식 행사에서 주최자가 참석자 모두에게 통상적인 범위로 같게 제공하는 교통·숙박·음식물은 청탁금지법이 막는 금품에 들어가지 않아요. <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/911/2-2-3-11/parsed/content.view.html">찾기쉬운 생활법령</a></p><p>공식 행사인지는 행사 목적과 내용, 참석자 선정의 적정성, 공개 여부, 내부 결재, 공문·메일 초청 등을 함께 봐요. 그래서 비상 명의 공문 초청, 공개 모집, 전원 같은 제공으로 운영해요. <a href="https://www.crowe.com/kr/news/news20170731_kr">해설 자료</a></p></div>
+      <div class="card"><h3>기념품·시상 상품</h3><p>불특정 다수에게 나누는 기념품, 경연이나 추첨으로 받는 상품은 예외로 허용돼요. 그래서 심사 기준을 미리 공개하고 공개 심사로 시상해요. <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/911/2-2-3-11/parsed/content.view.html">찾기쉬운 생활법령</a></p></div>
+      <div class="card"><h3>자문료·진행비</h3><p>공무원인 교원의 외부강의 등 사례금은 1시간 40만 원, 1시간을 넘어도 모두 합쳐 60만 원까지예요. 자문 계약은 겸직 허가와 외부강의 신고 절차를 소속 교육청 기준으로 함께 챙겨요. <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/911/2-2-2-7/parsed/content.view.html">찾기쉬운 생활법령</a></p></div>
+      <div class="note"><span class="lab">확인이 필요한 부분</span><p>공식 행사 여부와 ‘통상적인 범위’는 참가자 소속 기관의 청탁방지 담당과 비상 준법 담당이 함께 확인하는 게 안전해요. <a href="https://www.mt.co.kr/politics/2016/08/25/2016082414457668682">머니투데이</a> 교과서 선정 시기와 겹치지 않게 하고, 행사 안에서 교과서 홍보와 판촉은 하지 않아요.</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>PD님께 보낼 요약</h3>
+    <div class="copybox"><div class="copyhead">카톡용 한 덩어리<button class="btn" type="button" data-copy="pdmsg">복사</button></div>
+<pre id="pdmsg">PD님, 말씀드렸던 ‘모여라, 전국 연구회장!’ 기획안 정리했어요! : )
+
+· 일시(안) 2027. 1. 27.(수) 12:00–17:30, 방학 중 평일
+· 장소 비상 과천 사옥 세미나실 / 전국 교사연구회 회장 30명(6팀)
+· 내용 친목(연구회장 고통 월드컵) + “AI 시대 서·논술형 평가, 비상이 만든다면?” 미니 아이디어톤
+· 비상에 부탁드릴 것: 장소, 점심·간식, 팀마다 앉을 비상 메이트 6명
+· 비상이 받는 것: 서비스 아이디어 6건, 비바샘 개선 제안 60건 이상, 2주 안 결과보고서, 후속 FGI·베타를 함께할 연구회 네트워크
+
+진행표, 가이드북, 협업 방식(A·B·C안), 청렴 체크까지 링크에 다 넣어 두었어요.
+편하실 때 보시고 의견 주세요. 연장협 첫 행사, 비상이랑 같이 열고 싶어요!</pre></div>
+  </div>
+</div></section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lbox{border-radius:10px;border:1px solid #E9E9ED;background:#FFFFFF;display:grid;place-items:center;min-height:190px;padding:26px}
+.lbox img{max-width:100%;height:auto;max-height:110px;display:block}
+.lbox.sq img{max-height:140px}
+.lbox.blue{background:#1F5BFF;border-color:#1F5BFF}
+.lbox.dark{background:#14161C;border-color:#14161C}
+.lmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px 0;flex-wrap:wrap}
+.lmeta span{font-weight:700}
+.lmeta .btn{min-height:38px;padding:6px 14px}
+.lcard{min-width:0}
+.mean{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mean .card b{display:block;font-size:18px;margin-bottom:2px}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sw div{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card)}
+.sw i{width:46px;height:46px;border-radius:10px;flex:none;border:1px solid var(--line)}
+.sw b{display:block}
+.sw code{font-size:13px;color:var(--ink2)}
+.en{border:2px solid var(--blue)}
+.en h3{font-size:26px;font-weight:900;letter-spacing:-.01em}
+.en h3 small{display:block;font-size:16px;font-weight:500;color:var(--ink2);letter-spacing:0}
+@media (max-width:900px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.mean{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.lgrid{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tab" id="logo" role="tabpanel" aria-labelledby="b-logo"><div class="wrap">
+  <h2>말하면 연장이 돼요. 연장협 로고와 영문 이름 SPAN</h2>
+  <p class="lead">말풍선 속 스패너가 오렌지 너트를 꽉 물고 있어요. 회장들이 털어놓은 고통이 서로의 연장이 되어, 오늘 함께 조일 문제 하나를 붙잡는다는 뜻이에요. 이미지 생성 없이 코드로 그려서 크기를 마음대로 바꿔도 깨지지 않아요.</p>
+
+  <div class="sec lgrid">
+    <div class="lcard"><div class="lbox"><img src="logo/yeonjang-ko-horizontal.svg" alt="연장협 국문 가로형 로고"></div><div class="lmeta"><span>국문 가로형 · 기본</span><button class="btn" type="button" data-svg="logo/yeonjang-ko-horizontal.svg">SVG 복사</button></div></div>
+    <div class="lcard"><div class="lbox"><img src="logo/yeonjang-en-horizontal.svg" alt="SPAN 영문 가로형 로고"></div><div class="lmeta"><span>영문 가로형</span><button class="btn" type="button" data-svg="logo/yeonjang-en-horizontal.svg">SVG 복사</button></div></div>
+    <div class="lcard"><div class="lbox blue"><img src="logo/yeonjang-ko-horizontal-reverse.svg" alt="연장협 반전 로고, 파란 바탕"></div><div class="lmeta"><span>반전 · 파란 바탕</span><button class="btn" type="button" data-svg="logo/yeonjang-ko-horizontal-reverse.svg">SVG 복사</button></div></div>
+    <div class="lcard"><div class="lbox"><img src="logo/yeonjang-stacked.svg" alt="연장협 세로형 로고" style="max-height:170px"></div><div class="lmeta"><span>세로형 · 국영문</span><button class="btn" type="button" data-svg="logo/yeonjang-stacked.svg">SVG 복사</button></div></div>
+    <div class="lcard"><div class="lbox sq"><img src="logo/yeonjang-app-icon.svg" alt="연장협 앱 아이콘" style="max-height:150px"></div><div class="lmeta"><span>앱 아이콘 · 프로필</span><button class="btn" type="button" data-svg="logo/yeonjang-app-icon.svg">SVG 복사</button></div></div>
+    <div class="lcard"><div class="lbox dark"><img src="logo/yeonjang-mono-white.svg" alt="연장협 흑백 로고, 어두운 바탕"></div><div class="lmeta"><span>흑백 · 어두운 바탕</span><button class="btn" type="button" data-svg="logo/yeonjang-mono-white.svg">SVG 복사</button></div></div>
+  </div>
+
+  <div class="sec"><h3>그림에 담은 뜻</h3>
+    <div class="mean">
+      <div class="card"><b>말풍선</b><p>회장들의 목소리. 고통을 털어놓고, 제안을 건네는 자리예요.</p></div>
+      <div class="card"><b>스패너</b><p>서로 나누는 ‘연장’. 운영 노하우와 수업 도구를 아낌없이 빌려줘요.</p></div>
+      <div class="card"><b>오렌지 너트</b><p>오늘 함께 조일 문제 하나. 여섯 면은 첫 행사의 여섯 테이블이에요.</p></div>
+    </div>
+  </div>
+
+  <div class="sec cols c2">
+    <div class="card en"><h3>SPAN<small>Society of Presidents Across the Nation</small></h3>
+      <p>전국(Across the Nation)의 회장들(Presidents)이 모인 모임(Society)이에요. span은 ‘양쪽을 잇다’는 뜻이고, 스패너(spanner)의 앞 글자이기도 해서 한글 이름 연장협의 ‘연장’과 같은 말장난이 돼요.</p>
+      <dl class="kv" style="margin-top:12px">
+        <dt>국문 정식</dt><dd>전국교사연구회장협의회</dd>
+        <dt>줄임</dt><dd>연장협</dd>
+        <dt>영문</dt><dd>SPAN · Society of Presidents Across the Nation</dd>
+        <dt>한 줄 소개</dt><dd>SPAN is a nationwide society of teacher research group presidents in Korea.</dd>
+        <dt>같이 쓸 때</dt><dd>연장협 SPAN</dd>
+      </dl>
+    </div>
+    <div class="card"><h3>다른 후보도 남겨 둘게요</h3>
+      <dl class="kv">
+        <dt>TRAC</dt><dd>Teacher Research Association Chairs. ‘트랙’으로 읽혀 첫 행사의 여섯 트랙과 이어져요.</dd>
+        <dt>GEAR</dt><dd>Guild of Educators Advancing Research. 맞물려 도는 기어, 연장 상자의 또 다른 친구.</dd>
+      </dl>
+      <p class="muted" style="margin-top:12px">이름이 바뀌면 글자만 갈아 끼우면 돼요. 심볼은 그대로 써요.</p>
+    </div>
+  </div>
+
+  <div class="sec"><h3>색과 글자</h3>
+    <div class="sw">
+      <div><i style="background:#1F5BFF"></i><span><b>연장 블루</b><code>#1F5BFF</code></span></div>
+      <div><i style="background:#FF6A13"></i><span><b>너트 오렌지</b><code>#FF6A13</code></span></div>
+      <div><i style="background:#14161C"></i><span><b>잉크</b><code>#14161C</code></span></div>
+      <div><i style="background:#EAF4FF"></i><span><b>연한 하늘</b><code>#EAF4FF</code></span></div>
+    </div>
+    <p class="muted" style="margin-top:12px">글자: Pretendard ExtraBold(연장협) · Black(SPAN) · SemiBold(풀이 이름). 파일에는 글자를 외곽선으로 바꿔 넣어서 글꼴이 없어도 똑같이 보여요.</p>
+  </div>
+
+  <div class="sec cols c2">
+    <div class="card"><h3>이렇게 써요</h3><ul class="dots"><li>둘레 여백은 심볼 높이의 1/4 이상</li><li>가장 작게: 가로형 120px, 심볼 24px</li><li>바탕은 흰색, 연한 하늘, 연장 블루, 잉크 네 가지</li></ul></div>
+    <div class="card"><h3>이렇게는 쓰지 않아요</h3><ul class="dots"><li>늘리거나 기울이기</li><li>그라데이션, 그림자, 테두리 더하기</li><li>너트 색 바꾸기, 사진 위에 바로 얹기</li></ul></div>
+  </div>
+</div></section>
+
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--ink2);font-size:14px;background:var(--panel)}
+.foot h3{font-size:16px}
+.foot ol{margin:8px 0 0;padding-left:1.3em;columns:2;column-gap:32px}
+.foot li{margin:4px 0;break-inside:avoid}
+.foot a{overflow-wrap:anywhere}
+.foot .meta{margin-top:20px}
+@media (max-width:760px){.foot ol{columns:1}}
+</style>
+<footer class="foot"><div class="wrap">
+  <h3>출처</h3>
+  <ol>
+    <li><a href="https://www.mt.co.kr/policy/2026/08/05/2026080416122870996">머니투데이, 교육부 3년 내 AI 서·논술 채점 시대 연다 (2026. 8. 5.)</a></li>
+    <li><a href="https://www.fnnews.com/news/202602101003488926">파이낸셜뉴스, 서울 중·고교 서·⁠논술형 평가 확대 (2026. 2.)</a></li>
+    <li><a href="https://news.mtn.co.kr/news-detail/2026091714075215472">MTN, 전남광주·서울·전북교육청 AI 서·⁠논술형 평가 공동 운영 협약 (2026. 9. 17.)</a></li>
+    <li><a href="https://hangyo.com/mobile/article.html?no=109319">한국교육신문, AI로 서·⁠논술형 채점 지원 (2026. 9.)</a></li>
+    <li><a href="https://www.fnnews.com/news/202610061831244402">파이낸셜뉴스, 부산 AI 서·⁠논술형 평가지원시스템 착수 (2026. 10.)</a></li>
+    <li><a href="https://kbmaeil.com/article/20261126500601">경북매일, 대구시교육청 서·논·구술형 평가 플랫폼 ‘뎁스’ (2026. 11. 26.)</a></li>
+    <li><a href="https://www.inews24.com/view/2009279">아이뉴스24, 경북 학교시험 서·⁠논술형 평가자료</a></li>
+    <li><a href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2025/11/6b926081-60e5-4d74-8ea6-c11f9a368dd4.pdf">경기도교육청, 하이러닝 AI 논술진단 관련 자료</a></li>
+    <li><a href="https://www.koreadaily.com/article/20260822140046546">AI 서·⁠논술형 채점의 신뢰도·개인정보 과제 기사 (2026. 8.)</a></li>
+    <li><a href="https://www.hangyo.com/mobile/article.html?no=110010">한국교육신문, 앵커링 효과 발생 땐 교사 전문성 약화 가속</a></li>
+    <li><a href="https://www.hangyo.com/mobile/article.html?no=110012">한국교육신문, 채점은 AI가, 책임은 교사가? 평가권의 딜레마</a></li>
+    <li><a href="https://www.hangyo.com/mobile/article.html?no=110013">한국교육신문, AI 채점의 역설 (2026. 11. 9.)</a></li>
+    <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/911/2-2-3-11/parsed/content.view.html">찾기쉬운 생활법령, 청탁금지법 예외적으로 허용되는 금품 등</a></li>
+    <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/911/2-2-2-7/parsed/content.view.html">찾기쉬운 생활법령, 외부강의 사례금 수수 제한</a></li>
+    <li><a href="https://www.crowe.com/kr/news/news20170731_kr">공식 행사 여부 판단 기준 해설</a></li>
+    <li><a href="https://www.mt.co.kr/politics/2016/08/25/2016082414457668682">머니투데이, 청탁금지법 공식행사 기념품 Q&amp;A</a></li>
+    <li>JUST VUILD 2026 회고 · 실무 가이드북 (당일 설문 120명)</li>
+    <li>비바샘 메인 화면 확인 (e.vivasam.com, 2026. 12. 9.)</li>
+  </ol>
+  <p class="meta">작성 두목쿼카 · 2026. 12. 9. · 이 페이지는 연장협(가칭)이 비상교육에 드리는 제안서이며, 비상교육의 공식 문서가 아니에요. 화면 디자인은 비바샘의 색과 모양을 참고했어요(<a href="DESIGN.md">디자인 노트</a>).</p>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:100px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20"></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  // 탭: 주소의 #이름을 따라 열고, 화살표 키로 옮겨 다닌다
+  const tabs = $$('.tb');
+  const ids = tabs.map(b => b.dataset.tab);
+  const nav = $('.tabs');
+  function show(id, fromClick) {
+    if (!ids.includes(id)) id = 'overview';
+    tabs.forEach(b => {
+      const on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if (on) { // 탭 줄만 옆으로 밀고, 페이지는 움직이지 않는다
+        const bar = b.parentElement, r = b.getBoundingClientRect(), br = bar.getBoundingClientRect();
+        if (r.left < br.left || r.right > br.right) bar.scrollLeft += (r.left - br.left) - (br.width - r.width) / 2;
+      }
+    });
+    $$('.tab').forEach(p => p.classList.toggle('on', p.id === id));
+    if (fromClick) {
+      const y = nav.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > y) window.scrollTo({ top: y });
+    }
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.tab;
+      if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+      show(id, true);
+    });
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); n.click();
+    });
+  });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ids.includes(h)) show(h, true); });
+  show(location.hash.slice(1) || 'overview', false);
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href').slice(1);
+    if (ids.includes(h)) { e.preventDefault(); history.replaceState(null, '', '#' + h); show(h, true); }
+  }));
+
+  // 알림
+  const toast = $('#toast'); let tt = 0;
+  function say(msg) { toast.textContent = msg; toast.style.opacity = '1'; clearTimeout(tt); tt = setTimeout(() => toast.style.opacity = '0', 1800); }
+
+  // 복사
+  function copyText(text, btn, okMsg) {
+    const done = () => { say(okMsg || '복사했어요'); if (btn) { const t = btn.textContent; btn.textContent = '복사했어요'; setTimeout(() => btn.textContent = t, 1500); } };
+    const fail = () => say('복사가 막혔어요. 글을 길게 눌러 복사해 주세요');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const el = document.getElementById(b.dataset.copy);
+    if (el) copyText(el.textContent.trim(), b);
+  });
+
+  // 로고 SVG는 미리 읽어 두었다가 누르는 순간 바로 복사
+  const svgText = {};
+  $$('[data-svg]').forEach(b => {
+    fetch(b.dataset.svg).then(r => r.ok ? r.text() : '').then(t => { if (t) svgText[b.dataset.svg] = t; }).catch(() => {});
+    b.addEventListener('click', () => {
+      const t = svgText[b.dataset.svg];
+      if (t) copyText(t, b, 'SVG 코드를 복사했어요');
+      else say('파일을 아직 못 읽었어요. 잠시 뒤 다시 눌러 주세요');
+    });
+  });
+
+  // 모두 펼치기 · 접기
+  $$('[data-expand]').forEach(b => b.addEventListener('click', () => {
+    const list = $$('#' + b.dataset.expand + ' details.ch');
+    const open = list.some(d => !d.open);
+    list.forEach(d => d.open = open);
+    b.textContent = open ? '모두 접기' : '모두 펼치기';
+  }));
+
+  // 체크리스트: 이 브라우저에 기억
+  function count(listId) {
+    const list = document.getElementById(listId);
+    const box = $$('input', list);
+    const n = box.filter(x => x.checked).length;
+    $$('[data-count="' + listId + '"]').forEach(c => c.textContent = n + ' / ' + box.length);
+  }
+  $$('.chk').forEach(list => {
+    $$('input', list).forEach(x => {
+      x.checked = store.get('yj-' + x.dataset.key) === '1';
+      x.addEventListener('change', () => { store.set('yj-' + x.dataset.key, x.checked ? '1' : '0'); count(list.id); });
+    });
+    count(list.id);
+  });
+
+  // 첫 화면 배치도: 실제 크기로 그린다
+  const ring = $('#ringsvg');
+  const names = ['설계', '쓰기', '채점', '피드백', '신뢰', '기록'];
+  function drawRing() {
+    const W = ring.clientWidth, H = ring.clientHeight;
+    if (!W || !H) return;
+    const small = W < 520;
+    const tr = small ? 27 : 35;
+    const R = Math.min(W * 0.33, H / 2 - tr - 17);
+    const cx = W / 2, cy = H / 2;
+    const P = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const f = n => Math.round(n * 10) / 10;
+    let o = '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="var(--blue)"/></marker></defs>';
+    // 한 바퀴 화살표
+    const gap = (tr + 13) / R;
+    for (let i = 0; i < 6; i++) {
+      const a0 = -Math.PI / 2 + i * Math.PI / 3 + gap, a1 = -Math.PI / 2 + (i + 1) * Math.PI / 3 - gap;
+      const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R);
+      o += `<path d="M${f(x0)} ${f(y0)}A${f(R)} ${f(R)} 0 0 1 ${f(x1)} ${f(y1)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="1 0" marker-end="url(#ah)" opacity=".75"/>`;
+    }
+    // 가운데 너트
+    const hr = small ? 44 : 56;
+    let hp = '';
+    for (let k = 0; k < 6; k++) { const [x, y] = P(k * Math.PI / 3, hr); hp += f(x) + ',' + f(y) + ' '; }
+    o += `<polygon points="${hp}" fill="var(--panel)" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const fs = small ? 13 : 15;
+    o += `<text x="${f(cx)}" y="${f(cy - 3)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--navy)">AI는 돕고</text>`;
+    o += `<text x="${f(cx)}" y="${f(cy + fs + 1)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="var(--ink)">판단은 교사가</text>`;
+    // 테이블 여섯과 자리
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 3;
+      const [x, y] = P(a, R);
+      const c = `var(--t${i + 1})`, bg = `var(--t${i + 1}b)`;
+      for (let s = 0; s < 6; s++) {
+        const sa = a + Math.PI + s * Math.PI / 3; // 첫 자리는 가운데를 향함 = 비상 메이트
+        const sx = x + (tr + 8) * Math.cos(sa), sy = y + (tr + 8) * Math.sin(sa);
+        o += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${small ? 3.6 : 4.4}" fill="${s === 0 ? 'var(--orange)' : 'var(--navy)'}"/>`;
+      }
+      o += `<circle cx="${f(x)}" cy="${f(y)}" r="${tr}" fill="${bg}" stroke="${c}" stroke-width="2"/>`;
+      o += `<text x="${f(x)}" y="${f(y - (small ? 4 : 5))}" text-anchor="middle" font-size="${small ? 11 : 12}" font-weight="700" fill="${c}">${i + 1}</text>`;
+      o += `<text x="${f(x)}" y="${f(y + (small ? 11 : 13))}" text-anchor="middle" font-size="${small ? 13 : 15}" font-weight="900" fill="${c}">${names[i]}</text>`;
+    }
+    ring.innerHTML = o;
+  }
+  const ro = new ResizeObserver(drawRing);
+  ro.observe(ring);
+  drawRing();
+}
+</script>
+</body>
+</html>
