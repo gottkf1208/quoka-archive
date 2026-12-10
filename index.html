@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 입장코드 게이트 — 코드 원문은 넣지 않고 PBKDF2 해시만 둔다. 이 기기에서 이미 통과했으면 깜빡임 없이 바로 연다.
+   코드를 바꾸는 법은 README의 "입장코드" 참고. */
+window.QA_GATE = {salt:'3b76f0c5d968b97e3813351e93a64c15', iter:200000, hash:'f79dbae0d366aeb2138a410ade7b39e39367357357f02bc515d3276d885cde86'};
+try{ if(localStorage.getItem('qa_gate') === QA_GATE.hash) document.documentElement.classList.remove('locked'); }catch(e){}
+</script>
 <title>두목쿼카의 코딩 아카이브</title>
 <meta name="description" content="두목쿼카가 만들어 온라인에 올린 게임·수업 도구·연수 앱을 한 서가에 모은 코딩 아카이브.">
 <meta name="theme-color" content="#F2F6FA">
@@ -218,10 +224,38 @@ footer.site{margin:56px 0 34px;position:relative;z-index:1}
 .delchip button{font-size:11px;font-weight:700;color:var(--aqua-deep);background:#DDF2F7;border-radius:999px;padding:5px 11px}
 .delchip button:hover{background:var(--aqua);color:#fff}
 @media (prefers-reduced-motion:reduce){.ad-dot{animation:none}}
+
+/* ── 입장코드 게이트 ───────────────── */
+html.locked,html.locked body{overflow:hidden}
+html.locked body>:not(.gate):not(.mist){display:none!important}
+.gate{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px}
+html.locked .gate{display:grid}
+.gcard{padding:30px 24px 22px}
+.gcard .qdot{width:46px;height:46px;font-size:20px;margin:0 auto 14px}
+.gcard .gk{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-top:5px}
+.gcard input{font-family:var(--mono);font-size:18px;letter-spacing:.3em;-webkit-text-security:disc}
+.gcard input::placeholder{font-family:var(--sans);font-size:14px;letter-spacing:0;-webkit-text-security:none}
+.gcard .mbtn[disabled]{opacity:.6;cursor:default}
+.gcard.shake{animation:gshake .36s ease}
+@keyframes gshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.gcard.shake{animation:none}}
 </style>
 </head>
 <body id="top">
 <div class="mist" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+
+<div class="gate" id="gate">
+  <form class="mcard gcard" id="gateForm" autocomplete="off">
+    <span class="qdot" aria-hidden="true">Q</span>
+    <h3>두목쿼카의 코딩 아카이브</h3>
+    <span class="gk">Entry Code</span>
+    <p>입장코드를 넣으면 서가가 열려요</p>
+    <input type="text" id="gateInput" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="입장코드" aria-label="입장코드">
+    <div class="mErr" id="gateErr" role="alert"></div>
+    <div class="mrow"><button type="submit" class="mbtn primary" id="gateBtn">들어가기</button></div>
+  </form>
+  <noscript><p style="position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:12.5px;color:#5B6E83">자바스크립트를 켜야 들어올 수 있어요.</p></noscript>
+</div>
 
 <div class="wrap nav">
   <div class="nav-bar">
@@ -329,6 +363,7 @@ footer.site{margin:56px 0 34px;position:relative;z-index:1}
     </div>
     <div style="display:flex;align-items:center;gap:10px">
       <span class="foot-r">gottkf1208.github.io · higgsfield.app · claude.ai</span>
+      <button class="adminlink" id="lockBtn" aria-label="이 기기에서 다시 잠그기">잠금</button>
       <button class="adminlink" id="adminBtn" aria-label="관리 모드">관리</button>
     </div>
   </div>
@@ -351,6 +386,45 @@ footer.site{margin:56px 0 34px;position:relative;z-index:1}
   <button id="adminExit" type="button">나가기</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ── 입장코드 게이트 ── 통과하면 이 기기에 기억해 두고, 바닥의 "잠금"을 누르면 다시 잠근다 */
+(function(){
+  const G = window.QA_GATE, root = document.documentElement;
+  const form = document.getElementById('gateForm'), inp = document.getElementById('gateInput');
+  const err = document.getElementById('gateErr'), btn = document.getElementById('gateBtn');
+  async function derive(code){
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc.encode(G.salt), iterations:G.iter}, key, 256);
+    return Array.from(new Uint8Array(bits), b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function focusInput(){ setTimeout(()=>inp.focus(), 50); }
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const code = inp.value.trim();
+    if(!code || btn.disabled) return;
+    err.textContent = ''; btn.disabled = true; btn.textContent = '확인 중…';
+    let ok = false, broken = false;
+    try{ ok = (await derive(code)) === G.hash; }catch(e2){ broken = true; }
+    btn.disabled = false; btn.textContent = '들어가기';
+    if(ok){
+      try{ localStorage.setItem('qa_gate', G.hash); }catch(e3){}
+      inp.value = ''; root.classList.remove('locked'); window.scrollTo(0,0);
+      return;
+    }
+    err.textContent = broken ? '이 브라우저에서는 코드를 확인할 수 없어요' : '입장코드가 맞지 않아요';
+    form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+    inp.select();
+  });
+  document.getElementById('lockBtn').addEventListener('click', ()=>{
+    try{ localStorage.removeItem('qa_gate'); }catch(e){}
+    if(typeof logout === 'function') logout();   /* 관리 모드도 같이 끝낸다 */
+    root.classList.add('locked'); err.textContent = ''; inp.value = ''; window.scrollTo(0,0); focusInput();
+  });
+  if(root.classList.contains('locked')) focusInput();
+})();
+</script>
 
 <script>
 const CATS = {
