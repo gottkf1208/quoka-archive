@@ -50,16 +50,23 @@ button{background:none;border:0;cursor:pointer}
 .room{position:relative;width:100%;max-width:1920px;min-width:1120px;margin:0 auto;aspect-ratio:1920/400}
 .room>img{width:100%;height:100%;object-fit:cover;animation:lightson 1.3s ease-out both}
 @keyframes lightson{0%{filter:brightness(.42) saturate(.75)}30%{filter:brightness(.5) saturate(.8)}38%{filter:brightness(.9)}46%{filter:brightness(.6)}100%{filter:none}}
-.sign{position:absolute;left:49.6%;top:15%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:9px 22px 10px;text-align:center;white-space:nowrap}
+.sign{position:absolute;z-index:4;left:49.6%;top:15%;transform:translateX(-50%);background:var(--paper);border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(112deg,#5B21B6,#A62BD6 55%,#E04FB5) border-box;box-shadow:0 4px 18px rgba(109,40,217,.35);border-radius:14px;padding:9px 22px 10px;text-align:center;white-space:nowrap}
 .sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:2px;height:28px;background:var(--ink)}
 .sign::before{left:22%}
 .sign::after{right:22%}
 .sign h1{font-family:var(--round);font-weight:700;font-size:clamp(21px,2.1vw,34px);line-height:1.2;letter-spacing:-.01em}
-.spot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border:1.5px solid var(--ink);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;transition:transform .16s ease,background .16s ease}
-.spot span{font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
-.spot:hover{background:var(--bulb);transform:translate(-50%,-50%) scale(1.07)}
-.spot[aria-pressed="true"]{background:var(--ink);color:#fff}
-.spot[aria-pressed="true"] span{color:var(--lilac)}
+.spot{--g:linear-gradient(112deg,#5B21B6 0%,#7C3AED 30%,#B02BE0 64%,#D0269F 100%);position:absolute;z-index:2;isolation:isolate;overflow:hidden;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:var(--g);color:#fff;border:1.5px solid #F3DCFF;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;line-height:1.3;white-space:nowrap;text-shadow:0 1px 3px rgba(46,8,84,.85),0 0 2px rgba(46,8,84,.7);box-shadow:0 0 0 1.5px #6D28D9,0 3px 14px rgba(109,40,217,.6),0 0 30px rgba(200,40,225,.6);transition:transform .16s ease,box-shadow .16s ease}
+.spot span{font-weight:700;color:#FFE9B0;font-variant-numeric:tabular-nums}
+/* 반짝이 가루 두 겹이 번갈아 켜진다. 무늬(--gl1, --gl2)는 아래 "글리터" 스크립트가 그려 넣는다 */
+.spot::before,.spot::after{content:"";position:absolute;inset:0;z-index:-1;background-size:150px 50px;background-position:var(--gx,0) 0;animation:twinkle 1.5s ease-in-out var(--gd,0s) infinite alternate}
+.spot::before{background-image:var(--gl1)}
+.spot::after{background-image:var(--gl2);animation-direction:alternate-reverse}
+@keyframes twinkle{from{opacity:.12}to{opacity:1}}
+.spot:hover{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 2px #7C3AED,0 5px 18px rgba(109,40,217,.6),0 0 34px rgba(217,70,239,.75)}
+.spot:focus-visible{border-radius:999px;outline:3px solid var(--ink)}
+.spot[aria-pressed="true"]{--g:linear-gradient(112deg,#FFE9A8,#FFC94D);color:var(--ink);border-color:#fff;text-shadow:none}
+.spot[aria-pressed="true"] span{color:var(--ink)}
+#glitter{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
 /* ── 검색 + 분류 (따라다님) ── */
 .bar{position:sticky;top:0;z-index:20;background:var(--wall);border-bottom:2px solid var(--line);padding-top:14px}
@@ -243,6 +250,7 @@ html.locked .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)
   html{scroll-behavior:auto}
   .room>img,.shake{animation:none}
   .spot,.toast,.tiles .info{transition:none}
+  .spot::before,.spot::after{animation:none;opacity:.6}
 }
 </style>
 </head>
@@ -400,6 +408,8 @@ const shown = () => WORKS.filter(w=>!isDeleted(w.slug) && (admin || !isHidden(w.
    no 제작 순서(큰 수가 최신) · slug 썸네일 파일 이름 · t 제목 · d 설명 · c 분류(CATS의 이름) · date · host · url
    선택: a 예전 이름(검색용) · k 주제어(WORDS) · lock 코드나 로그인이 필요한 곳 · alt [[이름, 주소]] */
 const WORKS = [
+ {no:124,slug:'bibersam-library',t:'비버샘 캐릭터 라이브러리',d:'비바토피아 AI 영상에 쓰는 비버샘 캐릭터를 모은 에셋 허브예요. 선생·학생 비버의 기준 시트와 의상, 표정, 장소 시안을 골라 보고, 카드마다 붙은 영어 고정 프롬프트와 시드로 같은 얼굴을 다시 뽑을 수 있어요.',c:'브랜드 자료실',date:'2026.12',host:'github.io',url:'https://sieunthecreator.github.io/bibersam-character-library/',k:['비바샘','영상'],a:'비바토피아 에셋 허브 bibersam'},
+ {no:123,slug:'vivatopia3d',t:'비바토피아 3D 탐방 지도',d:'바다 위에 떠 있는 비바토피아 마을을 3D로 둘러보는 지도예요. 실감형 과학관, 타임게이트 역사관, 비바클래스 하늘 등대, 샘퀴즈 경기장 등 열 곳을 눌러 탐방해요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://vivatopia3d.dumokquoka.com/',k:['비바샘'],a:'vivatopia'},
  {no:122,slug:'ai-ethics-1216',t:'교육분야 AI 윤리원칙 현장 의견서',d:'교육부 「교육분야 인공지능 윤리원칙(2026)」 시안을 현장 교사의 눈으로 검토한 의견서예요. 9대 원칙마다 유지·보완·수정 의견을 달고, 해외 기준 11개 문서와 견준 표, 고칠 문구 대조표를 함께 담았어요. 한글과 PDF로도 받을 수 있어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'http://1216.dumokquoka.com/#summary',k:['AI 윤리'],alt:[['보안 연결(https) 주소','https://gottkf1208.github.io/quoka-archive/ai-ethics-1216/']]},
  {no:121,slug:'michael-worksheet',t:'마이클AI 만능 활동지',d:'마이클AI 한글 에디터에 한 줄로 부탁해 내 활동지 양식을 만들고, 차시마다 찍어 내는 방법을 담은 35장짜리 시연 슬라이드예요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://1215.dumokquoka.com/#1'},
  {no:120,slug:'app-review',t:'내 교실의 앱 뜯어보기',d:'「내 교실의 앱」 강의안을 처음부터 끝까지 넘겨 보며 멈춘 자리를 적은 리뷰 보드예요. 설계가 흔들리는 곳, 보안 구멍, 차시별 예시와 고칠 문장을 여덟 탭으로 나눴어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://feedback.dumokquoka.com/'},
@@ -769,6 +779,69 @@ $('adminExit').addEventListener('click', ()=>{ logout(); toast('관리 모드를
 function centerRoom(){ const r = $('roomScroll'); r.scrollLeft = (r.scrollWidth-r.clientWidth)/2; }
 new ResizeObserver(()=>document.documentElement.style.setProperty('--bar', $('bar').offsetHeight+'px')).observe($('bar'));
 applyAll(); centerRoom();
+/* ── 글리터 ── 이름표 안쪽 가루는 CSS 무늬로, 바깥으로 튀는 별은 캔버스로 그린다. 화면 밖이거나 움직임 줄이기를 켠 기기에서는 멈춘다 */
+(function(){
+  const room = $('room'), root = document.documentElement, TAU = Math.PI*2, rnd = (a,b)=>a+Math.random()*(b-a), pick = a=>a[Math.random()*a.length|0];
+  const star = (c, x, y, r, thin)=>{ c.beginPath(); for(let i=0;i<8;i++){ const a=i*TAU/8, d=i%2?r*thin:r; c.lineTo(x+Math.cos(a)*d, y+Math.sin(a)*d); } c.closePath(); c.fill(); };
+  function dust(){
+    const c = document.createElement('canvas'); c.width = 300; c.height = 100; const x = c.getContext('2d');
+    for(let i=0;i<420;i++){ x.globalAlpha = rnd(.35,.95); x.fillStyle = pick(['#fff','#FFD6FA','#E9C8FF','#FFE7A3','#C9B8FF']); const s = rnd(.9,3.2); x.save(); x.translate(rnd(2,298),rnd(2,98)); x.rotate(rnd(0,TAU)); x.fillRect(-s/2,-s/2,s,s); x.restore(); }
+    x.fillStyle = '#fff'; x.globalAlpha = 1; for(let i=0;i<22;i++) star(x, rnd(10,290), rnd(10,90), rnd(5,10), .2);
+    return `url(${c.toDataURL()})`;
+  }
+  root.style.setProperty('--gl1', dust()); root.style.setProperty('--gl2', dust());
+  room.querySelectorAll('.spot').forEach((s,i)=>{ s.style.setProperty('--gx', -i*37+'px'); s.style.setProperty('--gd', -i*.31+'s'); });
+
+  const still = matchMedia('(prefers-reduced-motion:reduce)'), cv = document.createElement('canvas'), c = cv.getContext('2d');
+  cv.id = 'glitter'; cv.setAttribute('aria-hidden','true'); room.append(cv);
+  /* 밝은 벽에서도 보이도록 별마다 색 테두리 빛과 흰 속을 함께 그려 둔다 */
+  const stars = ['#8B2CF5','#C026D3','#F059C0','#FFC22E','#6D28D9'].map(col=>{
+    const s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d');
+    x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 9; star(x,32,32,25,.26); x.shadowBlur = 0; x.fillStyle = '#fff'; star(x,32,32,16,.24); return s;
+  });
+  let W = 0, H = 0, boxes = [], bits = [], raf = 0, last = 0, due = 0, seen = true;
+  function fit(){
+    const d = Math.min(devicePixelRatio||1, 2); W = room.clientWidth; H = room.clientHeight; if(!W) return;
+    cv.width = W*d; cv.height = H*d; c.setTransform(d,0,0,d,0,0);
+    boxes = [...room.querySelectorAll('.spot,.sign')].map(e=>{ const w = e.offsetWidth, h = e.offsetHeight; return {x:e.offsetLeft-w/2, y:e.offsetTop-(e.matches('.sign')?0:h/2), w, h}; });
+  }
+  const add = (x,y,o)=>{ if(bits.length<420) bits.push({x,y,vx:0,vy:0,g:0,t:0,life:rnd(.6,1.3),r:rnd(7,17),a:rnd(0,TAU),va:rnd(-1,1),s:pick(stars),...o}); };
+  function edge(b){
+    const p = Math.random()*(b.w+b.h)*2, pad = 3;
+    const [x,y] = p<b.w ? [p,-pad] : p<2*b.w ? [p-b.w,b.h+pad] : p<2*b.w+b.h ? [-pad,p-2*b.w] : [b.w+pad,p-2*b.w-b.h];
+    add(b.x+x+rnd(-5,5), b.y+y+rnd(-5,5), {vy:rnd(-9,5)});
+  }
+  function burst(el, n){
+    const b = boxes[[...room.querySelectorAll('.spot,.sign')].indexOf(el)]; if(!b || still.matches) return;
+    for(let i=0;i<n;i++){ const a = rnd(0,TAU), v = rnd(50,190); add(b.x+b.w/2+Math.cos(a)*b.w*.45, b.y+b.h/2+Math.sin(a)*b.h*.45, {vx:Math.cos(a)*v, vy:Math.sin(a)*v-40, g:230, life:rnd(.6,1.2), r:rnd(5,13), va:rnd(-6,6)}); }
+  }
+  function tick(now){
+    raf = 0; const dt = Math.min((now-last)/1000, .05); last = now; due -= dt;
+    if(due<=0){ due = .05; for(let i=0;i<5;i++) edge(pick(boxes)); add(rnd(0,W), rnd(-6,H*.75), {vy:rnd(10,30), vx:rnd(-6,6), life:rnd(1.4,2.8), r:rnd(4,9)}); }
+    c.clearRect(0,0,W,H);
+    bits = bits.filter(p=>{
+      if((p.t += dt)>=p.life) return false;
+      p.vy += p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.a += p.va*dt;
+      const k = Math.sin(p.t/p.life*Math.PI), r = p.r*(.35+.65*k);
+      c.globalAlpha = Math.min(1,k*1.7); c.save(); c.translate(p.x,p.y); c.rotate(p.a*.25); c.drawImage(p.s,-r,-r,r*2,r*2); c.restore(); return true;
+    });
+    run();
+  }
+  function run(){
+    const ok = seen && W && !document.hidden && !still.matches && !root.classList.contains('locked');
+    if(ok && !raf){ if(performance.now()-last>200) last = performance.now(); raf = requestAnimationFrame(tick); }
+    if(!ok){ cancelAnimationFrame(raf); raf = 0; bits = []; c.clearRect(0,0,W,H); }
+  }
+  new ResizeObserver(()=>{ fit(); run(); }).observe(room);
+  new IntersectionObserver(e=>{ seen = e[e.length-1].isIntersecting; run(); }).observe(room);
+  new MutationObserver(run).observe(root, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', run); still.addEventListener('change', run);
+  document.fonts?.ready.then(fit);
+  room.addEventListener('pointerover', e=>{ const s = e.target.closest('.spot'); if(s && !s.contains(e.relatedTarget)) burst(s, 44); });
+  room.addEventListener('click', e=>{ const s = e.target.closest('.spot'); if(s) burst(s, 80); });
+  window.qaGlitter = () => bits.length;
+})();
+
 /* 주소 끝에 #card-이름 을 붙이면 그 카드로 바로 간다 */
 if(location.hash.startsWith('#card-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
 fetch(API+'/api/state').then(r=>r.json()).then(s=>{

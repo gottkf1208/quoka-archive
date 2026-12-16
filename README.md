@@ -11,7 +11,7 @@
 2. `index.html` 안 `WORKS` 배열 맨 위에 한 줄을 추가합니다. `no`는 지금 가장 큰 번호 + 1.
 
 ```
-{no:123,slug:'이름',t:'제목',d:'설명 한두 문장',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://…',k:['영상'],lock:true},
+{no:125,slug:'이름',t:'제목',d:'설명 한두 문장',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://…',k:['영상'],lock:true},
 ```
 
 - `c` 분류: 교실 도구 / 주제 수업 / 게임 / 제작 도구 / 업무·연구 / 연수·강의 / 협업·자문 / 쿼카연구회 / 행사 / 브랜드 자료실 / 내 공간
@@ -22,6 +22,8 @@
 ## 그림
 
 - `assets/room.webp` 작업실 배경(1920×400), `assets/teacher.webp` 입장 화면, `assets/icon.png` 아이콘, `assets/og-workshop.jpg` 링크 미리보기
+
+- 작업실 그림 위 이름표의 퍼플 글리터: 색은 CSS `.spot`의 `--g`, 별과 가루의 양은 스크립트의 `글리터` 부분에서 고칩니다. 움직임 줄이기를 켠 기기와 화면 밖에서는 멈춥니다.
 
 ## 입장코드
 
