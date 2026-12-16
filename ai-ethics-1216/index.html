@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교육분야 AI 윤리원칙 개정안 현장 의견서</title>
+<meta name="claude:search" content="교육부 교육분야 인공지능 윤리원칙 2026 시안에 대한 현장 교원의 자문 의견서입니다. 핵심가치와 9대 기본원칙별 검토 의견, 해외 기준 비교표, 정책 정합성 제안, 현행 대 수정안 문구 대조표, 근거 자료를 탭으로 나눠 보여 줍니다. 흰 종이 카드와 남색 머리띠, 번호 탭, 지표 카드, 펼침 목록으로 정리한 단정한 보고서 화면에 한글·PDF 내려받기, 편집, 복사 기능이 있습니다. 정책 의견서, 자문 보고서, 검토 의견에 해당합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>:root{color-scheme:light;
+--bg:#ffffff;--ink:#111418;--ink2:#2b3038;--mute:#5d6470;--line:#dcdfe4;--line2:#eceef1;
+--navy:#0d1b3e;--aqua:#0b7f8f;--org:#d9600b;--brown:#7a4e2d;--blue:#1f3a8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",NanumGothic,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.25}
+h2{font-size:clamp(21px,2.3vw,26px);font-weight:700}
+h3{font-size:18px;font-weight:700;margin-top:2em}
+h4{font-size:16px;font-weight:700;margin-top:1.6em}
+p{margin:.4em 0 .9em}ul{padding-inline-start:1.1em;margin:.4em 0 1em}li{margin:.3em 0}
+li::marker{color:var(--mute)}
+a{color:var(--blue)}
+.scroll{overflow-x:auto}
+
+/* 상단 띠 · 머리 */
+.util{background:var(--navy);color:#c9d2e6;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
+.util .ut{color:#8e9bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{background:var(--navy);color:#fff;padding-block:30px 26px;border-top:1px solid #ffffff1a}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:#8fd3dc;margin:0 0 10px;font-weight:600}
+.by{color:#c9d2e6;margin:6px 0 0;font-size:16px}
+
+/* 번호 탭 (붙는 탭) */
+.tabs{position:sticky;top:0;z-index:5;background:var(--navy)}
+.tabs .wrap{display:flex;gap:2px;white-space:nowrap}
+.tabs a{flex:none;display:flex;align-items:baseline;gap:6px;padding:11px 16px 12px;color:#b9c3db;text-decoration:none;font-weight:500;font-size:15px;border-radius:10px 10px 0 0}
+.tabs a small{font-size:11px;color:#7f8db0;font-weight:600}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+.tabs a[aria-current=page] small{color:var(--aqua)}
+
+/* 툴바 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-top:34px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.toolbar h2{font-size:clamp(26px,3vw,34px);margin:0}
+.tbd{margin:6px 0 0;color:var(--mute);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:#f4f5f7}
+.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#2b3038}
+.btn[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+.btn:focus-visible,.ghost:focus-visible,.tabs a:focus-visible,.pl:focus-visible,.chipb:focus-visible,.acc summary:focus-visible,.prow:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.msg{min-height:1.4em;color:var(--aqua);font-size:14px;margin:6px auto 0}
+main{padding-block:8px 48px}
+.panel{display:none}.panel.on{display:block}
+
+/* 공통 글 요소 */
+.kicker{color:var(--aqua);font-weight:700;font-size:14px;margin:0 0 6px}
+.panel>h2{margin-top:18px}
+.rule{font-size:19px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin:40px 0 0}
+.big{font-size:17px;color:var(--ink2)}
+.meta,.cap{color:var(--mute);font-size:14px}
+.lab{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:2px}
+
+/* 등급 표기: 글자색만 */
+.g-keep{--g:var(--aqua)}.g-plus{--g:var(--blue)}.g-cond{--g:var(--brown)}.g-rew{--g:var(--org)}
+.gb,.chip{display:inline-block;font-size:13px;font-weight:700;color:var(--g);white-space:nowrap}
+.gb::before,.chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-inline-end:6px;vertical-align:middle;position:relative;top:-1px}
+
+/* 한눈에: 지표 줄 */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;border-bottom:1px solid var(--line)}
+.kpi{padding:18px 16px 16px;border-inline-start:1px solid var(--line2)}
+.kpi:first-child{border-inline-start:0;padding-inline-start:0}
+.kpi dt{font-size:13px;color:var(--mute);font-weight:600}
+.kpi dd{margin:0}
+.kpi dd b{font-size:32px;font-weight:700;letter-spacing:-.03em;margin-inline-end:3px;color:var(--g,var(--ink))}
+.kpi dd{font-size:13px;color:var(--mute)}
+.kpi .ks{font-size:12.5px;margin-top:2px}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start;padding-top:28px}
+.lead h2{font-size:clamp(21px,2.2vw,25px)}
+.board .rule{margin-top:0}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.prow:hover .pnm{text-decoration:underline}
+.pn{font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.pnm{font-weight:600}
+.pa{color:var(--mute)}
+
+/* 펼침 목록 */
+.accs{border-bottom:1px solid var(--line)}
+.acc{border-top:1px solid var(--line)}
+.acc:first-child{border-top:0}
+.acc summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:15px 2px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.an{font-size:13px;font-weight:700;color:var(--aqua);font-variant-numeric:tabular-nums}
+.at{font-weight:700;font-size:16.5px}
+.ap{font-size:13px;color:var(--mute)}
+.chev{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);justify-self:center;margin-top:-4px;transition:transform .2s}
+.acc[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.ab{padding:0 2px 18px 54px}
+.ab p{margin-top:0}
+.more{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.more:hover{text-decoration:underline}
+.ghost{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;margin-top:28px}
+
+/* 현장 진단 */
+.scene{margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:17px;color:var(--ink2);position:relative;padding-inline-start:42px}
+.scene::before{content:"\201C";position:absolute;left:0;top:6px;font-size:54px;line-height:1;color:var(--aqua);font-family:Georgia,serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.nest{margin:14px 0}
+.nest b{display:block;font-size:15px}.nest small{display:block;font-size:13px;line-height:1.5;margin-bottom:10px;color:var(--mute)}
+.n1,.n2,.n3{border:1px solid var(--line);border-radius:999px 999px 24px 24px;padding:16px 18px}
+.n1{border-color:#b9c0cc}
+.n2{border-color:var(--aqua);margin-top:4px}
+.n3{border:2px solid var(--org);margin-top:4px}.n3 b{color:var(--org)}
+.src{font-size:14px;color:var(--mute)}
+.bars{border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.bl{font-size:15px}.bt{height:8px;background:var(--line2)}.bt i{display:block;height:100%;background:var(--ink)}
+.bv{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.nia{border-top:2px solid var(--ink)}
+.nrow{display:grid;grid-template-columns:100px minmax(0,1fr) 64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.nd{color:var(--mute);font-size:15px}.nn{font-size:15px}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--aqua)}.dots i.on{background:var(--aqua)}
+
+/* 핵심가치 */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.2fr);gap:0;align-items:stretch;margin:18px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.was,.now{padding:14px 4px}
+.was{color:var(--mute)}.was p:last-child{text-decoration:line-through;text-decoration-color:#c3c8d0}
+.now p:last-child{font-weight:600}
+.now .lab{color:var(--org)}
+.arrow{display:grid;place-items:center;font-size:20px;color:var(--mute)}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.def{padding:14px 0;border-bottom:1px solid var(--line)}.def b{font-size:16px}.def p{margin:.3em 0 0}
+.note h3,.note h4{margin-top:1.4em}
+.note{padding:0}
+
+/* 9대 원칙 */
+.split{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start;padding-top:24px}
+.plist{display:flex;flex-direction:column;position:sticky;top:64px;border-top:2px solid var(--ink)}
+.pl{display:grid;grid-template-columns:26px 1fr;column-gap:6px;text-align:start;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.pl b{grid-row:span 2;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.pl span{font-size:12px;font-weight:600;color:var(--g)}
+.pl:hover{background:#f6f7f9}
+.pl[aria-current=true]{background:var(--ink);color:#fff}
+.pl[aria-current=true] b{color:#aeb6c4}
+.pd>h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+.pd .q,.pd .good{padding:12px 0;margin:0;border-top:1px solid var(--line)}
+.pd .good{border-bottom:1px solid var(--line)}
+.prop{margin:26px 0 18px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.prop .lab{color:var(--org)}
+.prop p{font-size:16.5px}
+.basis{font-size:14px;color:var(--mute)}
+.conds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--ink)}
+.cond{padding:12px 0;border-bottom:1px solid var(--line)}.cond b{font-size:15px}.cond p{margin:.2em 0 0;font-size:15px;color:var(--ink2)}
+.diag{margin:22px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fbox{padding:10px 16px;border:1px solid #b9c0cc;border-radius:8px;font-weight:700;text-align:center;font-size:15px;background:#fff}
+.fbox small{font-weight:500;color:var(--mute)}
+.fbox.main{border:2px solid var(--ink)}
+.fbox.x{border:1.5px dashed var(--org);color:var(--org);margin-inline-start:auto}.fbox.x small{color:var(--org)}
+.farr{font-size:18px;color:var(--mute)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spray{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:10px 0}
+.spray i{aspect-ratio:1;border-radius:50%;background:var(--aqua);opacity:calc(.25 + var(--h)/140)}
+.rel-n{font-size:15px;margin:0}.rel-n b{font-size:34px;margin-inline-end:6px;letter-spacing:-.03em}
+.step{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.step.no b{color:var(--org);text-decoration:line-through}.step.no span{color:var(--org)}
+.legal{border-top:1px solid var(--ink)}
+.lrow{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrow p{margin:0}.lrow.me b{color:var(--aqua)}
+
+/* 표 */
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+thead th{font-size:13px;color:var(--mute);font-weight:600;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);background:#fafbfc}
+.mx{min-width:960px;margin-top:18px}.mx th[scope=row]{white-space:nowrap;font-size:15px}.mx th small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.mx td{text-align:center;vertical-align:middle}.mx td.sum{font-size:14px;min-width:260px;text-align:start}
+.mx tr.ko th,.mx tr.ko td{border-top:2px solid var(--org);border-bottom:2px solid var(--org)}.mx tr.ko th{color:var(--org)}
+.dot{display:inline-block;font-size:0;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--aqua);vertical-align:middle}
+.d2{background:var(--aqua)}.d1{background:linear-gradient(90deg,var(--aqua) 50%,transparent 50%)}.d0{border-color:#b9c0cc}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.qt{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.qt blockquote{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--ink2)}
+.qt figcaption{font-size:13px;color:var(--mute)}.qt figcaption b{color:var(--ink)}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:16px 0;border-top:1px solid var(--ink)}
+.ex{padding:12px 0;border-bottom:1px solid var(--line)}.ex p{margin:.3em 0 0;font-size:15px;color:var(--ink2)}
+.stance{font-size:17px;font-weight:700;padding:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tiers{display:grid;gap:0;border-top:1px solid var(--ink)}
+.tier{padding:11px 0;border-bottom:1px solid var(--line);position:relative}
+.tier b{font-size:15px}.tier p{margin:.15em 0 0;font-size:15px;color:var(--ink2)}
+.t1{padding-inline-start:22px}.t2{padding-inline-start:44px}.t3{padding-inline-start:66px}
+.t1::before,.t2::before,.t3::before{content:"└";position:absolute;color:var(--mute);top:10px}
+.t1::before{left:4px}.t2::before{left:26px}.t3::before{left:48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.chipb{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chipb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rl .old{color:var(--mute);font-size:15px;width:38%}.rl .new{font-size:15px;width:44%}
+.refs{padding-inline-start:1.4em}.refs li{margin:.5em 0}.refs span{color:var(--mute);font-size:14px}
+
+.foot{border-top:1px solid var(--line);padding-block:18px 32px;color:var(--mute);font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.foot .ghost{margin:0}
+body.editing main{outline:1.5px dashed var(--org);outline-offset:8px}
+
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-inline-start:0;padding-inline-start:0}.kpi:nth-child(-n+3){border-bottom:1px solid var(--line2)}
+.lead,.two,.three,.split,.quotes,.exs,.defs,.conds,.rel{grid-template-columns:minmax(0,1fr)}.lead,.two{gap:8px}.plist{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cmp{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);height:28px}.nrow{grid-template-columns:90px minmax(0,1fr) 60px}.nrow .nn{grid-column:2/-1}}
+@media(max-width:600px){.wrap{padding-inline:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{border-inline-start:0!important;padding-inline:0 8px!important;border-bottom:1px solid var(--line2)}.kpi dd b{font-size:26px}
+.util .ut{display:none}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.acc summary{grid-template-columns:30px minmax(0,1fr) 16px}.ap{display:none}.ab{padding-inline-start:42px}
+.bar{grid-template-columns:minmax(0,1fr) 70px 44px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:700}.btn{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.util,.tabs,.toolbar .acts,.msg,.ghost,.chips,.plist,.foot .ghost,.chev,.more{display:none!important}
+.panel,.pd{display:block!important}.panel{break-before:page}.panel:first-child{break-before:auto}.panel::before{content:attr(data-title);display:block;font-size:22px;font-weight:700;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:12px}
+.toolbar{display:none}.split{display:block}.pd{margin-bottom:24px;border-top:1px solid #ccc;padding-top:10px}
+.acc .ab{display:block!important}.acc summary{grid-template-columns:40px 1fr}.ap{display:none}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mx{min-width:0;font-size:11px}.scroll{overflow:visible}body{font-size:13px}.wrap{max-width:none}.hero{padding-block:20px}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin:14px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}
+@media print{details::details-content{content-visibility:visible;display:block}}
+.toolbar{border-bottom:0;background:linear-gradient(var(--ink),var(--ink)) center bottom/calc(100% - 40px) 2px no-repeat}
+h1{text-wrap:balance}h2{text-wrap:balance}
+@media(max-width:600px){.toolbar{background-size:calc(100% - 32px) 2px}}
+.byrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:6px}.byrow .by{margin:0}
+.hbtn{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid #ffffff80;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hbtn::before{content:"";width:10px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+.hbtn:hover{background:#ffffff1a}.hbtn:focus-visible{outline:2px solid #8fd3dc;outline-offset:2px}
+@media print{.hbtn{display:none}}
+</style></head>
+<body>
+<div class="util"><div class="wrap"><span>현장 교원 자문 의견서</span><span class="ut">교육부 「교육분야 인공지능 윤리원칙(2026)」 시안 (2026. 12. 16. 발표)</span></div></div>
+<header class="hero">
+ <div class="wrap">
+  <p class="eyebrow">자문 의견 · 2026. 12.</p>
+  <h1>「교육분야 인공지능 윤리원칙(2026)」 시안에 대한 현장 교원 의견</h1>
+  <div class="byrow"><p class="by">종덕초등학교 교사 김햇살</p><button type="button" id="dl-hwp2" class="hbtn">전체 의견서 한글로 받기</button></div>
+ </div>
+</header>
+<nav class="tabs" aria-label="목차"><div class="wrap scroll"><a href="#summary" data-go="summary"><small>01</small>한눈에</a><a href="#field" data-go="field"><small>02</small>현장 진단</a><a href="#values" data-go="values"><small>03</small>핵심가치</a><a href="#principles" data-go="principles"><small>04</small>9대 원칙</a><a href="#global" data-go="global"><small>05</small>해외 비교</a><a href="#policy" data-go="policy"><small>06</small>정책 정합성</a><a href="#redline" data-go="redline"><small>07</small>문구 대조표</a><a href="#sources" data-go="sources"><small>08</small>근거 자료</a></div></nav>
+<div class="wrap toolbar">
+ <div class="tb-l"><h2 id="tbt">한눈에</h2></div>
+ <div class="acts">
+  <button type="button" id="dl-hwp" class="btn pri">한글 받기</button>
+  <button type="button" id="dl-pdf" class="btn">PDF 받기</button>
+  <button type="button" id="edit" class="btn" aria-pressed="false">편집하기</button>
+  <button type="button" id="copyall" class="btn">전체 복사</button>
+ </div>
+</div>
+<p id="msg" class="wrap msg" role="status"></p>
+<main class="wrap" id="main">
+<section class="panel" id="summary" data-title="한눈에">
+ <dl class="kpis"><div class="kpi "><dt>검토한 기본원칙</dt><dd><b>9</b>개</dd><dd class="ks">3대 핵심가치 포함 전 항목</dd></div><div class="kpi g-rew"><dt>전면 수정</dt><dd><b>1</b>개</dd><dd class="ks">신뢰성</dd></div><div class="kpi g-cond"><dt>조건부 대폭 보완</dt><dd><b>2</b>개</dd><dd class="ks">권리보호·투명성</dd></div><div class="kpi "><dt>보완</dt><dd><b>5</b>개</dd><dd class="ks">주체성·프라이버시 등</dd></div><div class="kpi g-keep"><dt>유지</dt><dd><b>1</b>개</dd><dd class="ks">공정성</dd></div><div class="kpi "><dt>해외 기준 대조</dt><dd><b>11</b>개 문서</dd><dd class="ks">국제기구 4 · 국가 7</dd></div></dl>
+ <div class="lead">
+  <div class="lead-text">
+   <p class="kicker">의견 요지</p>
+   <h2>취지에는 동의합니다. 다만 AI 운영의 책임이 교사 개인에게 집중되는 문구는 고쳐야 합니다</h2>
+   <p class="big">취지와 구조에는 동의합니다. 다만 지금 문구대로라면 AI가 틀리거나 문제가 생겼을 때, 그 책임이 공급자나 기관이 아니라 교사 개인에게 집중됩니다. 인간의 판단 주권과 웰빙을 핵심가치에 넣고, 신뢰성은 &#x27;AI의 속성&#x27;이 아닌 &#x27;사람과 제도의 검증 절차&#x27;로 고치며, 설명·구제 의무는 공급자와 교육기관이 지도록 바로잡아 주십시오. 발달 단계별 공통 기준은 국가가 정해야 합니다.</p>
+   <p class="meta">교육부 「교육분야 인공지능 윤리원칙(2026)」 시안 (2026. 12. 16. 발표) · 종덕초등학교 교사 김햇살</p>
+  </div>
+  <div class="board">
+   <h3 class="rule">9대 기본원칙 검토 결과</h3>
+   <div class="prows"><a class="prow" href="#p-agency"><span class="pn">1</span><span class="pnm">인간의 주체성</span><span class="gb g-plus">보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-privacy"><span class="pn">2</span><span class="pnm">프라이버시 보호</span><span class="gb g-plus">보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-rights"><span class="pn">3</span><span class="pnm">권리보호</span><span class="gb g-cond">조건부 대폭 보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-fairness"><span class="pn">4</span><span class="pnm">공정성</span><span class="gb g-keep">유지</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-inclusion"><span class="pn">5</span><span class="pnm">포용성</span><span class="gb g-plus">보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-accountability"><span class="pn">6</span><span class="pnm">책임성</span><span class="gb g-plus">보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-safety"><span class="pn">7</span><span class="pnm">안전성</span><span class="gb g-plus">보완</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-reliability"><span class="pn">8</span><span class="pnm">신뢰성</span><span class="gb g-rew">전면 수정</span><span class="pa" aria-hidden="true">→</span></a><a class="prow" href="#p-transparency"><span class="pn">9</span><span class="pnm">투명성</span><span class="gb g-cond">조건부 대폭 보완</span><span class="pa" aria-hidden="true">→</span></a></div>
+  </div>
+ </div>
+ <h3 class="rule">일곱 가지 요청</h3>
+ <div class="accs"><details class="acc" open><summary><span class="an">01</span><span class="at">인간중심성 재정의</span><span class="ap">핵심가치</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>&#x27;성장·발견&#x27;만으로는 부족합니다. 인간의 판단 주권(AI에 판단을 종속시키지 않을 권리)과 웰빙(well-being)을 정의에 넣어 주십시오.</p><a class="more" href="#values">핵심가치에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">02</span><span class="at">신뢰성 전면 수정</span><span class="ap">신뢰성</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>생성형 AI는 확률적으로 작동해 같은 질문에도 답이 달라집니다. &#x27;안정적·일관적 작동&#x27;은 AI가 아니라 검증·점검·확인 절차를 운영하는 사람과 제도의 책임입니다.</p><a class="more" href="#p-reliability">신뢰성에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">03</span><span class="at">권리보호 조건 명시</span><span class="ap">권리보호</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>원칙은 유지하되 권리 주체, 이의제기 대상, 처리 주체, 남용 방지, 교원의 권리를 세세하게 정해 교사 개인에게 민원 통로가 열리지 않게 해 주십시오.</p><a class="more" href="#p-rights">권리보호에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">04</span><span class="at">투명성의 법적 보장</span><span class="ap">투명성</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>판단 근거와 한계에 대한 설명은 공급자·교육기관의 법적 의무로 두고, 교원은 &#x27;설명할 의무&#x27;가 아니라 &#x27;설명받을 권리&#x27;의 주체로 세워 주십시오.</p><a class="more" href="#p-transparency">투명성에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">05</span><span class="at">역량 없는 책임 금지</span><span class="ap">책임성</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>포용성·책임성·안전성에 AI 역량 진단과 지원을 전제로 넣어 주십시오. 연수와 검증된 도구 없이 책임만 지우면 원칙이 작동하지 않습니다.</p><a class="more" href="#p-accountability">책임성에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">06</span><span class="at">국가 공통 기준</span><span class="ap">정책 정합성</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>교육청마다 &#x27;적극 활용&#x27;과 &#x27;사용 제한&#x27;이 엇갈립니다. 발달 단계별 학생 사용 기준은 교육부가 총론과 원칙 수준에서 정하고, 교실 판단은 교사 재량으로 보장해 주십시오.</p><a class="more" href="#policy">정책 정합성에서 자세히 보기 →</a></div></details><details class="acc"><summary><span class="an">07</span><span class="at">개념 정리와 문서 체계</span><span class="ap">현장 진단</span><span class="chev" aria-hidden="true"></span></summary><div class="ab"><p>AI 리터러시, AI 윤리교육, 디지털 시민교육의 관계를 원칙 안에서 정의하고, 윤리원칙·학교 가이드·학습지원 SW로 흩어진 기준을 확실하게 매뉴얼화해 주십시오.</p><a class="more" href="#field">현장 진단에서 자세히 보기 →</a></div></details></div>
+ <button class="ghost copy" data-copy="summary" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="field" data-title="현장 진단">
+ <h2>현장은 세 가지 교육이 뒤섞여 헷갈리고, 기준 없이 책임만 늘고 있습니다</h2>
+ <blockquote class="scene">연수에서 &#x27;AI 윤리교육을 하라&#x27;는 말을 들은 선생님들이 가장 많이 묻는 질문은 이것입니다. &#x27;그래서 AI로 민주시민교육을 하라는 건가요, AI를 안전하고 윤리적으로 쓰라는 건가요, 아니면 AI 활용법을 가르치라는 건가요?&#x27; 지금 현장에는 한국형 기준이 없어 UNESCO 자료를 번역해 보여 드릴 수밖에 없고, 세 가지가 늘 뒤섞입니다.</blockquote>
+ <div class="two">
+  <div><h3>세 교육의 관계를 원칙 안에서 정의해 주십시오</h3><div class="nest" role="img" aria-label="디지털 시민성 안에 AI 리터러시, 그 안에 AI 윤리가 겹쳐 있는 도식">
+ <div class="n1"><b>디지털 시민성</b><small>디지털 환경에서 책임 있게 참여하는 시민의 역량. 가장 넓은 틀입니다.</small>
+  <div class="n2"><b>AI 리터러시</b><small>AI를 이해하고, 쓰고, 비판적으로 평가하는 역량.</small>
+   <div class="n3"><b>AI 윤리</b><small>AI 앞에서 판단하고 책임지는 역량. 리터러시 안의 한 차원이자 시민성과 겹치는 영역입니다.</small></div>
+  </div>
+ </div></div><ul class="src"><li><b>디지털 시민성</b> 유럽평의회 디지털 시민성 교육</li><li><b>AI 리터러시</b> OECD·EC AI 리터러시 프레임워크(2026)</li><li><b>AI 윤리</b> UNESCO 학생 AI 역량 프레임워크(2024)</li></ul></div>
+  <div><h3>교원이 겪는 현실</h3><div class="bars"><div class="bar"><span class="bl">학생이 생성형 AI 결과물을 수정 없이 제출한 사례가 있다</span><span class="bt"><i style="width:62.7%"></i></span><span class="bv">62.7%</span></div><div class="bar"><span class="bl">학교에 생성형 AI 관리 기준이 있다</span><span class="bt"><i style="width:32.3%"></i></span><span class="bv">32.3%</span></div><div class="bar"><span class="bl">현행 교원 보호 제도는 실효성이 없다</span><span class="bt"><i style="width:83.5%"></i></span><span class="bv">83.5%</span></div><div class="bar"><span class="bl">민원·소송 부담으로 교육활동을 줄이거나 포기한 적이 있다</span><span class="bt"><i style="width:78.5%"></i></span><span class="bv">78.5%</span></div></div><p class="cap">한국교총 교원·교육행정직 4,455명 설문(2026. 12. 10. 발표)</p><p>수업·평가에 생성형 AI를 써 본 교사는 약 63%입니다(한국교육과정평가원, 교사 2,740명, 2026. 10.). 쓰는 교사는 많은데 기준은 없습니다.</p></div>
+ </div>
+ <h3>NIA AI·디지털 역량 진단도구로 본 시안의 빈칸</h3>
+ <p>국가 AI·디지털 역량 진단도구의 다섯 영역을 시안에 대 보면, 학생과 교원이 길러야 할 역량 가운데 '확률적 작동 이해'와 '참여(시민적 판단)'가 원칙에서 비어 있습니다. 점은 시안이 해당 역량을 다루는 정도입니다.</p>
+ <div class="nia"><div class="nrow"><b>AI 이해</b><span class="nd">확률적 작동·한계 이해</span><span class="dots"><i class=on></i><i></i><i></i></span><span class="nn">신뢰성 원칙에서 확률성 미반영</span></div><div class="nrow"><b>AI 윤리</b><span class="nd">공정성·책임성·설명가능성</span><span class="dots"><i class=on></i><i class=on></i><i class=on></i></span><span class="nn">9대 원칙에 대체로 반영</span></div><div class="nrow"><b>AI 활용</b><span class="nd">문제 해결·의사결정 지원</span><span class="dots"><i class=on></i><i class=on></i><i class=on></i></span><span class="nn">주체성 원칙에 반영</span></div><div class="nrow"><b>AI 안전</b><span class="nd">위험 인지·대비·대응</span><span class="dots"><i class=on></i><i class=on></i><i></i></span><span class="nn">예방 중심, 대응·회복 약함</span></div><div class="nrow"><b>AI 참여</b><span class="nd">공론·협력·공동체 기여</span><span class="dots"><i></i><i></i><i></i></span><span class="nn">원칙 어디에도 없음</span></div></div>
+ <button class="ghost copy" data-copy="field" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="values" data-title="핵심가치">
+ <h2>인간중심성의 정의에 '판단 주권'과 '웰빙'이 빠져 있습니다</h2>
+ <div class="cmp">
+  <div class="was"><p class="lab">현행 시안</p><p>교육분야에서 인공지능(AI)의 개발과 활용은 인간의 성장과 발달이라는 교육의 본질적 목적에 기초하며, 모든 사람이 고유한 가치와 잠재력을 지닌 존재로서 자신의 가능성을 발견하고 성장할 수 있는 교육환경을 지향한다.</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="now"><p class="lab">수정 제안</p><p>교육분야에서 인공지능(AI)의 개발과 활용은 인간의 존엄과 판단 주권을 전제로, 학습자와 교원의 웰빙(well-being)과 전인적 성장에 기여해야 한다. AI는 인간의 사고·판단·관계를 대신하는 주체가 아니라 이를 돕는 도구이며, 교육적 결정의 최종 판단과 책임은 언제나 사람에게 있다. 누구도 AI의 산출에 자신의 판단을 종속시키도록 요구받지 않으며, AI를 쓰지 않을 선택과 스스로 생각할 시간도 존중된다.</p></div>
+ </div>
+ <div class="defs"><div class="def"><b>판단 주권</b><p>AI가 아무리 정교해도 무엇을 믿고, 쓰고, 결정할지는 사람이 정한다는 원칙입니다. 국가 기술 자립을 뜻하는 &#x27;소버린 AI(AI 주권)&#x27;와는 다른 개념입니다.</p></div><div class="def"><b>웰빙(well-being)</b><p>신체·정서·관계·배움이 함께 건강한 삶의 상태입니다. 시혜적 &#x27;복지(welfare)&#x27;가 아니라 측정하고 설계할 수 있는 교육의 목표입니다.</p></div></div>
+ <h3>왜 바꿔야 하는가</h3><ul><li>&#x27;성장&#x27;과 &#x27;발견&#x27;은 결과의 언어입니다. AI 시대에 먼저 지켜야 할 것은 그 성장을 누가 판단하고 결정하는가입니다. 정의에 주체가 빠져 있습니다.</li><li>국가 원칙은 인간을 &#x27;자기 삶의 주인으로서 스스로 판단하고 선택하는 존재&#x27;로 정의합니다. 교육 원칙이 오히려 이보다 약합니다.</li><li>유럽평의회는 2026년 AI 리터러시 권고에서 &#x27;인간은 자신의 주체성, 판단, 책임을 AI에 위임해서는 안 된다&#x27;고 못 박았습니다. UNESCO도 &#x27;AI는 인간의 최종 책임을 결코 대체할 수 없다&#x27;고 합니다.</li><li>웰빙은 국제 AI 규범의 공통어입니다(OECD AI 원칙 1.1, IEEE 7010, EU 신뢰할 수 있는 AI 지침). 여기서 웰빙은 복지 급여가 아니라 삶의 안녕과 번영(flourishing)을 뜻합니다. OECD 학습 나침반 2030도 교육의 지향점을 개인과 사회의 웰빙으로 둡니다.</li><li>웰빙이 들어가야 정서적 의존, 인지적 게으름, 교원 소진 같은 위험을 원칙의 언어로 다룰 수 있습니다. OECD 디지털교육전망 2026은 범용 생성형 AI가 과제 결과물은 높이지만 AI 없이 치르는 시험에서는 효과가 사라지거나 역전된다고 보고했습니다.</li></ul>
+ <div class="two">
+  <div class="note"><h3>교육의 공공선</h3><p>동의합니다. 다만 공공선이 &#x27;혜택의 공평한 분배&#x27;에 머물러 있습니다. AI가 공론과 의사결정에 미치는 영향을 이해하고 공동체 문제 해결에 참여하는 시민적 판단을 공공선의 내용으로 넣어 주십시오. NIA 역량 진단도구의 &#x27;AI 참여&#x27; 영역이 바로 이 부분입니다.</p></div>
+  <div class="note"><h3>교육의 지속가능성</h3><p>동의합니다. 서문에만 있는 &#x27;AI 활용에 따르는 자원과 환경의 부담&#x27;을 가치 본문으로 올리고, 교원이 소진되지 않는 운영(업무 경감) 역시 교육의 지속가능성의 조건으로 명시해 주십시오.</p></div>
+ </div>
+ <button class="ghost copy" data-copy="values" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="principles" data-title="9대 원칙">
+ <div class="split"><nav class="plist" aria-label="기본원칙 목록"><button type="button" class="pl g-plus" data-sub="p-agency"><b>1</b>인간의 주체성<span>보완</span></button><button type="button" class="pl g-plus" data-sub="p-privacy"><b>2</b>프라이버시 보호<span>보완</span></button><button type="button" class="pl g-cond" data-sub="p-rights"><b>3</b>권리보호<span>조건부 대폭 보완</span></button><button type="button" class="pl g-keep" data-sub="p-fairness"><b>4</b>공정성<span>유지</span></button><button type="button" class="pl g-plus" data-sub="p-inclusion"><b>5</b>포용성<span>보완</span></button><button type="button" class="pl g-plus" data-sub="p-accountability"><b>6</b>책임성<span>보완</span></button><button type="button" class="pl g-plus" data-sub="p-safety"><b>7</b>안전성<span>보완</span></button><button type="button" class="pl g-rew" data-sub="p-reliability"><b>8</b>신뢰성<span>전면 수정</span></button><button type="button" class="pl g-cond" data-sub="p-transparency"><b>9</b>투명성<span>조건부 대폭 보완</span></button></nav><div class="pdet">
+<article class="pd" id="p-agency" >
+ <p class="kicker">기본원칙 1 · <span class="chip g-plus">보완</span></p>
+ <h2>인간의 주체성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI)은 학습자의 주체성과 교수자의 교육적 판단을 존중하고 지원하는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>과의존 경계, 사람의 개입·수정·중단, &#x27;최종 판단은 사람&#x27;이라는 설명이 들어 있어 방향은 정확합니다. 교수자 역할에 &#x27;AI 활용 여부와 방법을 결정&#x27;이 들어간 것도 반갑습니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>교원의 &#x27;AI 활용 여부 결정권&#x27;이 주체별 역할 표에만 있고 원칙 본문에는 없습니다. 2022년 원칙의 독립 세부원칙이던 &#x27;교수자의 전문성을 존중한다&#x27;가 2026 시안에서는 하위 문장으로 흡수되었습니다.</li><li>&#x27;AI를 쓰지 않을 선택&#x27;이 보이지 않습니다. 과의존 방지는 개인의 태도만이 아니라, AI 없이 생각하는 시간과 활동을 학교가 보장하는 문제입니다.</li><li>연구는 AI를 더 신뢰할수록 비판적 사고가 줄어든다고 보고합니다(Microsoft·CMU, CHI 2025). 자동화 편향은 교육이나 지시만으로는 막을 수 없다는 고전적 연구도 있습니다(Parasuraman &amp; Manzey, 2010). 그래서 개인의 다짐보다 절차가 필요합니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>교육활동에서 AI의 활용 여부와 범위는 교육목표와 학습자 특성에 따라 교원이 전문적으로 판단하며, 학습자에게는 AI 없이 스스로 사고하고 탐구하는 시간이 보장된다. 교육적 결정의 최종 판단과 책임은 사람에게 있다.</p></div>
+ <p class="basis"><span class="lab">근거</span>교육기본법 제14조(교원의 전문성 존중) · UNESCO AI 윤리 권고(2021) 제36항 · 유럽평의회 CM/Rec(2026)12 제27항·제34(d)항 · Lee 외, CHI 2025 · Parasuraman &amp; Manzey, 2010</p>
+</article>
+<article class="pd" id="p-privacy" hidden>
+ <p class="kicker">기본원칙 2 · <span class="chip g-plus">보완</span></p>
+ <h2>프라이버시 보호</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI) 활용 과정에서 개인정보와 사생활이 적절하게 보호되는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>부당한 감시 금지, 목적 범위 처리, 재식별 위험, 모델 재학습 이용 조건, 계약 종료 시 삭제까지 실무 쟁점을 잘 짚었습니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>&#x27;표정·시선만으로 단정하지 않는다&#x27;는 수준은 약합니다. EU AI법은 교육기관에서 감정을 추론하는 AI를 원칙적으로 금지했습니다(제5조 제1항 (f), 2025. 2. 시행).</li><li>보호 대상이 학습자 중심입니다. 교원의 수업 영상·음성·업무 로그가 AI 분석이나 평가에 쓰이는 문제도 명시해야 합니다.</li><li>도구마다 교사가 개인정보 처리방침을 확인하고 기안하는 구조에서는 행정 부담이 교사 개인에게 집중됩니다. 검증은 국가와 교육청이 하고 학교에는 목록을 주는 방식이 필요합니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>교육활동에서 감정·정서 상태를 추론하는 AI는 의료·안전 목적 외에는 사용하지 않는다. 학습자와 교원의 영상·음성·활동 기록은 사전에 알린 교육 목적 밖에서 분석·평가에 쓰지 않는다. 개인정보 검증은 교육부·교육청이 수행하여 검증 목록으로 제공한다.</p></div>
+ <p class="basis"><span class="lab">근거</span>EU AI Act 제5조 제1항 (f) · 개인정보 보호법 제3조·제22조의2 · 교원지위법 고시(교육활동 중 영상·음성 무단 배포)</p>
+</article>
+<article class="pd" id="p-rights" hidden>
+ <p class="kicker">기본원칙 3 · <span class="chip g-cond">조건부 대폭 보완</span></p>
+ <h2>권리보호</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>교육 주체의 권리가 보장되고, 권리 침해 시 이의제기와 구제가 가능한가?</p>
+ <p class="good"><span class="lab">살릴 점</span>AI 탐지기 결과를 확정 증거로 쓰지 말라는 점, 재검토를 &#x27;같은 AI를 다시 돌리는 것&#x27;으로 끝내지 말라는 점, 이의제기가 교육활동의 무조건 면제가 아니라는 단서는 현장에 꼭 필요한 문장입니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>근거가 모호합니다. 시안은 국가 원칙의 &#x27;인간 존엄성&#x27;에서 이 원칙을 독립시켰다고 하지만, 설명 요청은 투명성 ②와, 사람에 의한 재검토는 주체성 ②와 겹칩니다. 왜 별도 원칙이어야 하는지 설명이 부족합니다.</li><li>&#x27;교육 주체&#x27;의 범위가 정의되지 않았습니다. 학부모가 역할 표에 들어가면서 보호자가 독자적인 이의제기 주체로 읽힐 여지가 생깁니다. 법령 용어도 &#x27;학부모&#x27;가 아니라 &#x27;보호자&#x27;입니다.</li><li>이의제기 대상이 &#x27;AI 결정&#x27;인지, &#x27;AI를 참고한 교사의 판단&#x27;인지 구분되지 않습니다. 현장에서는 결국 교사 개인을 향한 민원 창구가 될 수 있습니다. 교원 78.5%가 이미 민원·소송 부담으로 교육활동이나 생활지도를 줄이거나 포기한 경험이 있다고 답했습니다(교총, 2026. 12.).</li><li>보호할 권리 목록(학습권·인격권·저작권)에 교원의 교육활동 보호권이 없습니다. AI 합성물(딥페이크)로 인한 교원 피해, 교사가 만든 수업자료의 저작권이 빠져 있습니다.</li></ul>
+ <h4>삭제가 아니라 조건을 거는 방식으로: 여섯 가지 조건</h4><div class="conds"><div class="cond"><b>권리 주체</b><p>학습자 본인과 교원을 권리 주체로 명시하고, 보호자는 미성년 자녀의 권리 행사를 &#x27;지원&#x27;하는 역할로 한정합니다.</p></div><div class="cond"><b>이의제기 대상</b><p>AI 시스템의 산출과 자동화된 결정, 기관의 AI 도입 결정으로 한정합니다. 교원의 교육적 판단(평가·생활지도)은 이 원칙의 대상이 아니며 기존 법령 절차(학업성적관리규정 등)를 따릅니다.</p></div><div class="cond"><b>중요 결정의 범위</b><p>&#x27;중요한 교육적 판단&#x27;을 평가·선발·배치·학습지원 대상 선정 등으로 열거해 AI 기본법의 고영향 범위(학생 평가)와 맞춥니다.</p></div><div class="cond"><b>처리 주체</b><p>접수와 답변은 기관(학교장·교육청)이 맡고, 공급자는 기록·근거 제공 등 기술 지원 의무를 집니다. 개별 교원에게 접수·답변 의무를 지우지 않습니다.</p></div><div class="cond"><b>남용 방지</b><p>반복적이거나 부당한 이의제기는 교원지위법상 교육활동 침해 판단 기준을 따르도록 명시합니다.</p></div><div class="cond"><b>교원의 권리</b><p>교원의 교육활동 보호권, 수업자료 저작권, 초상권·인격권(AI 합성물 피해), 위험한 AI 도구의 사용을 거부·중단할 권리를 명시합니다.</p></div></div><div class="diag flow" role="img" aria-label="이의제기 흐름: 학습자에서 기관으로, 공급자가 기술 지원, 교원 개인에게는 가지 않음">
+ <div class="fbox">학습자<br><small>(보호자 지원)</small></div><span class="farr">→</span>
+ <div class="fbox main">교육기관<br><small>접수·재검토·구제</small></div><span class="farr">↔</span>
+ <div class="fbox">공급자<br><small>기록·근거 제공</small></div>
+ <div class="fbox x">교원 개인<br><small>접수·답변 의무 없음</small></div></div>
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>학습자와 교원의 학습권·인격권·저작권·교육활동 보호권을 존중한다. AI의 산출이나 자동화된 결정이 학습자에게 중요한 영향을 미친 경우, 학습자(미성년자는 보호자의 지원을 받아)는 기관에 설명과 사람에 의한 재검토를 요청할 수 있으며, 그 처리는 교육기관과 공급자가 맡는다. 교원의 교육적 판단은 관련 법령의 절차를 따르며, 부당한 이의제기로부터 교원의 교육활동은 보호된다.</p></div>
+ <p class="basis"><span class="lab">근거</span>헌법 제31조 · 교육기본법 제12조·제14조 · 교원지위법 제19조(교육활동 침해행위) · AI 기본법 제2조 제4호 차목(학생 평가 = 고영향) · UNESCO 교사 AI 역량 프레임워크(2024) §2.3 · 베이징 합의(2019) 제12항</p>
+</article>
+<article class="pd" id="p-fairness" hidden>
+ <p class="kicker">기본원칙 4 · <span class="chip g-keep">유지</span></p>
+ <h2>공정성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI)이 교육적 판단과 결과에서 부당한 편향이나 차별을 발생시키지 않는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>공정성과 포용성을 나눈 것은 교육 맥락에 맞는 판단입니다. &#x27;공정성은 동일한 결과가 아니라 합리적 기준&#x27;이라는 설명도 정확합니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>평가·탐지 도구의 점검 의무가 &#x27;교육공동체&#x27; 전체에 걸려 있어 주체가 흐립니다. 집단별 성능 검증은 공급자와 도입 기관의 일입니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>현행 유지. 다만 집단별 성능 차이 검증과 공개는 공급자의 의무로, 도입 전 점검은 교육기관의 의무로 주체를 명시한다.</p></div>
+ <p class="basis"><span class="lab">근거</span>헌법 제11조 · 교육기본법 제4조 · EU AI Act Annex III 3항(교육 분야 고위험)</p>
+</article>
+<article class="pd" id="p-inclusion" hidden>
+ <p class="kicker">기본원칙 5 · <span class="chip g-plus">보완</span></p>
+ <h2>포용성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>다양한 특성과 환경을 가진 모든 학습자가 인공지능(AI)의 교육적 혜택과 기회에 참여할 수 있는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>유료 서비스 이용 능력이 학습과 평가의 유불리로 이어지지 않게 하라는 문장은 현장에서 아주 중요합니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>포용을 &#x27;기기와 접속 환경&#x27;의 문제로만 봅니다. 실제 격차는 역량에서 생깁니다. NIA AI·디지털 역량 진단도구 자문에서도 같은 학교 안의 역량 차이와 배경 변수에 따른 격차를 진단해 지원으로 연결하자는 의견이 핵심이었습니다.</li><li>진단 없이 &#x27;모두에게 같은 도구&#x27;를 주면 격차가 커집니다. 진단, 맞춤 지원, 재진단이 도는 구조가 필요합니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>학습자와 교원의 AI 역량을 진단하고 그 결과에 따라 맞춤 지원을 제공하여, 기기·환경뿐 아니라 역량 격차로 인한 배제가 생기지 않도록 한다. 진단 결과는 학생을 평가하는 숫자가 아니라 지원을 위한 신호로만 쓴다.</p></div>
+ <p class="basis"><span class="lab">근거</span>NIA AI·디지털 역량 진단도구(AI 이해·윤리·활용·안전·참여) · 디지털포용법 · UNESCO 학생 AI 역량 프레임워크(2024)</p>
+</article>
+<article class="pd" id="p-accountability" hidden>
+ <p class="kicker">기본원칙 6 · <span class="chip g-plus">보완</span></p>
+ <h2>책임성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI)의 개발·도입·활용에 대한 역할과 책임이 명확하며 문제 발생 시 책임 있는 대응이 이루어지는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>&#x27;권한과 영향력에 상응하는 책임&#x27;, &#x27;교육기관과 공급자는 책임을 개별 교수자·학습자·학부모에게 전가하지 않는다&#x27;는 문장은 이번 시안에서 가장 잘 쓴 대목입니다. 반드시 지켜 주십시오.</p>
+ <h4>보완이 필요한 점</h4><ul><li>책임의 &#x27;전제 조건&#x27;이 없습니다. UNESCO는 교사에게 책임을 묻기 전에 정책 당국과 학교가 교사를 준비시키고 지원할 책임을 먼저 진다고 명시합니다.</li><li>AI 오류로 인한 분쟁에서 교원이 소송 당사자가 되는 상황에 대한 국가 책임이 빠져 있습니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>교원과 학습자에게 책임을 묻기 전에 교육기관은 연수, 검증된 도구, 운영 지원을 먼저 제공한다. 검증 절차를 거친 도구를 교육 목적에 맞게 사용한 교원은 AI 오류로 인한 결과에 대해 보호받는다.</p></div>
+ <p class="basis"><span class="lab">근거</span>UNESCO 교사 AI 역량 프레임워크(2024) §2.2 · EU AI Act 제26조 제2항(감독자에게 역량·훈련·권한) · OECD AI 원칙 1.5·2.4</p>
+</article>
+<article class="pd" id="p-safety" hidden>
+ <p class="kicker">기본원칙 7 · <span class="chip g-plus">보완</span></p>
+ <h2>안전성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI) 활용으로 인한 신체적·정신적·사회적 위해를 예방하고 있는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>학령이 낮은 학습자가 &#x27;무의식중에 가해자&#x27;가 될 수 있다는 지적, 위험 수준에 따른 차등 조치는 현실적입니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>예방 중심이라 &#x27;대응·회복 역량&#x27;이 약합니다. NIA 역량 진단도구는 안전을 &#x27;위험을 인지하고 대비하며 문제 발생 시 대응하는 역량&#x27;으로 정의합니다.</li><li>관계를 흉내 내는 AI의 정서적 의존 위험이 구체적이지 않습니다. 미국심리학회는 청소년이 성인보다 챗봇 정보의 정확성과 의도를 덜 의심한다고 경고했습니다(APA, 2025).</li><li>AI 합성물로 인한 교원 피해(사칭·딥페이크)에 대한 보호 조치가 학습자 피해와 같은 무게로 다뤄지지 않았습니다.</li></ul>
+ 
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>학습자의 연령에 맞춰 관계형·동반자형 AI의 사용을 제한하고, 위험을 인지·대응·회복하는 역량 교육을 함께 제공한다. AI 합성물 등으로 교원이 입은 피해는 교육활동 침해로 보고 기관이 보호 조치를 시행한다.</p></div>
+ <p class="basis"><span class="lab">근거</span>APA Health Advisory(2025) · 교원지위법 제19조 · UNESCO 생성형 AI 지침(2023) §3.3.1(최소 연령 13세)</p>
+</article>
+<article class="pd" id="p-reliability" hidden>
+ <p class="kicker">기본원칙 8 · <span class="chip g-rew">전면 수정</span></p>
+ <h2>신뢰성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI)이 교육적 목적과 활용 환경에 맞게 안정적이고 일관되게 작동하는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>목적별로 요구되는 정확성이 다르다는 점, 허용된 권한 밖의 작동을 통제하라는 점, 모델 업데이트로 성능이 달라질 수 있다는 점은 정확합니다. 그런데 이 설명들이 바로 &#x27;안정적·일관적 작동&#x27;이 불가능하다는 증거입니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>생성형 AI는 다음 단어를 확률에 따라 고릅니다. 같은 질문에도 답이 달라지는 것은 고장이 아니라 설계입니다. 무작위성을 끈 설정(temperature 0)에서도 같은 프롬프트를 1,000번 넣었더니 서로 다른 답이 80가지 나왔다는 실험이 있습니다(Thinking Machines Lab, 2025).</li><li>정확도는 100%에 이르지 않습니다(OpenAI, 2025). 미국 NIST도 그럴듯하지만 틀린 내용(confabulation)을 생성형 AI의 고유 위험으로 공식 규정했습니다. 일본 문부과학성 지침은 &#x27;모델의 성질상 잘못된 출력을 완전히 막을 수 없다&#x27;고 명시합니다.</li><li>같은 서비스도 시간이 지나면 달라집니다. GPT-4의 한 과제 정확도가 석 달 사이 84%에서 51%로 떨어진 연구가 있습니다(Chen·Zaharia·Zou, 2023).</li><li>시안은 &#x27;기본원칙의 주체는 교육공동체&#x27;라고 밝힙니다. 그러면 &#x27;안정적·일관적 작동&#x27;을 확인할 책임이 교사 개인에게 집중됩니다. 교사가 통제할 수 없는 AI의 속성을 교사의 윤리 기준으로 삼는 셈입니다.</li><li>이 문구는 「대한민국 인공지능 윤리원칙」(2026) 원칙⑥을 거의 그대로 옮긴 것입니다. 범용 원칙의 문구가 생성형 AI를 이미 쓰고 있는 교실의 특성을 반영하지 못한 채 옮겨진 것으로 보입니다. 해외에서 &#x27;일관된 작동(perform consistently)&#x27;은 공급자가 지는 제품 설계 의무로만 쓰입니다(EU AI법 제15조, 영국 교육부 제품 안전 기준).</li></ul>
+ <div class="diag rel" role="img" aria-label="같은 질문 1000번에 80가지 답, 책임은 AI가 아니라 공급자 기관 교사의 절차로">
+ <div class="rel-a"><p class="lab">같은 질문, 같은 설정(temperature 0), 1,000번</p><div class="spray"><i style='--h:0'></i><i style='--h:37'></i><i style='--h:74'></i><i style='--h:11'></i><i style='--h:48'></i><i style='--h:85'></i><i style='--h:22'></i><i style='--h:59'></i><i style='--h:96'></i><i style='--h:33'></i><i style='--h:70'></i><i style='--h:7'></i><i style='--h:44'></i><i style='--h:81'></i><i style='--h:18'></i><i style='--h:55'></i><i style='--h:92'></i><i style='--h:29'></i><i style='--h:66'></i><i style='--h:3'></i><i style='--h:40'></i><i style='--h:77'></i><i style='--h:14'></i><i style='--h:51'></i><i style='--h:88'></i><i style='--h:25'></i><i style='--h:62'></i><i style='--h:99'></i><i style='--h:36'></i><i style='--h:73'></i><i style='--h:10'></i><i style='--h:47'></i><i style='--h:84'></i><i style='--h:21'></i><i style='--h:58'></i><i style='--h:95'></i><i style='--h:32'></i><i style='--h:69'></i><i style='--h:6'></i><i style='--h:43'></i><i style='--h:80'></i><i style='--h:17'></i><i style='--h:54'></i><i style='--h:91'></i><i style='--h:28'></i><i style='--h:65'></i><i style='--h:2'></i><i style='--h:39'></i><i style='--h:76'></i><i style='--h:13'></i><i style='--h:50'></i><i style='--h:87'></i><i style='--h:24'></i><i style='--h:61'></i><i style='--h:98'></i><i style='--h:35'></i><i style='--h:72'></i><i style='--h:9'></i><i style='--h:46'></i><i style='--h:83'></i><i style='--h:20'></i><i style='--h:57'></i><i style='--h:94'></i><i style='--h:31'></i><i style='--h:68'></i><i style='--h:5'></i><i style='--h:42'></i><i style='--h:79'></i><i style='--h:16'></i><i style='--h:53'></i><i style='--h:90'></i><i style='--h:27'></i><i style='--h:64'></i><i style='--h:1'></i><i style='--h:38'></i><i style='--h:75'></i><i style='--h:12'></i><i style='--h:49'></i><i style='--h:86'></i><i style='--h:23'></i></div><p class="rel-n"><b>80</b>가지 서로 다른 답</p><p class="cap">Thinking Machines Lab, 2025</p></div>
+ <div class="rel-b"><p class="lab">그래서 '안정·일관'을 지는 주체는</p>
+  <div class="step"><b>공급자</b><span>용도별 성능·한계 검증과 공개</span></div>
+  <div class="step"><b>교육기관</b><span>도입 전 검증, 활용 중 점검</span></div>
+  <div class="step"><b>교원·학습자</b><span>결과를 확인하는 절차 안에서 활용</span></div>
+  <div class="step no"><b>AI 자체</b><span>속성으로 보장 불가</span></div>
+ </div></div>
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>AI는 확률적으로 작동하여 같은 입력에도 다른 결과를 낼 수 있고 오류를 완전히 없앨 수 없음을 전제로 한다. 공급자는 교육 용도별 성능과 한계를 검증해 공개하고, 교육기관은 도입 전 검증과 활용 중 점검 체계를 운영하며, 교원과 학습자는 결과를 확인하는 절차 안에서 AI를 활용한다. 교육활동의 안정성과 일관성은 AI가 아니라 이를 운영하는 사람과 제도가 책임진다.</p><p class="lab">판단기준 질문 수정</p><p>AI 결과의 한계가 검증·공개되어 있고, 그 결과를 사람이 확인하는 절차가 마련되어 있는가?</p></div>
+ <p class="basis"><span class="lab">근거</span>NIST AI RMF 1.0(2023)·AI 600-1(2024) · Thinking Machines Lab(2025) · Kalai 외, OpenAI(2025) · Chen·Zaharia·Zou(2023) · 일본 문부과학성 생성형 AI 지침 Ver.2.0(2024) · EU AI Act 제15조 · 영국 DfE Generative AI product safety standards(2026)</p>
+</article>
+<article class="pd" id="p-transparency" hidden>
+ <p class="kicker">기본원칙 9 · <span class="chip g-cond">조건부 대폭 보완</span></p>
+ <h2>투명성</h2>
+ <p class="q"><span class="lab">시안의 판단기준</span>인공지능(AI) 활용 사실과 범위, 판단 근거 및 한계를 이해관계자에게 충분히 알리고 있는가?</p>
+ <p class="good"><span class="lab">살릴 점</span>AI가 사후에 만든 설명을 실제 판단 근거로 착각하지 말라는 지적, 모든 계산을 공개하라는 뜻이 아니라는 설명은 정확합니다.</p>
+ <h4>보완이 필요한 점</h4><ul><li>윤리원칙은 &#x27;법적 구속력이 없는 자율 규범&#x27;입니다. 그런데 판단 근거와 한계 설명은 학생의 평가와 진로에 직결됩니다. 자율에 맡기면 공급자는 설명하지 않아도 그만입니다.</li><li>설명 의무가 교수자 역할에 들어가 있습니다(&#x27;확인 가능한 근거와 한계를 설명한다&#x27;). 교사는 AI 내부를 볼 수 없습니다. 설명할 수 없는 것을 설명하라는 의무가 됩니다.</li><li>결과물 표시 의무가 교수자의 수업자료까지 확장되어 있어 행정 부담이 될 수 있습니다.</li></ul>
+ <h4>설명 의무를 누가 지는가: 법적 보장 구조</h4><div class="legal"><div class="lrow"><b>공급자</b><p>교육용 AI 설명서 제출을 의무화합니다(용도별 성능, 알려진 한계, 데이터 개요, 사람의 관여 방식). AI 기본법 제31조·제34조의 의무를 교육 분야 고시로 구체화합니다.</p></div><div class="lrow"><b>교육기관</b><p>AI 사용 사실을 미리 알리고, 설명 요청 창구와 처리 기한을 운영합니다. 개인정보 보호법 제37조의2(자동화된 결정)와 연계합니다.</p></div><div class="lrow me"><b>교원</b><p>설명할 의무의 주체가 아니라 공급자·기관에게 설명받을 권리의 주체입니다. 결과를 확인하고 판단하는 역할에 집중합니다.</p></div><div class="lrow"><b>학생·보호자</b><p>중요한 결정에 대해 기관에 설명을 요청할 권리를 가집니다. 연령에 맞는 안내를 받습니다.</p></div></div>
+ <div class="prop"><p class="lab">수정 제안 문구</p><p>AI가 학습자의 평가와 교육 기회에 중요한 영향을 미치는 경우, 판단의 주요 근거와 한계에 대한 설명은 공급자와 교육기관의 의무로 하고 이를 법령과 고시로 보장한다. 교원은 설명을 제공받을 권리를 가지며, 교원 자신의 교육자료에 대한 AI 활용 표시는 권장 사항으로 한다.</p></div>
+ <p class="basis"><span class="lab">근거</span>AI 기본법 제31조·제34조 · 개인정보 보호법 제37조의2 · EU AI Act 제13조·제86조 · 호주 학교 생성형 AI 프레임워크(2023) 투명성 원칙 · UNESCO AI 윤리 권고 제38항</p>
+</article></div></div>
+ <button class="ghost copy" data-copy="principles" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="global" data-title="해외 비교">
+ <h2>주요 국가와 국제기구는 AI의 한계를 전제하고, 설명 의무는 공급자와 기관에 둡니다</h2>
+ <p>UNESCO·OECD·EU·유럽평의회와 미국·영국·호주·일본·싱가포르·중국의 교육 AI 문서를 다섯 쟁점으로 대조했습니다. 한국 시안은 다섯 쟁점 모두에서 가장 약한 쪽에 있습니다.</p>
+ <p class="legend"><span><i class="dot d2"></i>분명함</span><span><i class="dot d1"></i>부분적</span><span><i class="dot d0"></i>없음</span></p>
+ <div class="scroll"><table class="mx"><thead><tr><th>기관·국가</th><th>신뢰성: 한계 전제</th><th>설명 의무: 공급자·기관</th><th>발달 단계: 국가 기준</th><th>교사 판단 명문화</th><th>웰빙·번영 명시</th><th>요지</th></tr></thead><tbody><tr class=""><th scope="row">UNESCO<small>국제기구</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td class="sum">생성형 AI는 정확하다고 신뢰할 수 없다고 보고, 최소 연령 13세를 권고. 교사 권리의 법적 보호를 요구.</td></tr><tr class=""><th scope="row">OECD<small>국제기구</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td class="sum">AI 원칙 1.1에 웰빙을 명시. &#x27;올바른 작동&#x27;은 AI 행위자의 책임으로 둠.</td></tr><tr class=""><th scope="row">EU<small>AI법·교육 지침</small></th><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td class="sum">교육 평가·배치 AI를 고위험으로 분류. 일관된 작동은 공급자의 설계 의무, 설명받을 권리는 법으로 보장.</td></tr><tr class=""><th scope="row">유럽평의회<small>AI 리터러시 권고</small></th><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td class="sum">인간은 판단과 책임을 AI에 위임하지 말 것. 교사의 전문적 자율성 보장.</td></tr><tr class=""><th scope="row">미국<small>연방·주·학군</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td class="sum">사람이 점검·설명받고 무효화할 수 있어야 한다고 봄. 연방은 활용 촉진, 뉴욕시는 8학년까지 사용 중단.</td></tr><tr class=""><th scope="row">영국<small>교육부</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td class="sum">환각을 전제로 교사의 전문적 판단을 명문화. 투명성·성능 의무는 공급자 표준으로.</td></tr><tr class=""><th scope="row">호주<small>학교 프레임워크</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td class="sum">설명은 공급자, 고지는 학교. 교사는 교실의 전문가. 웰빙을 6대 원칙에 포함.</td></tr><tr class=""><th scope="row">일본<small>문부과학성</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td class="sum">잘못된 출력은 완전히 막을 수 없다고 명시. 초등은 신중하게, 일률적 금지·의무화는 지양.</td></tr><tr class=""><th scope="row">싱가포르<small>교육부</small></th><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td class="sum">초4부터 교사 감독 아래 사용, 중등에서 점진적 자율. 국가가 연령 기준을 정함.</td></tr><tr class=""><th scope="row">중국<small>교육부 지침</small></th><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d2" title="분명함">분명함</span></td><td><span class="dot d0" title="없음">없음</span></td><td class="sum">초등 학생의 단독 개방형 생성 사용 금지. AI가 교사를 대체하는 주체가 될 수 없음(언론 보도 기준).</td></tr><tr class="ko"><th scope="row">한국 시안<small>교육부 2026</small></th><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d0" title="없음">없음</span></td><td><span class="dot d1" title="부분적">부분적</span></td><td><span class="dot d0" title="없음">없음</span></td><td class="sum">신뢰성을 AI의 &#x27;안정적·일관적 작동&#x27;으로 정의. 설명 의무가 교수자 역할에도 있음. 웰빙 언급 없음.</td></tr></tbody></table></div>
+ <h3>원문이 말하는 것</h3><div class="quotes"><figure class="qt"><blockquote>모델의 성질상 잘못된 출력(할루시네이션)을 완전히 막을 수는 없다.</blockquote><figcaption><b>일본 문부과학성</b> 생성형 AI 활용 가이드라인 Ver.2.0, 2024</figcaption></figure><figure class="qt"><blockquote>교사와 교직원은 자신의 전문적 판단을 사용해야 한다.</blockquote><figcaption><b>영국 교육부</b> Generative AI in education, 2025 개정</figcaption></figure><figure class="qt"><blockquote>AI 시스템은 인간의 최종 책임과 책무를 결코 대체할 수 없다.</blockquote><figcaption><b>UNESCO</b> AI 윤리 권고, 2021, 제36항</figcaption></figure><figure class="qt"><blockquote>인간은 자신의 주체성, 판단, 책임을 AI 시스템에 위임해서는 안 된다.</blockquote><figcaption><b>유럽평의회</b> CM/Rec(2026)12, 제27항</figcaption></figure></div>
+ <h3>세 가지 시사점</h3>
+ <div class="three">
+  <div class="note"><h4>신뢰성은 절차입니다</h4><p>미국 교육부는 AI가 점검되고 설명되며 사람이 무효화할 수 있어야 한다고 봅니다. 일관된 작동은 EU와 영국에서 공급자의 제품 의무일 뿐, 교사의 윤리 기준이 아닙니다.</p></div>
+  <div class="note"><h4>설명은 공급자와 기관이 합니다</h4><p>호주는 설명가능성을 공급자에게, 고지를 학교에 나눴습니다. 조사한 어느 문서도 개별 교사에게 AI 판단을 설명할 의무를 지우지 않습니다.</p></div>
+  <div class="note"><h4>연령 기준은 국가가 정합니다</h4><p>일본·싱가포르·중국은 국가가 단계별 기준을 정했습니다. 지역에 맡긴 미국은 연방의 촉진과 뉴욕시의 사용 중단이 공존해 격차 우려가 나옵니다.</p></div>
+ </div>
+ <p>학부모 민원으로부터 교사를 보호하는 조항을 원칙에 명시한 해외 사례는 찾지 못했습니다. 한국 원칙이 먼저 넣는다면 그 자체로 의미 있는 차별점이 됩니다.</p>
+ <button class="ghost copy" data-copy="global" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="policy" data-title="정책 정합성">
+ <h2>발달 단계별 학생 사용 기준은 국가가 한 번에 정하고, 교실의 판단은 교사에게 맡겨 주십시오</h2>
+ <p>같은 2027학년도에 어떤 지역은 AI 교육 전담 부서를 새로 만들고, 어떤 지역은 16세 이하 학생의 AI 사용 제한을 검토합니다. 학생은 사는 곳에 따라 정반대의 기준을 만나고, 교사는 국가 원칙과 지역 정책 사이에서 무엇을 따라야 할지 알 수 없습니다. 윤리원칙은 법적 구속력이 없는 자율 규범이라 이 혼선을 정리하지 못합니다.</p>
+ <div class="exs"><div class="ex"><b>A 지역</b><p>본청에 AI 디지털교육 전담 부서 신설, AI 교육 확대 예산 편성</p></div><div class="ex"><b>B 지역</b><p>16세 이하 학생 AI 사용 제한 구상, 학교급별 차등</p></div><div class="ex"><b>미국</b><p>연방은 AI 교육 촉진(2025 행정명령), 뉴욕시는 8학년까지 학생 생성형 AI 사용 중단(2026-27). 주 단위 의무 기준은 소수에 그쳐 격차 우려(CRPE, 2026)</p></div></div>
+ <p class="stance">AI를 금지하느냐 활용하느냐가 쟁점이 아닙니다. 교육 목적 밖의 사용(괴롭힘, 사칭, 대리 수행)은 원칙적으로 금지하고, 교육 목적의 사용은 교사의 판단과 지도 아래 허용하는 것이 맞습니다. 이 기준을 지역마다 다르게 정하지 말고 국가가 한 번에 정해 달라는 것입니다.</p>
+ <div class="two">
+  <div><h3>제안하는 역할 구조</h3><div class="tiers"><div class="tier t0"><b>국가 (교육부)</b><p>총론과 윤리원칙에 발달 단계별 학생 직접 사용 기준, 교육 목적 판단 기준, 검증된 도구 목록을 정합니다.</p></div><div class="tier t1"><b>교육청</b><p>국가 기준의 범위 안에서 연수, 기기, 예산, 지원을 맡습니다. 기준 자체를 뒤집지 않습니다.</p></div><div class="tier t2"><b>학교</b><p>학교급과 학생 특성에 맞는 운영 세칙을 정하고 보호자에게 안내합니다.</p></div><div class="tier t3"><b>교사</b><p>수업에서 AI를 쓸지, 어떻게 쓸지 교육적으로 판단합니다. 이 판단은 존중되고 보호됩니다.</p></div></div></div>
+  <div><h3>법적 틀</h3><p>초·중등교육법 제23조는 교육부장관이 교육과정의 기준과 내용의 기본 사항을 정하고, 교육감은 그 범위에서 지역 실정에 맞게 정하도록 합니다. 디지털 기초소양을 명시한 2022 개정 교육과정 총론 아래에 발달 단계별 AI 사용 기준을 두면 법적 틀 안에서 일관성을 확보할 수 있습니다. 국가가 단계별 방향을 정하고 일률적 금지·의무화는 피하는 일본, 연령별 기준을 국가가 정하는 싱가포르가 참고 모델입니다.</p><h3>문서 체계 정리</h3><p>윤리원칙, 초·중등 생성형 AI 활용 가이드(예정), 학습지원 소프트웨어 선정 기준, 한국교육과정평가원 수업·평가 가이드라인이 따로 나오고 있습니다. 문서 사이의 위계를 밝히고, 교사가 수업에서 바로 확인할 수 있도록 기준을 확실하게 매뉴얼화해 주십시오. 기준이 흩어져 있을수록 확인 업무는 교사 개인에게 집중됩니다.</p></div>
+ </div>
+ <button class="ghost copy" data-copy="policy" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="redline" data-title="문구 대조표">
+ <h2>바로 옮겨 쓸 수 있는 문구 대조표</h2>
+ <div class="chips" role="group" aria-label="등급 필터"><button type="button" class="chipb on" data-f="all">전체</button><button type="button" class="chipb" data-f="keep">유지</button><button type="button" class="chipb" data-f="plus">보완</button><button type="button" class="chipb" data-f="cond">조건부 대폭 보완</button><button type="button" class="chipb" data-f="rewrite">전면 수정</button></div>
+ <div class="scroll"><table class="rl stack"><thead><tr><th>영역</th><th>현행 시안</th><th>수정 제안</th></tr></thead><tbody><tr data-g="rewrite"><td data-l="영역"><b>핵심가치 1 인간중심성</b><br><span class="chip g-rew">전면 수정</span></td><td class="old" data-l="현행">교육분야에서 인공지능(AI)의 개발과 활용은 인간의 성장과 발달이라는 교육의 본질적 목적에 기초하며, 모든 사람이 고유한 가치와 잠재력을 지닌 존재로서 자신의 가능성을 발견하고 성장할 수 있는 교육환경을 지향한다.</td><td class="new" data-l="수정안">교육분야에서 인공지능(AI)의 개발과 활용은 인간의 존엄과 판단 주권을 전제로, 학습자와 교원의 웰빙(well-being)과 전인적 성장에 기여해야 한다. AI는 인간의 사고·판단·관계를 대신하는 주체가 아니라 이를 돕는 도구이며, 교육적 결정의 최종 판단과 책임은 언제나 사람에게 있다. 누구도 AI의 산출에 자신의 판단을 종속시키도록 요구받지 않으며, AI를 쓰지 않을 선택과 스스로 생각할 시간도 존중된다.</td></tr><tr data-g="plus"><td data-l="영역"><b>핵심가치 2 교육의 공공선</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">모든 사람의 교육 기회를 확대하고 교육격차를 완화하며, 교육의 질과 교육공동체의 신뢰, 공동의 이익이 함께 증진되는 교육환경을 지향한다.</td><td class="new" data-l="수정안">(추가) AI가 공론과 의사결정에 미치는 영향을 이해하고, 공동체의 문제 해결에 책임 있게 참여하는 시민적 판단을 기른다.</td></tr><tr data-g="plus"><td data-l="영역"><b>핵심가치 3 지속가능성</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">세대에 구분없이 교육의 혜택을 함께 누리고, 누구나 생애 전반에 걸쳐 배움과 성장의 기회를 누릴 수 있는 교육환경을 지향한다.</td><td class="new" data-l="수정안">(추가) AI 활용에 따르는 자원·환경 부담을 고려하고, 교원이 소진되지 않는 운영을 교육의 지속가능성의 조건으로 삼는다.</td></tr><tr data-g="plus"><td data-l="영역"><b>원칙 1 인간의 주체성</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">인공지능(AI)은 학습자의 주체성과 교수자의 교육적 판단을 존중하고 지원하는가?</td><td class="new" data-l="수정안">교육활동에서 AI의 활용 여부와 범위는 교육목표와 학습자 특성에 따라 교원이 전문적으로 판단하며, 학습자에게는 AI 없이 스스로 사고하고 탐구하는 시간이 보장된다. 교육적 결정의 최종 판단과 책임은 사람에게 있다.</td></tr><tr data-g="plus"><td data-l="영역"><b>원칙 2 프라이버시 보호</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">인공지능(AI) 활용 과정에서 개인정보와 사생활이 적절하게 보호되는가?</td><td class="new" data-l="수정안">교육활동에서 감정·정서 상태를 추론하는 AI는 의료·안전 목적 외에는 사용하지 않는다. 학습자와 교원의 영상·음성·활동 기록은 사전에 알린 교육 목적 밖에서 분석·평가에 쓰지 않는다. 개인정보 검증은 교육부·교육청이 수행하여 검증 목록으로 제공한다.</td></tr><tr data-g="cond"><td data-l="영역"><b>원칙 3 권리보호</b><br><span class="chip g-cond">조건부 대폭 보완</span></td><td class="old" data-l="현행">교육 주체의 권리가 보장되고, 권리 침해 시 이의제기와 구제가 가능한가?</td><td class="new" data-l="수정안">학습자와 교원의 학습권·인격권·저작권·교육활동 보호권을 존중한다. AI의 산출이나 자동화된 결정이 학습자에게 중요한 영향을 미친 경우, 학습자(미성년자는 보호자의 지원을 받아)는 기관에 설명과 사람에 의한 재검토를 요청할 수 있으며, 그 처리는 교육기관과 공급자가 맡는다. 교원의 교육적 판단은 관련 법령의 절차를 따르며, 부당한 이의제기로부터 교원의 교육활동은 보호된다.</td></tr><tr data-g="keep"><td data-l="영역"><b>원칙 4 공정성</b><br><span class="chip g-keep">유지</span></td><td class="old" data-l="현행">인공지능(AI)이 교육적 판단과 결과에서 부당한 편향이나 차별을 발생시키지 않는가?</td><td class="new" data-l="수정안">현행 유지. 다만 집단별 성능 차이 검증과 공개는 공급자의 의무로, 도입 전 점검은 교육기관의 의무로 주체를 명시한다.</td></tr><tr data-g="plus"><td data-l="영역"><b>원칙 5 포용성</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">다양한 특성과 환경을 가진 모든 학습자가 인공지능(AI)의 교육적 혜택과 기회에 참여할 수 있는가?</td><td class="new" data-l="수정안">학습자와 교원의 AI 역량을 진단하고 그 결과에 따라 맞춤 지원을 제공하여, 기기·환경뿐 아니라 역량 격차로 인한 배제가 생기지 않도록 한다. 진단 결과는 학생을 평가하는 숫자가 아니라 지원을 위한 신호로만 쓴다.</td></tr><tr data-g="plus"><td data-l="영역"><b>원칙 6 책임성</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">인공지능(AI)의 개발·도입·활용에 대한 역할과 책임이 명확하며 문제 발생 시 책임 있는 대응이 이루어지는가?</td><td class="new" data-l="수정안">교원과 학습자에게 책임을 묻기 전에 교육기관은 연수, 검증된 도구, 운영 지원을 먼저 제공한다. 검증 절차를 거친 도구를 교육 목적에 맞게 사용한 교원은 AI 오류로 인한 결과에 대해 보호받는다.</td></tr><tr data-g="plus"><td data-l="영역"><b>원칙 7 안전성</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">인공지능(AI) 활용으로 인한 신체적·정신적·사회적 위해를 예방하고 있는가?</td><td class="new" data-l="수정안">학습자의 연령에 맞춰 관계형·동반자형 AI의 사용을 제한하고, 위험을 인지·대응·회복하는 역량 교육을 함께 제공한다. AI 합성물 등으로 교원이 입은 피해는 교육활동 침해로 보고 기관이 보호 조치를 시행한다.</td></tr><tr data-g="rewrite"><td data-l="영역"><b>원칙 8 신뢰성</b><br><span class="chip g-rew">전면 수정</span></td><td class="old" data-l="현행">인공지능(AI)이 교육적 목적과 활용 환경에 맞게 안정적이고 일관되게 작동하는가?</td><td class="new" data-l="수정안">AI 결과의 한계가 검증·공개되어 있고, 그 결과를 사람이 확인하는 절차가 마련되어 있는가?</td></tr><tr data-g="cond"><td data-l="영역"><b>원칙 9 투명성</b><br><span class="chip g-cond">조건부 대폭 보완</span></td><td class="old" data-l="현행">인공지능(AI) 활용 사실과 범위, 판단 근거 및 한계를 이해관계자에게 충분히 알리고 있는가?</td><td class="new" data-l="수정안">AI가 학습자의 평가와 교육 기회에 중요한 영향을 미치는 경우, 판단의 주요 근거와 한계에 대한 설명은 공급자와 교육기관의 의무로 하고 이를 법령과 고시로 보장한다. 교원은 설명을 제공받을 권리를 가지며, 교원 자신의 교육자료에 대한 AI 활용 표시는 권장 사항으로 한다.</td></tr><tr data-g="plus"><td data-l="영역"><b>주체 명칭</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">교수자 / 학부모</td><td class="new" data-l="수정안">유·초·중등에서는 교원(교사) / 보호자 (법령 용어와 일치)</td></tr><tr data-g="plus"><td data-l="영역"><b>신설 용어 정의</b><br><span class="chip g-plus">보완</span></td><td class="old" data-l="현행">(없음)</td><td class="new" data-l="수정안">AI 리터러시, AI 윤리교육, 디지털 시민교육의 관계를 정의하는 용어 해설과 도식 수록</td></tr></tbody></table></div>
+ <button class="ghost copy" data-copy="redline" type="button">이 탭 복사</button>
+</section>
+<section class="panel" id="sources" data-title="근거 자료">
+ <h3>국내 법령·정책</h3><ol class="refs"><li>교육부, 「교육분야 인공지능 윤리원칙(2026)」 시안 및 보도자료 <span>2026. 12. 16.</span></li><li><a href="https://byline.network/2026/08/0824-3/">관계부처 합동, 「대한민국 인공지능 윤리원칙」</a> <span>2026. 8.</span></li><li><a href="https://www.smarttoday.co.kr/ko-kr/articles/24171">교육부, 「교육분야 인공지능 윤리원칙」(대원칙 1, 세부원칙 10)</a> <span>2022. 8.</span></li><li><a href="https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=71019">「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」 제2조·제31조·제34조</a> <span>2026. 1. 22. 시행</span></li><li><a href="https://www.law.go.kr">「개인정보 보호법」 제37조의2(자동화된 결정에 대한 정보주체의 권리)</a> <span>2024. 3. 15. 시행</span></li><li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1891/1-1-1-6/parsed/content.view.html">「교원의 지위 향상 및 교육활동 보호를 위한 특별법」 제19조</a></li><li><a href="https://supple.kr/news/cmxgw3q4lxowjffe86mx3ei8f">한국교총, 취임 2주년 기자회견·교원 설문(4,455명)</a> <span>2026. 12. 10.</span></li><li><a href="https://hangyo.com/mobile/article.html?no=109594">한국교육과정평가원, 수업 및 평가를 위한 생성형 AI 활용 조사(교사 2,740명)</a> <span>2026. 10.</span></li><li><a href="https://www.inews24.com/view/2011245">아이뉴스24, 경북교육청 AI디지털교육과 신설</a> <span>2026. 10.</span></li><li>NIA AI·디지털 역량 진단도구 개발 전문가 자문회의 자료 <span>2025. 12. 12.</span></li></ol><h3>국제기구</h3><ol class="refs"><li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000381137">UNESCO, Recommendation on the Ethics of Artificial Intelligence</a> <span>2021</span></li><li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000368303">UNESCO, Beijing Consensus on AI and Education</a> <span>2019</span></li><li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693">UNESCO, Guidance for Generative AI in Education and Research</a> <span>2023</span></li><li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000391104">UNESCO, AI Competency Framework for Teachers</a> <span>2024</span></li><li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000391105">UNESCO, AI Competency Framework for Students</a> <span>2024</span></li><li><a href="https://legalinstruments.oecd.org/public/doc/648/648.en.pdf">OECD, Recommendation of the Council on AI (AI Principles)</a> <span>2024 개정</span></li><li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html">OECD, Digital Education Outlook 2026</a> <span>2026. 1.</span></li><li><a href="https://www.oecd.org/en/publications/empowering-learners-for-the-age-of-ai_65cd27d4-en">EC·OECD, Empowering Learners for the Age of AI (AI Literacy Framework)</a> <span>2026. 6.</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act">EU, Artificial Intelligence Act (Regulation 2024/1689)</a> <span>2024</span></li><li><a href="https://education.ec.europa.eu/document/guidelines-on-the-ethical-use-of-artificial-intelligence-and-data-in-teaching-and-learning-for-educators">European Commission, Ethical guidelines on AI and data in teaching and learning for educators</a> <span>2022 / 2026 개정</span></li><li><a href="https://rm.coe.int/1680afae3c">Council of Europe, Framework Convention on AI (CETS No. 225)</a> <span>2024</span></li><li><a href="https://rm.coe.int/48802cde8e">Council of Europe, Recommendation CM/Rec(2026)12 on AI literacy</a> <span>2026. 9.</span></li></ol><h3>각국 교육 당국</h3><ol class="refs"><li><a href="https://www2.ed.gov/documents/ai-report/ai-report-core-messages.pdf">U.S. Dept. of Education, AI and the Future of Teaching and Learning</a> <span>2023</span></li><li><a href="https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-and-chancellor-samuels-put-students-first-with-nat.html">NYC Mayor&#x27;s Office, Generative AI Moratorium in Schools</a> <span>2026. 9.</span></li><li><a href="https://crpe.org/wp-content/uploads/CRPE-States-and-AI-Report-2026.pdf">CRPE, State Approaches to AI in K–12 Education</a> <span>2026. 9.</span></li><li><a href="https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education">UK DfE, Generative AI in education</a> <span>2025 개정</span></li><li><a href="https://www.gov.uk/government/publications/generative-ai-product-safety-standards/generative-ai-product-safety-standards">UK DfE, Generative AI product safety standards</a> <span>2026</span></li><li><a href="https://www.education.gov.au/download/17416/australian-framework-generative-artificial-intelligence-ai-schools/35399/document/docx">Australian Framework for Generative AI in Schools</a> <span>2023 / 2024 검토</span></li><li><a href="https://www.mext.go.jp/a_menu/other/mext_02412.html">文部科学省, 初等中等教育段階における生成AIの利活用に関するガイドライン Ver.2.0</a> <span>2024. 12.</span></li><li><a href="https://www.moe.gov.sg/news/forum-letter-replies/20251112-schools-take-an-age-and-development-appropriate-approach-to-ai-use">Singapore MOE, Age- and development-appropriate approach to AI use</a> <span>2025. 11.</span></li><li><a href="https://m.thepaper.cn/newsDetail_forward_30802716">中国 教育部, 中小学生成式人工智能使用指南(2025年版) 보도</a> <span>2025. 5.</span></li></ol><h3>연구·표준</h3><ol class="refs"><li><a href="https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/">NIST, AI Risk Management Framework 1.0</a> <span>2023</span></li><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST, AI 600-1 Generative AI Profile</a> <span>2024</span></li><li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">He 외, Defeating Nondeterminism in LLM Inference (Thinking Machines Lab)</a> <span>2025</span></li><li><a href="https://openai.com/index/why-language-models-hallucinate/">Kalai 외, Why Language Models Hallucinate (OpenAI)</a> <span>2025</span></li><li><a href="https://arxiv.org/abs/2307.09009">Chen·Zaharia·Zou, How Is ChatGPT&#x27;s Behavior Changing over Time?</a> <span>2023</span></li><li><a href="https://www.microsoft.com/en-us/research/?p=1135061">Lee 외, The Impact of Generative AI on Critical Thinking (CHI 2025)</a> <span>2025</span></li><li><a href="https://journals.sagepub.com/doi/10.1177/0018720810376055">Parasuraman &amp; Manzey, Complacency and Bias in Human Use of Automation</a> <span>2010</span></li><li><a href="https://standards.ieee.org/ieee/7010/7718/">IEEE 7010-2020, Well-being Impact Assessment</a> <span>2020</span></li><li><a href="https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being">APA, Health Advisory on AI and Adolescent Well-being</a> <span>2025</span></li><li><a href="https://doi.org/10.1145/3313831.3376727">Long &amp; Magerko, What is AI Literacy? (CHI 2020)</a> <span>2020</span></li></ol>
+ <button class="ghost copy" data-copy="sources" type="button">이 탭 복사</button>
+</section></main>
+<footer class="foot"><div class="wrap"><p>종덕초등학교 교사 김햇살</p><button type="button" id="reset" class="ghost">처음 상태로</button></div></footer>
+<script>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const msg=t=>{const m=$('#msg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',4000)};
+const KEY0='ai-ethics-opinion-edit-v1';try{const s0=JSON.parse(localStorage.getItem(KEY0)||'null');if(s0&&s0.html)document.getElementById('main').innerHTML=s0.html}catch(e){}
+const panels=$$('.panel'), ids=panels.map(p=>p.id), subs=$$('.pd').map(p=>p.id);
+const KEY='ai-ethics-opinion-edit-v1';
+
+function showSub(id){
+  $$('.pd').forEach(p=>p.hidden=p.id!==id);
+  $$('.pl').forEach(b=>b.setAttribute('aria-current',b.dataset.sub===id?'true':'false'));
+}
+function route(){
+  let h=location.hash.slice(1); let tab=ids.includes(h)?h:'summary';
+  if(subs.includes(h)){tab='principles';showSub(h)}
+  else if(tab==='principles' && !$$('.pd').some(p=>!p.hidden)) showSub(subs[0]);
+  panels.forEach(p=>p.classList.toggle('on',p.id===tab));
+  $$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.go===tab?'page':'false'));
+  const P=document.getElementById(tab);$('#tbt').textContent=P.dataset.title;
+  const cur=$('.tabs a[aria-current=page]'); cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:$('.tabs').offsetTop,behavior:'smooth'})});
+document.addEventListener('click',ev=>{
+  const pl=ev.target.closest('.pl'); if(pl){location.hash=pl.dataset.sub;return}
+  const pr=ev.target.closest('.prow'); if(pr&&document.body.classList.contains('editing')){ev.preventDefault();return}
+  const c=ev.target.closest('[data-copy]'); if(c){copyText(textOf($('#'+c.dataset.copy)));return}
+  const f=ev.target.closest('.chipb'); if(f){$$('.chipb').forEach(b=>b.classList.toggle('on',b===f));$$('.rl tbody tr').forEach(r=>r.hidden=!(f.dataset.f==='all'||r.dataset.g===f.dataset.f));return}
+});
+
+function textOf(el){
+  const clone=el.cloneNode(true); $$('button,.hint,.spray',clone).forEach(n=>n.remove());
+  $$('[hidden]',clone).forEach(n=>n.hidden=false);
+  return clone.innerText.replace(/\n{3,}/g,'\n\n').trim();
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);msg('복사했어요. 원하는 곳에 붙여 넣으세요.')}
+  catch(e){msg('복사가 막혀 있어요. 텍스트를 직접 선택해 복사해 주세요.')}
+}
+$('#copyall').addEventListener('click',()=>{
+  const dt=$$('details').map(d=>[d,d.open]);dt.forEach(([d])=>d.open=true);
+  const parts=panels.map(p=>{const was=p.classList.contains('on');p.classList.add('on');const sh=$$('.pd',p).map(d=>[d,d.hidden]);sh.forEach(([d])=>d.hidden=false);const t='■ '+p.dataset.title+'\n'+p.innerText;sh.forEach(([d,h])=>d.hidden=h);if(!was)p.classList.remove('on');return t});
+  copyText(document.querySelector('h1').innerText+'\n'+document.querySelector('.by').innerText+'\n\n'+parts.join('\n\n').replace(/이 탭 복사/g,'').replace(/\n{3,}/g,'\n\n'));
+  dt.forEach(([d,o])=>d.open=o);
+});
+
+// 편집 모드 (이 브라우저에만 저장)
+const main=$('#main'), editBtn=$('#edit');
+function save(){try{localStorage.setItem(KEY,JSON.stringify({html:main.innerHTML,at:Date.now()}))}catch(e){}}
+editBtn.addEventListener('click',()=>{
+  const on=editBtn.getAttribute('aria-pressed')!=='true';
+  editBtn.setAttribute('aria-pressed',on);editBtn.textContent=on?'편집 마치기':'편집하기';
+  document.body.classList.toggle('editing',on);
+  $$('h2,h3,h4,p,li,td,blockquote,.at,.cond p',main).forEach(n=>n.contentEditable=on?'true':'false');
+  if(!on){save();msg('편집한 내용을 이 브라우저에 저장했어요. 내려받는 한글·PDF 파일은 원본입니다.')}
+  else msg('글자를 눌러 고쳐 보세요. 다 고치면 편집 마치기를 누르세요.');
+});
+main.addEventListener('input',()=>{clearTimeout(save.t);save.t=setTimeout(save,800)});
+$('#reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+// 내려받기 (downloads 기능)
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+async function getFile(path,name,type){
+  try{
+    msg('파일을 준비하고 있어요…');
+    const r=await fetch(path); if(!r.ok) throw new Error(r.status);
+    let blob;
+    if(path.endsWith('.b64.txt')){const t=(await r.text()).trim();const b=atob(t);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);blob=new Blob([u])}
+    else blob=await r.blob();
+    const file=new Blob([blob],{type});
+    if(dl){await dl.save({filename:name,data:file})}
+    else{const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    msg(name+' 저장을 요청했어요.');
+  }catch(e){msg('저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+}
+$('#dl-hwp').addEventListener('click',()=>getFile('opinion.hwpx.b64.txt','교육분야_AI윤리원칙_현장교원의견_김햇살.hwpx','application/hwp+zip'));
+$('#dl-hwp2').addEventListener('click',()=>getFile('opinion.hwpx.b64.txt','교육분야_AI윤리원칙_현장교원의견_김햇살.hwpx','application/hwp+zip'));
+$('#dl-pdf').addEventListener('click',()=>getFile('opinion.pdf','교육분야_AI윤리원칙_현장교원의견_김햇살.pdf','application/pdf'));
+
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+if(matchMedia('print').matches)$$('details').forEach(d=>d.open=true);
+route();
+}
+</script>
+</body></html>
