@@ -9,386 +9,325 @@
 window.QA_GATE = {salt:'3b76f0c5d968b97e3813351e93a64c15', iter:200000, hash:'f79dbae0d366aeb2138a410ade7b39e39367357357f02bc515d3276d885cde86'};
 try{ if(localStorage.getItem('qa_gate') === QA_GATE.hash) document.documentElement.classList.remove('locked'); }catch(e){}
 </script>
-<title>두목쿼카의 코딩 아카이브</title>
-<meta name="description" content="두목쿼카가 만들어 온라인에 올린 게임·수업 도구·연수 앱을 한 서가에 모은 코딩 아카이브.">
-<meta name="theme-color" content="#F2F6FA">
-<meta property="og:title" content="두목쿼카의 코딩 아카이브">
-<meta property="og:description" content="게임·수업 도구·연수 앱, 전부 한 서가에.">
-<meta property="og:image" content="https://gottkf1208.github.io/quoka-archive/assets/og.png">
+<title>두목쿼카의 AI 작업실</title>
+<meta name="description" content="두목쿼카가 만든 수업 도구, 게임, 연수 자료를 찾기 쉽게 정리해 둔 작업실이에요.">
+<meta name="theme-color" content="#F4EDF9">
+<meta property="og:title" content="두목쿼카의 AI 작업실">
+<meta property="og:description" content="수업 도구, 게임, 연수 자료까지 만든 것을 전부 모아 두었어요.">
+<meta property="og:image" content="https://gottkf1208.github.io/quoka-archive/assets/og-workshop.jpg">
 <meta property="og:url" content="https://gottkf1208.github.io/quoka-archive/">
 <meta property="og:type" content="website">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%238FDCE9"/><stop offset="1" stop-color="%233FAECB"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(%23g)"/><text x="32" y="45" font-family="Arial Black,Arial" font-size="34" font-weight="900" fill="%23FFFFFF" text-anchor="middle">Q</text></svg>'>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/400.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/600.min.css">
 <style>
+/* 제목 글꼴: 학교안심 별자리 (한국교육학술정보원) */
+@font-face{font-family:"Byeoljari";font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimByeoljariTTF-B.woff2) format("woff2")}
 :root{
-  --bg:#F2F6FA; --ink:#2E3E52; --muted:#5B6E83; --faint:#9AACBE;
-  --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.82);
-  --edge:rgba(255,255,255,.9); --edge-soft:rgba(210,225,238,.7);
-  --aqua:#46B8D2; --aqua-deep:#17758C; --aqua-soft:#8FDCE9;
-  --navy:#2A3550;
-  --shadow:0 24px 60px -28px rgba(96,132,164,.4);
-  --shadow-soft:0 14px 40px -22px rgba(96,132,164,.35);
+  --wall:#F4EDF9; --paper:#FFFFFF; --ink:#3A2C50; --plum:#6A4C93; --soft:#6F6183; --line:#D6C5E8; --lilac:#E6D9F3;
+  --bulb:#FFD98F; --red:#B3263F;
   --sans:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
-  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+  --round:"Byeoljari","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+  --bar:104px;
   color-scheme:light;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+body{background:var(--wall);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:#CBEDF4}
-:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+::selection{background:var(--bulb)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
 
-/* ── mist background ─────────────────── */
-.mist{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.mist i{position:absolute;border-radius:50%;filter:blur(70px)}
-.mist .m1{width:56vw;height:56vw;right:-14vw;top:-18vw;background:radial-gradient(circle,rgba(143,220,233,.5),rgba(143,220,233,0) 65%);animation:drift 22s ease-in-out infinite alternate}
-.mist .m2{width:44vw;height:44vw;left:-16vw;top:34vh;background:radial-gradient(circle,rgba(196,218,244,.55),rgba(196,218,244,0) 65%);animation:drift 28s ease-in-out infinite alternate-reverse}
-.mist .m3{width:36vw;height:36vw;right:6vw;top:78vh;background:radial-gradient(circle,rgba(170,228,238,.35),rgba(170,228,238,0) 65%);animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(4vw,3vh) scale(1.06)}}
+/* ── 작업실 그림 = 길잡이 ── */
+.room-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#E9DDF3}
+.room-scroll::-webkit-scrollbar{display:none}
+.room{position:relative;width:100%;max-width:1920px;min-width:1120px;margin:0 auto;aspect-ratio:1920/400}
+.room>img{width:100%;height:100%;object-fit:cover;animation:lightson 1.3s ease-out both}
+@keyframes lightson{0%{filter:brightness(.42) saturate(.75)}30%{filter:brightness(.5) saturate(.8)}38%{filter:brightness(.9)}46%{filter:brightness(.6)}100%{filter:none}}
+.sign{position:absolute;left:49.6%;top:15%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:9px 22px 10px;text-align:center;white-space:nowrap}
+.sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:2px;height:28px;background:var(--ink)}
+.sign::before{left:22%}
+.sign::after{right:22%}
+.sign h1{font-family:var(--round);font-weight:700;font-size:clamp(21px,2.1vw,34px);line-height:1.2;letter-spacing:-.01em}
+.spot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border:1.5px solid var(--ink);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;transition:transform .16s ease,background .16s ease}
+.spot span{font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.spot:hover{background:var(--bulb);transform:translate(-50%,-50%) scale(1.07)}
+.spot[aria-pressed="true"]{background:var(--ink);color:#fff}
+.spot[aria-pressed="true"] span{color:var(--lilac)}
 
-/* ── nav ─────────────────────────────── */
-.nav{position:relative;z-index:5;margin-top:18px}
-.nav-bar{display:flex;align-items:center;gap:13px;background:var(--glass-strong);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow-soft);padding:11px 18px}
-.qdot{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;flex:0 0 auto}
-.nav-title{font-weight:800;letter-spacing:.02em;font-size:14.5px}
-.nav-title small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
-.nav-sp{flex:1}
-.range{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;color:#fff;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(70,184,210,.55);white-space:nowrap}
+/* ── 검색 + 분류 (따라다님) ── */
+.bar{position:sticky;top:0;z-index:20;background:var(--wall);border-bottom:2px solid var(--line);padding-top:14px}
+.bar-top{display:flex;align-items:center;gap:12px}
+.search{position:relative;flex:1;max-width:520px;min-width:0}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--plum);pointer-events:none}
+.search input{width:100%;height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:0 44px 0 42px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#7C6E91}
+.search input:focus{box-shadow:0 0 0 3px var(--bulb)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 12px/1 var(--sans);color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:5px 8px;pointer-events:none}
+#clear{position:absolute;right:4px;top:4px;width:36px;height:36px;color:var(--soft)}
+#clear svg{left:10px}
+.search input:focus~kbd,#clear:not([hidden])~kbd{display:none}
+.seg{display:flex;margin-left:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden;flex:0 0 auto}
+.seg button{height:41px;padding:0 13px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--lilac);color:var(--ink)}
+.seg button:focus-visible{outline-offset:-3px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:8px -10px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 10px 10px;font-size:14px;font-weight:600;color:var(--soft);border-bottom:4px solid transparent;white-space:nowrap}
+.tab span{margin-left:4px;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{color:var(--ink);font-weight:800;border-color:var(--plum)}
+.tab:focus-visible{outline-offset:-3px}
 
-/* ── hero ────────────────────────────── */
-.hero{padding:54px 0 26px;position:relative;z-index:1}
-.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.22}
-.hero h1 .aq{background:linear-gradient(120deg,var(--aqua-deep),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{margin-top:12px;max-width:520px;font-size:15.5px;color:var(--muted)}
-.stat-pills{display:flex;gap:9px;flex-wrap:wrap}
-.spill{display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:999px;padding:8px 15px;box-shadow:var(--shadow-soft)}
-.spill i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua))}
-.spill b{font-family:var(--mono);font-size:14px;font-weight:600}
-.spill span{font-size:12px;color:var(--muted)}
+/* ── 목록 ── */
+main{padding:18px 0 40px;min-height:100vh}
+.words{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.words button{font-size:13px;font-weight:600;color:var(--plum);background:var(--lilac);border-radius:7px;padding:5px 10px}
+.words button:hover{background:var(--line)}
+.words button[aria-pressed="true"]{background:var(--plum);color:#fff}
+.result{font-size:14px;color:var(--soft);margin-top:14px}
+.result b{color:var(--ink)}
+.sec{padding-top:30px}
+.sec.flat{padding-top:12px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--lilac) url(assets/room.webp) no-repeat}
+.pic.face{background:url(assets/icon.png) center/cover}
+.sec-h h2{font-family:var(--round);font-weight:700;font-size:21px;line-height:1.2}
+.sec-h h2 span{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--soft);margin-left:6px}
+.sec-h p{font-size:13px;color:var(--soft);margin-top:2px}
 
-/* ── featured frame ──────────────────── */
-.feature{margin-top:30px;position:relative;border-radius:26px;background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1.5px solid var(--edge);box-shadow:var(--shadow);padding:14px}
-.stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/8.2;background:#E6EFF6}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s ease}
-.stage img.on{opacity:1}
-.caption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--edge);border-radius:16px;padding:14px 16px 14px 20px;box-shadow:var(--shadow-soft)}
-.caption .ctxt{flex:1;min-width:0}
-.caption h2{font-size:16.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.caption p{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.caption .open{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -8px rgba(70,184,210,.65);transition:transform .2s ease}
-.caption .open:hover{transform:translateY(-2px) scale(1.04)}
-.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:88px;display:flex;gap:7px;z-index:2}
-.dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);border:1px solid rgba(160,190,210,.5);transition:all .25s ease;padding:0}
-.dots button[aria-current="true"]{width:22px;border-radius:99px;background:#fff;border-color:var(--aqua)}
-@media (max-width:640px){
-  .stage{aspect-ratio:16/11}
-  .caption{left:10px;right:10px;bottom:10px;padding:11px 12px 11px 15px}
-  .dots{bottom:76px}
+.it{position:relative;min-width:0;scroll-margin-top:calc(var(--bar) + 16px)}
+.th{position:relative;aspect-ratio:8/5;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--lilac)}
+.th img{width:100%;height:100%;object-fit:cover}
+.it:hover .th{box-shadow:0 0 0 3px var(--bulb)}
+.it h3{font-weight:700;letter-spacing:-.01em}
+.it h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.it h3 a:focus-visible{outline:none}
+.it:has(h3 a:focus-visible) .th{outline:3px solid var(--plum);outline-offset:2px}
+.ib{z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#7C6E91}
+.ib:hover{color:var(--plum)}
+.star[aria-pressed="true"]{color:#B87200}
+.star[aria-pressed="true"] svg{fill:var(--bulb)}
+.lockmark{position:absolute;left:5px;bottom:5px;width:22px;height:22px;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:6px}
+
+/* 작은 카드 */
+.tiles .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}
+.tiles .tw{position:relative}
+.tiles .ds{display:none}
+.tiles h3{margin-top:7px;font-size:13.5px;line-height:1.36;padding-right:24px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tiles .ib{position:absolute}
+.tiles .star{right:-7px;top:-6px}
+.tiles .info{right:6px;top:6px;width:28px;height:28px;color:var(--ink);background:rgba(255,255,255,.95);border:1.5px solid var(--ink);opacity:0;transition:opacity .12s ease}
+.tiles .info:hover{background:var(--bulb)}
+.it:hover .info,.info:focus-visible{opacity:1}
+@media (hover:none){.tiles .info{opacity:1}}
+
+/* 한 줄 목록 */
+.rows .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0 32px}
+.rows .it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .th{border-radius:7px}
+.rows h3{font-size:14.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows .ds{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows .ib{position:relative;width:34px;height:36px}
+.rows .acts{display:flex;align-items:center}
+.rows .lockmark{left:3px;bottom:3px;width:18px;height:18px;border-radius:5px}
+.rows .lockmark svg{width:11px}
+
+.empty{display:flex;align-items:center;gap:22px;padding:46px 0}
+.empty img{width:112px;height:112px;border-radius:50%;border:2px solid var(--ink)}
+.empty b{display:block;font-family:var(--round);font-size:20px}
+.empty p{color:var(--soft);margin-top:2px}
+.empty .btn{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:11px;border:2px solid var(--ink);background:var(--paper);font-weight:700;font-size:14.5px;white-space:nowrap}
+.btn:hover{background:var(--lilac)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:var(--plum)}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* ── 바닥 ── */
+.foot{border-top:2px solid var(--line);padding:26px 0 34px}
+.foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot h2{font-size:14px;font-weight:800}
+.foot .mk{margin-top:5px;display:flex;gap:4px 20px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
+.foot .mk a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.foot .mk a:hover{color:var(--ink);text-decoration-color:var(--plum)}
+.foot .ops{display:flex;gap:4px;margin-left:-12px}
+.foot .ops button{font-size:13.5px;font-weight:600;color:var(--soft);padding:9px 12px;border-radius:8px}
+.foot .ops button:hover{background:var(--lilac);color:var(--ink)}
+
+/* ── 자세히 보기 ── */
+dialog{margin:auto;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(44,32,66,.55)}
+#sheet{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+#sheet .big{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:2px solid var(--ink);background:var(--lilac)}
+#sheet .in{padding:20px 24px 24px}
+#sheet h2{font-family:var(--round);font-size:22px;line-height:1.3}
+#sheet .mt{font-size:13.5px;color:var(--soft);margin-top:4px}
+#sheet .dd{margin-top:12px;line-height:1.7}
+#sheet .go{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+#sheet .al{margin-top:14px;font-size:13.5px;color:var(--plum);display:flex;gap:4px 16px;flex-wrap:wrap}
+#sheet .al a{text-decoration:underline;text-underline-offset:3px}
+#sheet .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center}
+#sheet .x:hover{background:var(--lilac)}
+#pw{width:min(340px,calc(100vw - 32px))}
+#pw form{padding:24px}
+#pw h2{font-family:var(--round);font-size:20px}
+#pw .fld{margin-top:14px}
+#pw .row{display:flex;gap:8px;margin-top:6px}
+#pw .row .btn{flex:1}
+.fld{width:100%;height:46px;border:2px solid var(--ink);border-radius:11px;background:var(--paper);padding:0 14px;font-size:16px;outline:none}
+.fld:focus{box-shadow:0 0 0 3px var(--bulb)}
+.err{min-height:22px;font-size:13.5px;font-weight:600;color:var(--red);margin-top:6px}
+
+/* ── 관리 모드 ── */
+.adm{z-index:3;display:flex;gap:4px}
+.tiles .adm{position:absolute;left:6px;top:6px}
+.rows .adm{position:relative;margin-right:4px}
+.adm button{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1.5px solid var(--ink);background:var(--paper)}
+.adm button:hover{background:var(--ink);color:#fff}
+.adm .del:hover{background:var(--red)}
+.off .th img,.off .tx{opacity:.42}
+.off .th::after{content:"숨김";position:absolute;right:4px;bottom:4px;font-size:11.5px;font-weight:700;background:var(--ink);color:#fff;border-radius:5px;padding:1px 6px}
+.admin-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 8px 8px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.admin-bar button{background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;font-weight:700}
+.delrow{display:flex;flex-wrap:wrap;gap:8px}
+.delchip{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:5px 5px 5px 12px;font-size:13.5px}
+.delchip button{font-weight:700;color:var(--plum);background:var(--lilac);border-radius:6px;padding:4px 10px}
+.toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,10px);z-index:60;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 작업실 문 (입장코드) ── */
+html.locked,html.locked body{overflow:hidden}
+html.locked body>:not(.gate){display:none!important}
+.gate{position:fixed;inset:0;z-index:100;display:none;background:var(--wall)}
+html.locked .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gate .art{background:#D9B48C url(assets/teacher.webp) 50% 42%/cover;border-right:2px solid var(--ink)}
+.gate form{align-self:center;justify-self:center;width:min(380px,calc(100% - 56px))}
+.gate h1{font-family:var(--round);font-size:clamp(28px,3.4vw,44px);line-height:1.24;letter-spacing:-.01em}
+.gate p{color:var(--soft);margin:10px 0 22px;font-size:16px}
+.gate .fld{height:54px;font-size:20px;letter-spacing:.16em;-webkit-text-security:disc}
+.gate .fld:placeholder-shown{letter-spacing:0;font-size:16px;-webkit-text-security:none}
+.gate .btn{width:100%;height:54px;font-size:16px;margin-top:4px}
+.shake{animation:shake .34s ease}
+@keyframes shake{25%,65%{transform:translateX(-6px)}45%,85%{transform:translateX(6px)}}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .room{min-width:960px}
+  .sign h1{font-size:21px}
+  .bar{padding-top:10px}
+  .bar-top{gap:8px}
+  .search kbd,.seg .lb{display:none}
+  .tabs{margin:6px -16px 0;padding:0 6px}
+  .words{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .words::-webkit-scrollbar{display:none}
+  .words button{flex:0 0 auto;padding:7px 11px}
+  .tiles .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+  .tiles h3{font-size:12.5px;padding-right:18px;-webkit-line-clamp:3}
+  .rows .grid{grid-template-columns:minmax(0,1fr)}
+  .sec{padding-top:24px}
+  .empty{flex-direction:column;align-items:flex-start}
+  html.locked .gate{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .gate .art{border-right:0;border-bottom:2px solid var(--ink);background-position:50% 36%}
+  .gate form{padding:24px 0 28px}
+  .gate p{margin:6px 0 16px}
 }
-
-/* ── scroller ────────────────────────── */
-.rail-zone{margin-top:34px;position:relative;z-index:1}
-.rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.rail-head h2{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.rail-head .hint{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
-.rail-out{position:relative}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rcard{flex:0 0 200px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:16px;padding:9px;box-shadow:var(--shadow-soft);transition:transform .22s ease,box-shadow .22s ease}
-.rcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.rcard img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:12px}
-.rcard .rt{margin-top:9px;padding:0 4px 3px;display:flex;align-items:center;gap:8px}
-.rcard .rt div{flex:1;min-width:0}
-.rcard h3{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcard p{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em;margin-top:1px}
-.rcard .rt i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));flex:0 0 auto}
-.arrow{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:44px;height:44px;border-radius:50%;background:var(--glass-strong);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);box-shadow:var(--shadow-soft);display:grid;place-items:center;color:var(--muted);transition:all .2s ease}
-.arrow:hover{color:var(--aqua-deep);transform:translateY(-60%) scale(1.06)}
-.arrow.prev{left:-14px}.arrow.next{right:-14px}
-@media (max-width:760px){.arrow{display:none}}
-
-/* ── toolbar ─────────────────────────── */
-.toolbar{position:sticky;top:12px;z-index:10;margin-top:20px}
-.tool-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass-strong);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow-soft);padding:10px 12px}
-.chip{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid transparent;color:var(--muted);transition:all .18s ease;white-space:nowrap}
-.chip:hover{color:var(--ink);background:rgba(255,255,255,.8)}
-.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));color:#fff;box-shadow:0 8px 18px -8px rgba(70,184,210,.6)}
-.chip .n{font-family:var(--mono);font-size:10.5px;font-weight:600;margin-left:4px;color:var(--muted)}
-.chip[aria-pressed="true"] .n{color:rgba(255,255,255,.85)}
-.tool-sp{flex:1}
-.search{display:flex;align-items:center;gap:7px;border:1px solid var(--edge-soft);background:rgba(255,255,255,.75);border-radius:999px;padding:7px 14px;min-width:170px}
-.search svg{flex:0 0 auto;opacity:.4}
-.search input{border:0;background:none;outline:none;font:inherit;font-size:13px;width:120px;color:var(--ink)}
-.search input::placeholder{color:var(--faint)}
-
-/* ── grid ────────────────────────────── */
-.shelf{padding:30px 0 10px;position:relative;z-index:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{position:relative;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--edge);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-soft);transition:transform .22s ease,box-shadow .22s ease;padding:10px 10px 0;scroll-margin-top:84px}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.card.enter{opacity:0;animation:rise .55s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.thumb{position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:12px;background:#E6EFF6}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.cbody{padding:13px 8px 14px;display:flex;flex-direction:column;flex:1}
-.cmeta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cat{font-size:10.5px;font-weight:800;letter-spacing:.07em;padding:4px 10px;border-radius:999px}
-.idx{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
-.card h3{margin-top:9px;font-size:16px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
-.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.card p{margin-top:5px;font-size:12.8px;color:var(--muted);line-height:1.58;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cfoot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.host{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.02em}
-.host i{width:6px;height:6px;border-radius:99px;flex:0 0 auto}
-.go{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));color:#fff;box-shadow:0 8px 18px -8px rgba(70,184,210,.55);transition:transform .2s ease}
-.card:hover .go{transform:translateY(-2px)}
-.alt{position:relative;z-index:2;margin-top:8px;padding-top:8px;border-top:1px dashed var(--edge-soft);font-size:11px;color:var(--faint)}
-.alt a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
-.alt a:hover{color:var(--aqua-deep)}
-.here{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--aqua-deep);background:#DDF2F7;padding:4px 10px;border-radius:999px}
-.empty{padding:70px 0;text-align:center;color:var(--muted)}
-.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
-
-/* ── notes ───────────────────────────── */
-.notes{padding:40px 0 8px;position:relative;z-index:1}
-.sect{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.sect h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.sect .sub{font-size:12.5px;color:var(--muted)}
-.notegrid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.note{display:flex;align-items:center;gap:14px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-soft);transition:transform .2s ease,box-shadow .2s ease}
-.note:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.note .nicon{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#DDF2F7,#BFE6F0);color:var(--aqua-deep);display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:600}
-.note h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
-.note p{font-size:11.5px;color:var(--muted);margin-top:2px}
-.note .lock{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:9.5px;color:var(--muted);border:1px solid var(--edge-soft);background:rgba(255,255,255,.6);padding:4px 9px;border-radius:999px;white-space:nowrap}
-
-/* ── footer ──────────────────────────── */
-footer.site{margin:56px 0 34px;position:relative;z-index:1}
-.foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow-soft);padding:18px 22px}
-.foot-l{display:flex;align-items:center;gap:12px}
-.foot-l .qdot{width:28px;height:28px;font-size:12px}
-.foot-l span{font-size:12.5px;color:var(--muted)}
-.foot-r{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .mist i{animation:none}
-  .card.enter{animation:none!important;opacity:1!important}
-  .stage img{transition:none}
+  .room>img,.shake{animation:none}
+  .spot,.toast,.tiles .info{transition:none}
 }
-@media (max-width:640px){
-  .hero{padding:40px 0 20px}
-  .search{flex:1}
-  .search input{width:100%}
-  .range{display:none}
-}
-
-/* ── admin ─────────────────────────── */
-.adminlink{font-family:var(--mono);font-size:10px;color:var(--faint);border:1px solid var(--edge-soft);background:rgba(255,255,255,.5);padding:4px 12px;border-radius:999px;transition:all .2s ease}
-.adminlink:hover{color:var(--aqua-deep);border-color:var(--aqua)}
-.adm{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:6px}
-.ab{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--edge);display:grid;place-items:center;color:var(--ink);box-shadow:var(--shadow-soft);transition:all .18s ease}
-.ab:hover{background:#2E3E52;color:#fff}
-.ab-del:hover{background:#C43D3D}
-.hbadge{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;background:rgba(46,62,82,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px}
-.card.is-hidden .thumb img{opacity:.4;filter:grayscale(.5)}
-.card.is-hidden .cbody{opacity:.55}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(46,62,82,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
-.modal[hidden]{display:none}
-.mcard{width:min(340px,92vw);background:var(--glass-strong);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);padding:24px 22px;text-align:center}
-.mcard h3{font-size:17px;font-weight:800}
-.mcard p{font-size:12.5px;color:var(--muted);margin-top:4px}
-.mcard input{margin-top:16px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--edge-soft);background:rgba(255,255,255,.85);font:inherit;font-size:14px;text-align:center;outline:none}
-.mcard input:focus{border-color:var(--aqua)}
-.mErr{min-height:18px;font-size:11.5px;color:#C43D3D;margin-top:6px}
-.mrow{display:flex;gap:8px;margin-top:8px}
-.mbtn{flex:1;padding:10px 0;border-radius:12px;font-weight:700;font-size:13px;border:1px solid var(--edge-soft);background:rgba(255,255,255,.7);color:var(--muted)}
-.mbtn.primary{background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));color:#fff;border:0;box-shadow:0 8px 18px -8px rgba(70,184,210,.6)}
-.admin-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;background:var(--glass-strong);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--edge);border-radius:999px;box-shadow:var(--shadow);padding:9px 10px 9px 16px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;max-width:94vw}
-.ad-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--aqua-soft),var(--aqua));animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.admin-bar[hidden]{display:none}
-.admin-bar button{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#fff;background:#2E3E52;border-radius:999px;padding:6px 13px}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);z-index:60;background:rgba(46,62,82,.92);color:#fff;font-size:12.5px;font-weight:600;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s ease;white-space:nowrap;max-width:92vw}
-.toast.on{opacity:1;transform:translateX(-50%)}
-#delzone .delrow{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.delchip{display:inline-flex;align-items:center;gap:9px;background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:7px 8px 7px 15px;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-soft)}
-.delchip button{font-size:11px;font-weight:700;color:var(--aqua-deep);background:#DDF2F7;border-radius:999px;padding:5px 11px}
-.delchip button:hover{background:var(--aqua);color:#fff}
-@media (prefers-reduced-motion:reduce){.ad-dot{animation:none}}
-
-/* ── 입장코드 게이트 ───────────────── */
-html.locked,html.locked body{overflow:hidden}
-html.locked body>:not(.gate):not(.mist){display:none!important}
-.gate{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px}
-html.locked .gate{display:grid}
-.gcard{padding:30px 24px 22px}
-.gcard .qdot{width:46px;height:46px;font-size:20px;margin:0 auto 14px}
-.gcard .gk{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-top:5px}
-.gcard input{font-family:var(--mono);font-size:18px;letter-spacing:.3em;-webkit-text-security:disc}
-.gcard input::placeholder{font-family:var(--sans);font-size:14px;letter-spacing:0;-webkit-text-security:none}
-.gcard .mbtn[disabled]{opacity:.6;cursor:default}
-.gcard.shake{animation:gshake .36s ease}
-@keyframes gshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-@media (prefers-reduced-motion:reduce){.gcard.shake{animation:none}}
 </style>
 </head>
 <body id="top">
-<div class="mist" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
 
 <div class="gate" id="gate">
-  <form class="mcard gcard" id="gateForm" autocomplete="off">
-    <span class="qdot" aria-hidden="true">Q</span>
-    <h3>두목쿼카의 코딩 아카이브</h3>
-    <span class="gk">Entry Code</span>
-    <p>입장코드를 넣으면 서가가 열려요</p>
-    <input type="text" id="gateInput" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="입장코드" aria-label="입장코드">
-    <div class="mErr" id="gateErr" role="alert"></div>
-    <div class="mrow"><button type="submit" class="mbtn primary" id="gateBtn">들어가기</button></div>
+  <div class="art" role="img" aria-label="교실에서 하얀 친구를 안고 웃는 두목쿼카"></div>
+  <form id="gateForm" autocomplete="off">
+    <h1>두목쿼카의<br>AI 작업실</h1>
+    <p>입장코드를 넣으면 작업실 문이 열려요.</p>
+    <input class="fld" type="text" id="gateInput" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="입장코드" aria-label="입장코드">
+    <div class="err" id="gateErr" role="alert"></div>
+    <button type="submit" class="btn main" id="gateBtn">들어가기</button>
+    <noscript><p>자바스크립트를 켜야 들어올 수 있어요.</p></noscript>
   </form>
-  <noscript><p style="position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:12.5px;color:#5B6E83">자바스크립트를 켜야 들어올 수 있어요.</p></noscript>
 </div>
 
-<div class="wrap nav">
-  <div class="nav-bar">
-    <span class="qdot">Q</span>
-    <div class="nav-title">두목쿼카의 코딩 아카이브<small>Dumok Quoka · Coding Archive</small></div>
-    <span class="nav-sp"></span>
-    <span class="range">2026.03 — 2026.11 · <span id="navCount">81</span> WORKS</span>
+<header class="room-scroll" id="roomScroll">
+  <div class="room" id="room">
+    <img src="assets/room.webp" width="1920" height="400" alt="칠판, 책장, 노트북, 3D프린터, 소파가 있는 보랏빛 작업실" fetchpriority="high">
+    <div class="sign"><h1>두목쿼카의 AI 작업실</h1></div>
   </div>
-</div>
+</header>
 
-<section class="hero">
+<nav class="bar" id="bar" aria-label="작품 찾기">
   <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <h1>두목쿼카가 만든 것들,<br>전부 <span class="aq">한 서가에.</span></h1>
-        <p class="lead">2026년 봄부터 여름까지 만들어서 온라인에 올린 게임·수업 도구·연수 앱을 전부 모았어요. 카드를 누르면 바로 열려요.</p>
+    <div class="bar-top">
+      <div class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+        <input id="q" type="search" placeholder="이름이나 초성으로 찾기" aria-label="이름이나 초성으로 찾기" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <button type="button" id="clear" aria-label="검색어 지우기" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <kbd aria-hidden="true">/</kbd>
       </div>
-      <div class="stat-pills">
-        <span class="spill"><i></i><b id="statWorks">24</b><span>작품</span></span>
-        <span class="spill"><i></i><b>5</b><span>갈래</span></span>
-        <span class="spill"><i></i><b>9</b><span>개월</span></span>
-      </div>
-    </div>
-
-    <div class="feature" aria-roledescription="carousel" aria-label="대표 작품">
-      <div class="stage" id="stage"></div>
-      <div class="dots" id="dots" role="tablist" aria-label="대표 작품 선택"></div>
-      <div class="caption">
-        <div class="ctxt">
-          <h2 id="cap-t"></h2>
-          <p id="cap-d"></p>
-        </div>
-        <a class="open" id="cap-a" target="_blank" rel="noopener" aria-label="대표 작품 열기">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+      <div class="seg" role="group" aria-label="보기 방식">
+        <button type="button" data-view="tiles" aria-label="작은 카드로 보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lb">작은 카드</span></button>
+        <button type="button" data-view="rows" aria-label="한 줄 목록으로 보기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lb">한 줄 목록</span></button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="rail-zone">
-  <div class="wrap">
-    <div class="rail-head">
-      <h2>전체 작품 훑어보기</h2>
-      <span class="hint">SCROLL →</span>
-    </div>
-    <div class="rail-out">
-      <button class="arrow prev" id="railPrev" aria-label="이전 작품들">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m14 6-6 6 6 6"/></svg>
-      </button>
-      <div class="rail" id="rail"></div>
-      <button class="arrow next" id="railNext" aria-label="다음 작품들">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m10 6 6 6-6 6"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<nav class="toolbar" aria-label="작품 필터">
-  <div class="wrap">
-    <div class="tool-in" id="chips">
-      <span class="tool-sp"></span>
-      <label class="search">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
-        <input id="q" type="search" placeholder="작품 검색" aria-label="작품 검색">
-      </label>
-    </div>
+    <div class="tabs" id="tabs"></div>
   </div>
 </nav>
 
-<main class="shelf">
+<main>
   <div class="wrap">
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden><b>찾는 작품이 없어요</b>다른 키워드로 다시 찾아보세요.<br><button class="chip" id="resetAll" style="margin-top:14px;border:1px solid var(--edge-soft);background:rgba(255,255,255,.8)">전체 작품 다시 보기</button></div>
+    <div class="words" id="words" role="group" aria-label="자주 찾는 주제"></div>
+    <p class="result" id="result" role="status" hidden></p>
+    <div id="list"></div>
+    <div class="empty" id="empty" hidden>
+      <img src="assets/icon.png" alt="" width="112" height="112" loading="lazy">
+      <div><b>그 이름으로는 찾지 못했어요</b><p>단어를 줄이거나 초성만 넣어 보세요.</p><button type="button" class="btn" id="resetAll">전체 보기</button></div>
+    </div>
     <div id="delzone" hidden></div>
   </div>
 </main>
 
-<section class="notes">
+<footer class="foot">
   <div class="wrap">
-    <div class="sect">
-      <h2>메이킹 노트</h2>
-      <span class="sub">클로드로 작업한 제작 노트 · 비공개 링크라 만든 사람 계정으로만 열려요</span>
+    <div>
+      <h2>제작 노트 (만든 사람 계정으로만 열려요)</h2>
+      <div class="mk">
+        <a href="https://claude.ai/code/artifact/0313b135-3544-40e2-85d3-41cb506b14c6" target="_blank" rel="noopener">쿼카 오피스 시뮬레이터 만드는 법</a>
+        <a href="https://claude.ai/code/artifact/0300b076-8bfb-4f85-ab38-0e0bb248f2aa" target="_blank" rel="noopener">SEE 피드백 아이콘 프롬프트</a>
+      </div>
     </div>
-    <div class="notegrid">
-      <a class="note" href="https://claude.ai/code/artifact/0313b135-3544-40e2-85d3-41cb506b14c6" target="_blank" rel="noopener">
-        <span class="nicon">N·1</span>
-        <span><h3>쿼카 오피스 시뮬레이터 — 만드는 법</h3><p>클로드 코드 활동을 쿼카 사무실로 보여주는 데스크톱 앱 제작기</p></span>
-        <span class="lock">비공개 · claude.ai</span>
-      </a>
-      <a class="note" href="https://claude.ai/code/artifact/0300b076-8bfb-4f85-ab38-0e0bb248f2aa" target="_blank" rel="noopener">
-        <span class="nicon">N·2</span>
-        <span><h3>SEE 피드백 아이콘 프롬프트</h3><p>피드백 앱의 쿼카 스탬프 8종을 만든 이미지 프롬프트 모음</p></span>
-        <span class="lock">비공개 · claude.ai</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer class="site">
-  <div class="wrap foot-in">
-    <div class="foot-l">
-      <span class="qdot">Q</span>
-      <span>만든 사람 — 두목쿼카 · 2026</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <span class="foot-r">gottkf1208.github.io · higgsfield.app · claude.ai</span>
-      <button class="adminlink" id="lockBtn" aria-label="이 기기에서 다시 잠그기">잠금</button>
-      <button class="adminlink" id="adminBtn" aria-label="관리 모드">관리</button>
+    <div class="ops">
+      <button type="button" id="lockBtn">작업실 잠그기</button>
+      <button type="button" id="adminBtn">관리</button>
     </div>
   </div>
 </footer>
 
-<div class="modal" id="adminModal" hidden>
-  <form class="mcard" id="pwForm">
-    <h3>관리 모드</h3>
-    <p>관리자 비밀번호를 입력하세요</p>
-    <input type="password" id="pwInput" autocomplete="current-password" placeholder="비밀번호" aria-label="관리자 비밀번호">
-    <div class="mErr" id="pwErr"></div>
-    <div class="mrow">
-      <button type="button" class="mbtn" id="pwCancel">닫기</button>
-      <button type="submit" class="mbtn primary">들어가기</button>
-    </div>
+<dialog id="sheet" aria-labelledby="sheetT"></dialog>
+<dialog id="pw" aria-labelledby="pwT">
+  <form id="pwForm">
+    <h2 id="pwT">관리 모드</h2>
+    <input class="fld" type="password" id="pwInput" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호">
+    <div class="err" id="pwErr" role="alert"></div>
+    <div class="row"><button type="button" class="btn" id="pwCancel">닫기</button><button type="submit" class="btn main">들어가기</button></div>
   </form>
-</div>
-<div class="admin-bar" id="adminBar" hidden>
-  <span class="ad-dot"></span>관리 모드 · 눈 = 숨김 · 휴지통 = 삭제
-  <button id="adminExit" type="button">나가기</button>
-</div>
+</dialog>
+<div class="admin-bar" id="adminBar" hidden>관리 모드예요 <button id="adminExit" type="button">나가기</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ── 입장코드 게이트 ── 통과하면 이 기기에 기억해 두고, 바닥의 "잠금"을 누르면 다시 잠근다 */
+/* ── 입장코드 게이트 ── 통과하면 이 기기에 기억해 두고, 바닥의 "작업실 잠그기"를 누르면 다시 잠근다 */
 (function(){
   const G = window.QA_GATE, root = document.documentElement;
   const form = document.getElementById('gateForm'), inp = document.getElementById('gateInput');
@@ -404,376 +343,439 @@ html.locked .gate{display:grid}
     e.preventDefault();
     const code = inp.value.trim();
     if(!code || btn.disabled) return;
-    err.textContent = ''; btn.disabled = true; btn.textContent = '확인 중…';
+    err.textContent = ''; btn.disabled = true; btn.textContent = '확인하는 중';
     let ok = false, broken = false;
     try{ ok = (await derive(code)) === G.hash; }catch(e2){ broken = true; }
     btn.disabled = false; btn.textContent = '들어가기';
     if(ok){
       try{ localStorage.setItem('qa_gate', G.hash); }catch(e3){}
-      inp.value = ''; root.classList.remove('locked'); window.scrollTo(0,0);
+      inp.value = ''; root.classList.remove('locked'); window.scrollTo(0,0); centerRoom();
       return;
     }
-    err.textContent = broken ? '이 브라우저에서는 코드를 확인할 수 없어요' : '입장코드가 맞지 않아요';
+    err.textContent = broken ? '이 브라우저에서는 코드를 확인할 수 없어요.' : '입장코드가 달라요. 다시 확인해 주세요.';
     form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
     inp.select();
   });
   document.getElementById('lockBtn').addEventListener('click', ()=>{
     try{ localStorage.removeItem('qa_gate'); }catch(e){}
-    if(typeof logout === 'function') logout();   /* 관리 모드도 같이 끝낸다 */
+    logout();   /* 관리 모드도 같이 끝낸다 */
     root.classList.add('locked'); err.textContent = ''; inp.value = ''; window.scrollTo(0,0); focusInput();
   });
   if(root.classList.contains('locked')) focusInput();
 })();
-</script>
 
-<script>
+/* 분류 — d: 설명, at: 작업실 그림 위 이름표 자리(가로%, 세로%), pic: 제목 옆 동그라미에 보일 그림 부분(원본 1920×400 기준 x, y, 한 변) */
 const CATS = {
-  '게임':        ['#D6F1F5','#0E7C8C'],
-  '수업도구':     ['#DCF3E8','#177A55'],
-  '연수·행사':    ['#E4E7FB','#4A54B8'],
-  '생성기·프롬프트':['#DCEDFA','#1E6FA8'],
-  '연구회·브랜드': ['#E5EBF2','#33445C'],
-  '일상·재미':    ['#F8E3D8','#A34A28'],
+  '교실 도구':   {d:'수업 중에 바로 띄워 쓰는 것',           at:[31.5,91], pic:[485,285,110]},
+  '주제 수업':   {d:'단원이나 주제 하나를 통째로 담은 수업',  at:[8.2,86],  pic:[120,243,90]},
+  '게임':       {d:'놀면서 배우는 웹게임',                  at:[69.3,55], pic:[1276,130,90]},
+  '제작 도구':   {d:'글, 그림, 영상을 만들 때 쓰는 것',      at:[56.6,84], pic:[1000,155,165]},
+  '업무·연구':   {d:'평가, 개인정보, 연구대회, 통계',        at:[39.5,66], pic:[670,200,170]},
+  '연수·강의':   {d:'연수 안내, 강의안, 발표 자료',          at:[4.3,38],  pic:[10,65,190]},
+  '협업·자문':   {d:'출판사, 기관과 함께 보는 곳',           at:[76,92],   pic:[1362,250,180]},
+  '쿼카연구회':  {d:'모집, 모임, 회의, 일정',                at:[71.2,11], pic:[1290,60,120]},
+  '행사':       {d:'해커톤, 협약식, 전국 모임',             at:[89,30],   pic:[1610,60,190]},
+  '브랜드 자료실':{d:'로고와 캐릭터를 내려받는 곳',          at:[27.3,21], pic:[485,95,95]},
+  '내 공간':     {d:'집, 기록, 취미',                       at:[93.2,90], pic:[1705,245,125]},
 };
-const HOSTDOT = {'higgsfield.app':'#46B8D2','higgsfield.gg':'#46B8D2','github.io':'#2A3550','pages.dev':'#E8843C','netlify.app':'#1FA598','workers.dev':'#C8622E'};
+/* 예전 분류 이름으로 올라온 항목도 알아서 새 칸으로 보낸다 */
+const OLD = {'수업도구':'교실 도구','연수·행사':'연수·강의','생성기·프롬프트':'제작 도구','연구회·브랜드':'쿼카연구회','일상·재미':'내 공간'};
+const WORDS = ['크리스마스','비바샘','모지','영상','체육','통일','사회정서','AI 윤리','연구대회'];
 const API = 'https://quoka-archive-api.higgsfield.app';
 
 /* 숨김/삭제 상태 — 서버(D1)가 진실, localStorage는 첫 화면 깜빡임 방지용 캐시 */
-let srv = {hidden:[], deleted:[]};
+const store = {
+  get(k, f){ try{ return JSON.parse(localStorage.getItem(k)) ?? f; }catch(e){ return f; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const okState = s => s && Array.isArray(s.hidden) && Array.isArray(s.deleted);
+let srv = store.get('qa_state', null);
+if(!okState(srv)) srv = {hidden:[], deleted:[]};
 let admin = false, adminPw = '';
-try{ const c = JSON.parse(localStorage.getItem('qa_state')||'null'); if(c && Array.isArray(c.hidden) && Array.isArray(c.deleted)) srv = c; }catch(e){}
 const isHidden = s => srv.hidden.includes(s);
 const isDeleted = s => srv.deleted.includes(s);
-const visibleWorks = () => WORKS.filter(w=>!isHidden(w.slug)&&!isDeleted(w.slug));
-const gridWorks = () => admin ? WORKS.filter(w=>!isDeleted(w.slug)) : visibleWorks();
+const shown = () => WORKS.filter(w=>!isDeleted(w.slug) && (admin || !isHidden(w.slug)));
 
-/* no = 제작 순서(오래된 것부터). 기본 정렬은 최신순. feat = 대표 캐러셀. */
+/* 한 줄에 작품 하나. 새 작품은 맨 위에 추가한다.
+   no 제작 순서(큰 수가 최신) · slug 썸네일 파일 이름 · t 제목 · d 설명 · c 분류(CATS의 이름) · date · host · url
+   선택: a 예전 이름(검색용) · k 주제어(WORDS) · lock 코드나 로그인이 필요한 곳 · alt [[이름, 주소]] */
 const WORKS = [
- {no:24,slug:'quoka-archive',t:'두목쿼카의 코딩 아카이브',d:'지금 보고 있는 이 사이트 — 여섯 달의 코딩 작업을 한 서가에 모은 아카이브예요.',c:'연구회·브랜드',date:'2026.07',host:'github.io',url:'',self:true},
- {no:107,slug:'vivafeedback',t:'비바토피아 시안 협업실',d:'2027 대한민국교육박람회 비바샘 AI 홍보영상 시안을 비상교육 CP님들과 함께 보고 다듬는 협업 공간이에요. 입장 코드로 들어와 7편 실감형 과학관과 8편 VR 역사 답사를 보고, 구간마다 살리기·절반·빼기를 눌러 30초 편집점을 제안하고, 영상 시간과 함께 의견을 남겨요. 세계관·캐릭터 시트·스토리보드로 이어지는 제작 과정도 한눈에 볼 수 있고, 곳곳에서 몽가가 반겨 줘요.',c:'연수·행사',date:'2026.12',host:'dumokquoka.com',url:'https://vivafeedback.dumokquoka.com/'},
- {no:106,slug:'designmd',t:'Design MD · 사이트를 디자인 문서로',d:'마음에 드는 홈페이지 주소를 넣으면 색상·글꼴·배치·버튼을 뽑아 AI가 읽을 수 있는 DESIGN.md로 정리해 주는 도구예요. 사이트를 세 곳까지 분석해 “색은 여기, 글꼴은 저기”처럼 항목별로 골라 섞을 수 있고, 오른쪽 미리보기에서 문서가 바로 바뀌어요. 다 고르면 DESIGN.md로 저장하거나 AI 요청문을 복사해 Claude·ChatGPT에 그대로 건네요. 주소가 없어도 쌤동네 예시로 먼저 연습해 볼 수 있어요.',c:'생성기·프롬프트',date:'2026.12',host:'dumokquoka.com',url:'https://designmd.dumokquoka.com/'},
- {no:105,slug:'outbloom-deck',t:'쿼카 OUTBLOOM 연회 · 진행 웹 PPT',d:'12월 12일 쿼카연구회 닫는모임 ‘OUTBLOOM 연회’를 큰 화면에서 진행하는 웹 PPT예요. 쿼카 모션랩의 ‘정식 초대장’ 슬라이드를 귀족증과 같은 밤하늘·버건디·옅은 금색으로 맞추고, 타이머·낱말 구름·카드 딜링·스포트라이트 뽑기 모션을 섞어 식순, 국정 보고, 이혼 선언식, 귀족 회의, 새해 칙서를 → 키 하나로 넘겨요. 선생님들이 QR로 입궁 등록(/join)을 하면 휴대폰에 귀족증이 나오고, 같은 귀족증이 발표 화면에 여덟 장씩 좌라락 깔려요. 부회장·간사·분과장은 편집 코드로 들어와 자기 보고 장을 직접 고칠 수 있고, 설문 응답과 2027 운영진 장은 코드를 넣은 발표 화면에서만 열려요.',c:'연수·행사',date:'2026.12',host:'dumokquoka.com',url:'https://closing.dumokquoka.com/'},
- {no:104,slug:'booklove',t:'바로 쓰는 AI 초등편 · 출간 기획 키트',d:'『바쁜 교사를 위한 바로 쓰는 AI』 초등편을 출판사와 함께 읽으려고 만든 기획·마케팅 키트예요. 1권 표지 구조를 이은 흑백 표지 시안(그림은 나노바나나 3), 1권과 같은 4부 29섹션 뼈대로 짠 목차 5개 안과 바로 고칠 수 있는 목차 편집기, 수록 도구 33개, 집필 양식, 마케팅 기획, 강의에서 건져 올린 저자 인사이트를 탭으로 나눴어요. 브루 AI 영상과 EBS AI이솦을 특히 크게 다뤘어요.',c:'연구회·브랜드',date:'2026.12',host:'dumokquoka.com',url:'https://booklove.dumokquoka.com/'},
- {no:103,slug:'yeonjang-2027',t:'모여라, 전국 연구회장! · 연장협 첫 제안',d:'전국 교사연구회 회장 30명이 비상교육 사옥에 모여 친목을 다지고, “AI 시대 서·논술형 평가, 비상이 만든다면?”을 여섯 테이블이 나눠 푸는 연장협(전국교사연구회장협의회) 첫 행사 기획안이에요. 2026년 서·논술형 평가 흐름과 현장의 걱정을 출처와 함께 모으고, 분 단위 진행표, 평가 한 바퀴를 나눈 6트랙 카드·서비스 캔버스 9칸·심사 100점, 참가자·운영진 가이드북(D-49~D+30, MC 멘트, 체크리스트), 비상 협업안 A·B·C와 청렴 체크를 탭으로 나눴어요. 비바샘 화면의 색과 모양을 빌려 짰고, 08 탭에는 말풍선·스패너·너트를 코드로 그린 연장협 로고와 영문 이름 SPAN을 담았어요.',c:'연수·행사',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/yeonjang-2027/'},
- {no:102,slug:'quoka-newsroom',t:'우리 반 뉴스룸',d:'태블릿으로 대본을 쓰고, 프롬프터를 보며 찍고, 앵커 데스크·속보 자막·팩트체크 같은 뉴스 효과를 얹어 우리 반 뉴스를 만드는 학생용 영상 편집 앱이에요. 모션랩 OVERLAY 효과 100가지 엔진을 그대로 품어 사람만 오려 앞뒤로 효과를 얹고, 꼭지를 한 편으로 이어 저장해요. 앱처럼 설치되고 한 번 열면 와이파이가 약해도 돌아가요. 학급 코드로 우리 반 갤러리에 올리면, 선생님 페이지에서 1~6학년 국어 매체 단원·차시 매칭표를 보고 루브릭으로 평가해 교과평어 초안까지 만들어요.',c:'수업도구',date:'2026.12',host:'dumokquoka.com',url:'https://newsroom.dumokquoka.com/',feat:true},
- {no:101,slug:'quoka-closing-2026',t:'쿼카연구회 닫는모임 기획 대시보드',d:'“이혼은 승인한다. 단, 재혼 상대는 쿼카 황후로 한다.” 12월 12일 쿼카연구회 송년회를 『재혼황후』 패러디로 짠 기획 대시보드예요. 전원이 다이소 1,000원 왕관을 쓰고 역할을 뽑아, 올해와 이혼하는 통보식부터 재혼 승인식·쿼카 어워즈까지 황궁의 밤 5막으로 이어 가요. 3단계 드레스코드, 왕관·선물 쇼핑 카드, 16명 기준 예산 계산기, D-5 준비 체크리스트, 단톡방 공지 복사 버튼까지 한 장에 담았어요.',c:'연구회·브랜드',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-closing-2026/'},
- {no:100,slug:'viva',t:'질문이 출발역, 약속이 종착역 · 비바샘 본선 발표',d:'2026 비바샘 현장수업연구대회 본선 10분 발표를 움직이는 웹 슬라이드 50장으로 담았어요. 2022년 부산역 영상으로 문을 열고, 학교 통일교육 실태조사 숫자로 문제의식을 세운 뒤 연구 질문으로 이어 가요. 6학년 「통일열차」 다섯 정거장은 칠판 간지와 실제 웹앱 화면으로, 4학년 「DMZ 평화로봇 연구소」, 샘보드+·샘퀴즈 확산 성과, AI 시대 구술평가 루브릭까지 → 키 하나로 넘겨 봐요.',c:'연수·행사',date:'2026.12',host:'dumokquoka.com',url:'https://viva.dumokquoka.com/'},
- {no:99,slug:'ssemclass',t:'쌤클래스 교사 자문실',d:'아이스크림미디어 쌤클래스 교사 자문단과 함께 쓰는 자문실. 종덕초 김햇살의 눈으로 일곱 영역 38문항에 답한 자문 응답, 쿼카연구회 설문을 자문 문항과 이어 응답이 늘 때마다 숫자가 다시 계산되는 대시보드, 국내외 경쟁사 분석과 90일 실행안, 영역별 논의·의견 게시판·개발 캘린더를 탭으로 담았어요. 직원은 입장 코드로 들어오고, 운영실에서 자문 응답 편집과 설문 동기화, 입장 코드를 관리해요.',c:'연수·행사',date:'2026.12',host:'dumokquoka.com',url:'https://ssemclass.dumokquoka.com/'},
- {no:98,slug:'mojibadminton',t:'모지 배드민턴, 넘겨라 셔틀콕!',d:'미래엔 모지모지 친구 다섯이 모두 출전하는 3D 배드민턴 체육 웹게임 — 서브·스트로크 연습, 배드민턴 규칙 미션 여덟, 빈 곳으로 보내고 내 구역을 지키는 작전 훈련, 2대2 모지 컵과 심판 되어 보기까지. 화면을 톡 누르면 치는 조작이라 태블릿에서도 쉽고, 수업 뒤에는 자유 코트 경기로, 4학년은 라켓 미니게임 셋으로 즐겨요.',c:'게임',date:'2026.12',host:'pages.dev',url:'https://mojibadminton.pages.dev',feat:true},
- {no:97,slug:'mojiroom',t:'모지 협업실',d:'미래엔과 모지 티볼·수영·배드민턴 세 게임을 함께 다듬는 협업 공간. 입장 코드로 들어와 처음 한 번만 이름과 연락처를 적으면, 게임별 개요·자료실·피드백·일정 탭에서 수업 PPT·활동지·캐릭터 시트를 바로 넘겨 보고 내려받고, 수정 의견을 남겨 반영 상태까지 함께 확인해요. 운영실에서는 자료 올리기, 답글과 상태 바꾸기, 주소록, 입장 코드를 한 화면에서 관리해요. 길게 내리는 스크롤 없이 한 화면에 담았고, 쿼카·봉봉 스티커가 곳곳에 숨어 있어요.',c:'게임',date:'2026.12',host:'dumokquoka.com',url:'https://moji.dumokquoka.com/'},
- {no:96,slug:'bongbong',t:'봉봉 스티커 가게',d:'통통한 3D 봉봉 스티커를 굿즈샵처럼 판으로 골라 가는 스티커 가게. 한 판은 가로 4개씩 8줄이고, 낱개나 판 통째로 배경이 투명한 그림(PNG)으로 받아요. 꾸미기 판에서는 스티커를 붙이고 옮기고 키우고 돌려 그림 한 장으로 만들 수 있어요. 테마 스티커와 쿼카 스티커 판을 계속 채우는 중이에요.',c:'수업도구',date:'2026.12',host:'dumokquoka.com',url:'https://bongbong.dumokquoka.com/'},
- {no:95,slug:'mojiswim',t:'모지 수영, 물살을 가르자!',d:'미래엔 모지모지 친구 다섯과 헤엄치기를 배우는 체육 웹게임 — 발 차기·팔 젓기·숨 쉬기·누워 뜨기, 수영 규칙 미션 여섯, 자유 수영과 지역 예선, 네 친구가 이어 헤엄치는 혼계영까지. 영법·생존수영 체험관은 새 탭으로.',c:'게임',date:'2026.12',host:'pages.dev',url:'https://mojiswim.pages.dev',feat:true},
- {no:94,slug:'gate2027',t:'GATE 포럼 × 쿼카 2027 보드',d:'2026 GATE 포럼 정책 자료집을 2027 쿼카연구회 다섯 분과의 연구 제안으로 옮긴 탭 보드. 연설별 요약·시사점, 출처 검증, 참가국 AI 교육 정책, 다섯 갈래로 고른 참고 영상 30편(팝업 재생), 54쪽 자료집을 넘겨 보는 플립북까지 담았어요.',c:'연구회·브랜드',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/gate2027/'},
- {no:93,slug:'1215live',t:'경콘 AWARDS 라이브 준비 보드',d:'교크협 경기지회 연구대회 특별 LIVE를 앞두고 연사와 진행자가 함께 펴 보는 운영 보드. 연수 개요·순서, 마스킹한 신청 통계와 사전 질문, 사회자 멘트, 전환마다 띄울 가입 홍보 릴스(브루 음악 박자에 맞춘 9:16 영상)까지 탭 넷에 담았어요.',c:'연수·행사',date:'2026.12',host:'dumokquoka.com',url:'https://1215live.dumokquoka.com/'},
- {no:92,slug:'seoul-master-teacher-2026',t:'서울수석교사준비(2026년)',d:'2027학년도 수석교사 선발 2차 전형(2026. 11. 25. 시행)을 준비하는 선생님을 위한 실전 가이드. 응시자 기억으로 복원한 기출 6문항, 선발 구조와 평가 당일 안내, 수업컨설팅(디지털 기기 활용 수업·미래형 학생평가)과 심층면접(저경력 교사 연수·사회정서교육·TALIS·선배 교사 지원) 주제별 정리, 시기별 준비 로드맵을 담았어요. 실전 모의평가 3회와 예상문항 20선, 답안지·구상지 인쇄용과 자기채점 도구까지 있고, 학습 기록은 브라우저에만 저장돼요.',c:'연수·행사',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/seoul-master-teacher-2026/'},
- {no:91,slug:'recruit-2027',t:'2027 쿼카 회원 모집 기획 보드',d:'2027 신규 회원 모집과 기존 회원 갱신을 따로 짠 기획 보드 — 정미년 붉은 양 × “나는 어떤 쿼카?” 방향으로 영상·GIF·블로그·카드뉴스·릴스 4안을 힉스필드 예시 이미지와 나란히 보고, 릴스 콘티와 캐릭터 시트, 공지·문자 14개를 휴대폰 화면으로 고르고 빈칸을 한 번에 채우는 쿼카 문자나라(바이트 계산·이메일 버전), 해외여행 선생님을 위한 “이메일로도 안내해 주세요” 신청서 문항까지 탭으로 나눴다. 08 탭에는 뽀얀 양털에서 크림슨으로 넘어가는 첫 화면에 2026 우리 사진을 채운 신규 모집 페이지를 그대로 담았다.',c:'연구회·브랜드',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/recruit-2027/'},
- {no:90,slug:'timer',t:'ALL IN ONE 교실 타이머',d:'교시가 끝나는 시각과 지켜야 할 활동을 함께 계산하는 초등·유아 교실용 타이머. 지도안 메모를 붙여 넣으면 실행안이 되고, 토의를 3분 늘리면 발표를 몇 분으로 줄여야 제시간에 끝나는지 두 가지 안으로 보여 줘요. 발표 시간 배분, 모둠 스테이션 순환표, 네 가지 디자인의 학생 화면, 수업 후 계획·실제 비교까지 담았고 기록은 브라우저 안에만 저장해요.',c:'수업도구',date:'2026.11',host:'dumokquoka.com',url:'https://timer.dumokquoka.com/'},
- {no:89,slug:'pencil',t:'손글씨 놀이터',d:'활동지에 쓴 글자를 사진으로 찍으면 내 글꼴(TTF)이 되는 초등 수업 도구. 자음·모음만 써도 나머지 한글을 모아 만들고, 같은 글꼴로 포스터·두 컷 만화·스티커·게임 대사창·엽서·책 표지 여섯 작품을 꾸며 PNG로 저장해요. 사진과 글씨는 기기 안에서만 처리해요.',c:'수업도구',date:'2026.11',host:'dumokquoka.com',url:'https://pencil.dumokquoka.com/'},
- {no:88,slug:'vrewsample',t:'브루 AI 샘플러',d:'브루(Vrew) 연수용 34장짜리 샘플러. 어린 왕자 그림 한 장에서 캐릭터 시트, 콘티 4장, 브루에 내장된 Seedance 2.5 콜라주 20초, 자막·AI 목소리·배경 음악을 얹은 졸업 축하 영상까지 네 단계를 브루에서 직접 만들어 보여 줘요. 같은 프롬프트로 뽑은 이미지 모델 10종과 그림체 8종 비교, 유형별로 들어 보는 AI 배경 음악 9곡, 대본부터 한 번에 만드는 「텍스트로 비디오 만들기」, 브루 4.9.2 기준 모델 표와 달라진 점, 브루 5.0 미리 보기, 누르면 복사되는 프롬프트와 내려받기까지 담았어요.',c:'생성기·프롬프트',date:'2026.11',host:'dumokquoka.com',url:'https://vrewsample.dumokquoka.com/'},
- {no:87,slug:'cnfta-gyobasi',t:'오늘 배워 내일 쓰는 AI · 충남교총 〈교.바.시〉',d:'충남교총 〈교.바.시〉 자율연수(12월 3일, ZOOM) 안내·강의 입장 사이트. Part 1은 마이클 AI로 가정통신문·회의록·계획서를 한글 문서로 만들고, Part 2는 브루 AI로 크리스마스 선물 영상과 학교 홍보 영상을 만들어요. 연수 흐름, 참여 혜택과 추첨 선물, 강사 소개까지 한 화면에 담았어요.',c:'연수·행사',date:'2026.11',host:'dumokquoka.com',url:'https://cnfta.dumokquoka.com/'},
- {no:86,slug:'ai-workshop',t:'선생님의 AI 작업실',d:'경기도하이브교육연구회 AI 활용 연수(구글 미트 실시간, 2시간 × 2회) 안내·강의 입장 사이트. 1차시는 챗GPT로 캐릭터·이모티콘·움짤·썸네일·퀴즈, 클로드로 한글 계획서·설문지·코드 애니메이션을 만들고, 2차시는 클로드에 힉스필드를 연결해 숏츠를 만들어요. 연수 흐름과 준비물, 누르면 복사되는 프롬프트 21개까지 한곳에.',c:'연수·행사',date:'2026.11',host:'github.io',url:'https://bestcho74-creator.github.io/ai-workshop/'},
- {no:85,slug:'hsampler',t:'힉스필드 모델 샘플러',d:'프롬프트는 그대로 두고 모델만 바꿔 나란히 놓은 31장짜리 비교 덱. 동화책 삽화는 이미지 모델 16종, 졸업식 인트로와 모션 타이포는 영상 모델 12종으로 직접 만들어 같은 조건에서 결과가 어떻게 다른지 한눈에 비교해요.',c:'생성기·프롬프트',date:'2026.11',host:'github.io',url:'https://bestcho74-creator.github.io/hsampler/'},
- {no:84,slug:'quoka-blog',t:'두목쿼카의 기록 · 블로그 포스팅 보관함',d:'Claude와 함께 쓴 네이버 블로그 포스팅을 한곳에 모은 보관함. 네이버 블로그처럼 카테고리와 앨범형·목록형 보기, 새 글 N 표시, 검색이 있고, 카드를 누르면 포스팅 원본이 새 탭으로 열려요. 새 글은 목록 파일에 한 줄만 더하면 올라가요.',c:'연구회·브랜드',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/blog/'},
- {no:83,slug:'kfta-welfare-ppt',t:'복지·연수 분과 회의 결과 발표',d:'한국교총 복지·연수 분과 회의 결과를 5분에 전하는 10장 발표 덱. 3D 발표자 캐릭터와 AI 모션랩 아이콘, 글자가 하나씩 뜨는 제목, 효과음과 색종이를 넣고, AI 시대 평가혁신 연구대회 제안을 한 장에 담았어요.',c:'연수·행사',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/kfta-welfare-dashboard/ppt/'},
- {no:82,slug:'kfta-welfare-dashboard',t:'한국교총 회원복지 대시보드',d:'한국교총 본부 혜택 8종과 17개 시·도 지원금을 공개 자료로 대조한 대시보드. 시·도 비교표, 본부 지원 실적, 공개 언급 35건을 탭으로 나누고, 네이비 바탕에 실버 글리터를 얹었어요. 회의를 녹음해 정리한 글을 모션 PPT 발표로 바꾸는 탭도 있어요.',c:'수업도구',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/kfta-welfare-dashboard/'},
- {no:81,slug:'research-teacher-2027',t:'연구하는 교사되기 2027',d:'서울대 사범대 교육연수원 직무연수 「연구하는 교사되기」 운영 사이트. 시간표, 출석체크·퇴실체크, 연수자료, Q&A와 환불 요청, 내 현황 조회까지 연수생이 한곳에서 해결해요.',c:'연수·행사',date:'2026.11',host:'dumokquoka.com',url:'http://snu27.dumokquoka.com/'},
- {no:80,slug:'edutrend',t:'2027 미래 교육 트렌드 · 저자 홍보 키트',d:'『2027 대한민국 미래 교육 트렌드』 공저자 서른 명이 이름과 키워드만 넣으면 홍보 카드를 피드·스토리·프사·카톡 배경까지 일곱 가지 크기 고화질로 받고, SNS별 올릴 글과 해시태그, AI 프롬프트를 바로 복사하는 한 화면짜리 홍보 키트. 키워드 그림 21장과 완성 포스터, 통통 튀는 책 영상·GIF가 진열대에 놓여 있고, 곳곳에 티오가 숨어 있어요.',c:'생성기·프롬프트',date:'2026.11',host:'dumokquoka.com',url:'https://edutrend.dumokquoka.com/'},
- {no:79,slug:'quoka-masking',t:'쿼카 마스킹 · 개인정보 마스킹 도구',d:'AI에 넣기 전 학생·보호자 이름과 연락처·주소·생년월일을 ‘A학생’, ‘[전화1]’ 같은 표시로 바꾸고, 마이클에서 받은 결과는 은/는·이/가 조사까지 맞춰 원래 이름으로 되돌리는 선생님용 도구. txt·hwpx·docx를 바로 열고, 브라우저 안에서만 돌아가 인터넷으로 아무것도 보내지 않아요. 파일 하나로 내려받아 인터넷을 끄고도 써요. 충남교총 〈교.바.시〉 연수에서 함께 쓰는 도구.',c:'수업도구',date:'2026.11',host:'dumokquoka.com',url:'https://cnfta.dumokquoka.com/tools/masking/'},
- {no:78,slug:'dumok-quoka-home',t:'두목쿼카의 집 · 우리 집 관리',d:'아파트 조감도에서 방을 눌러 할 일·가전·소모품을 챙기고, 관리비·차량·보험·문서까지 한곳에 적어 두는 우리 집 관리 앱. 개인용이라 공개 화면은 로그인이고, 안쪽은 비밀번호로 들어가요.',c:'일상·재미',date:'2026.11',host:'dumokquoka.com',url:'https://house.dumokquoka.com/'},
- {no:77,slug:'quokavideolab',t:'쿼카 비디오랩 · 교육영상 편집기',d:'영상·사진·음악을 폴더째 열어 타임라인에 올리고, 영상마다 새로 만드는 자막바와 반짝이는 블링 배경·코드 애니메이션을 얹어 릴스·가로·정사각 교육영상으로 다듬는 브라우저 편집기.',c:'수업도구',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quokavideolab/'},
- {no:76,slug:'quoka-atlas',t:'Research Chart Atlas · 연구 차트 아틀라스',d:'비교·변화·분포·관계까지 연구 차트 36종을 직접 조작해 보며 어떤 질문에 어울리는지 익히고, 내 데이터로 바꿔 쓸 제작 프롬프트를 바로 복사하는 연구자용 차트 도감.',c:'생성기·프롬프트',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/quoka-atlas/'},
- {no:75,slug:'xmas-photo-studio',t:'우리 반 크리스마스 사진관',d:'크리스마스 일러스트 배경 속에서 네컷을 찍고 한 해의 마음을 한 문장으로 적으면, 사진이 3D 트리에 장식으로 걸리는 학급 사진관. 초록 천이 없어도 사람만 자동으로 오려내요.',c:'수업도구',date:'2026.11',host:'dumokquoka.com',url:'https://xmas.dumokquoka.com/'},
- {no:74,slug:'mirae-n-tball',t:'모지 T-ball · 치고 달려라!',d:'미래엔 모지모지 캐릭터로 새 단장한 티볼 규칙 학습 게임 — 오프닝 영상, 10팀 유니폼, 규칙 미션 리그와 결승전까지.',c:'게임',date:'2026.11',host:'pages.dev',url:'https://mirae-n-tball.pages.dev',feat:true},
- {no:73,slug:'jvi-retro',t:'JUST VUILD 2026 회고 · 2027 실무 가이드북',d:'교사 연합 AI 해커톤 JUST VUILD 2026을 마치고 만든 회고 페이지 — 당일 설문 120명과 온보딩 설문 146건을 차트로 한 화면에 모으고, 제2회 시사점, 선물 정리, 팀 이름·닉네임만으로 장문 문자를 꾸리는 선물 발송 문자나라, 개발물 활용 전략(가안), 온보딩 강의 총괄을 탭으로 나눴다. 07 탭에는 이상선 CP의 2027 실무 진행 가이드북 여덟 장을 토글로 옮겨 6단계 준비 타임라인, 2026·2027 런시트 비교, 단계별 체크리스트로 다음 해 준비를 바로 이어 간다.',c:'연수·행사',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/jvi-retro/'},
- {no:72,slug:'lumiteach-kr-pm',t:'루미티치 PM',d:'초·중·고 콘텐츠 개발 교사 모집과 캐스팅, 일정, 자료실, 도구 의견을 한곳에서 관리하는 PM 운영 사이트. 공개 화면은 모집 안내이고, 나머지는 팀 코드로 들어간다.',c:'연수·행사',date:'2026.11',host:'workers.dev',url:'https://lumiteach-kr-pm.gottkf12087.workers.dev/'},
- {no:71,slug:'textrip',t:'TEXTRIP 텍스트립 · 나만의 독서 지도',d:'읽은 책의 이야기 배경을 장소·시대·나의 메모로 잇는 개인 독서 지도 — 책장 사진을 찍으면 Claude가 책등을 읽어 후보를 보여 주고, 이야기 배경과 사상가의 활동 무대가 지도에 핀으로 꽂힌다. 출처를 확인한 연결만 ‘출처 있음’으로 표시하고, 세계정복 화면에서 다녀온 나라·대륙·시간 폭과 원정 코스를 본다. 수집함에는 장소 스티커 41종이 붙는 여행 가방, 메모가 뒷면에 적히는 책 엽서, 칭호 핀 배지, 이야기 속 연도로 찍히는 독서 여권 도장과 책 탑승권이 모인다. 두목쿼카의 실제 책장 70편이 샘플로 들어 있는 JUST VUILD 2026 그룹22 예시작.',c:'연수·행사',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/textrip/?sample=1',feat:true},
- {no:70,slug:'christmas-shorts',t:'크리스마스 선물 쇼츠 · AI 영상 연수',d:'디지털튜터 선생님들이 ‘받고 싶은 크리스마스 선물’을 주제로 Vrew AI 쇼츠를 만드는 연수 슬라이드 — 선물 장면 고르기부터 제미나이 캐릭터시트 프롬프트, 5문장 대본, Vrew 이미지·영상 생성, 내보내기까지 실제 화면 캡처로 따라가고, 3,000크레딧 중 1,000 이하로 끝내는 절약 플랜과 체험권 등록법을 담았다. 사이트 안에서 캐릭터시트·완성영상 갤러리에 바로 올리고, Vrew 캐롤이 흐르며, 마지막은 만족도 조사로 마무리한다.',c:'연수·행사',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/christmas-shorts/'},
- {no:69,slug:'just-vuild-v2-card',t:'JUST VUILD V2 · 나의 빌더 등록증',d:'교사 AI 해커톤 JUST VUILD 두 번째 판 — 닉네임과 4자리 PIN으로 들어와 앞면 대표 타일 세 개와 뒷면 스무 가지 취향으로 나만의 빌더 등록증을 꾸민다. 큰 문구·색·패턴·글꼴·사진까지 바꾸고, 이미지·인스타그램 스토리 크기로 저장하거나 QR로 선생님들과 등록증을 교환해 명함첩을 채운다. 명찰 인쇄 미리보기, 다른 기기 로그인, JVI 갤러리워크 투표로 이어진다.',c:'연수·행사',date:'2026.10',host:'workers.dev',url:'https://just-vuild-v2.gottkf12087.workers.dev/card'},
- {no:68,slug:'quoka-scoopmarket',t:'쿼카의 AI 스쿱마켓',d:'경기도 AI융합교육 Q.U.O.K.A 연구회의 2026 성과를 11월 28일 경기교육페스타 부스 「쿼카의 AI 스쿱마켓」으로 꾸민 포트폴리오 사이트 — 첫 화면 유리병에서 비즈를 한 스쿱 뜨면 성과 카드 한 장이 나오고, 마켓에 들어가면 연구회 소개와 성과 여덟 가지, 뒤집히는 활동 장면 타일, 행사 앨범, 언론보도, 소식, 연락처·연혁이 이어진다. 비즈는 마우스와 스크롤을 따라 움직이며 반짝이고, 제목은 커서 가까운 글자부터 굵어진다. 운영진은 비밀번호로 들어와 사진·자료·연락처를 직접 올린다.',c:'연구회·브랜드',date:'2026.10',host:'pages.dev',url:'https://quoka-scoopmarket.pages.dev/'},
- {no:67,slug:'ethicity-pack',t:'윤리시티 · AI 윤리 탐험대 3편',d:'창의재단 AI 윤리 연구회가 함께 쓰는 공통 픽셀 세계(지호·하늘·새봄·온유·다온과 안내 로봇, 학교 여섯 공간)로 만든 초등 AI 윤리 게임 세 편 — 반 전체가 QR로 들어와 운으로 받은 AI 요금제의 격차를 겪는 연대성 「성적표의 비밀」, 보건실 AI 닥터루미의 답을 증거 카드로 확인하며 못 보는 것과 안전장치를 배우는 안전성 「닥터루미 창구」, 표시 없는 숏츠로 발표 자료를 모았다가 속아 보는 투명성 「루미튜브로 발표 준비하기」. 세 편 모두 점수 대신 관찰·선택·성찰로 끝난다.',c:'게임',date:'2026.10',host:'workers.dev',url:'https://ethicity-games-preview.gottkf12087.workers.dev/pack/'},
- {no:66,slug:'digitaltutor-archive',t:'디지털튜터 자료실',d:'디지털튜터 연수 마지막 날, 6개 모둠이 만든 웹앱·활동지·발표자료·영상을 링크 하나로 모아 두고 다음 수업에서 다시 꺼내 쓰는 공유 서가 — 종류·모둠별로 골라 보고, 최근 등록순·이름순으로 정렬하고, 마음에 드는 자료는 별표로 담아 둔다. 내 자료도 바로 등록할 수 있다.',c:'연수·행사',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digitaltutor-archive/'},
- {no:65,slug:'digitaltutorgallery',t:'디지털튜터 갤러리워크',d:'디지털튜터 연수 30명·6개 조를 위한 갤러리워크 투표 도구 — 우리 조와 이름을 등록하고 나다운 취향 타일 12개를 고른 뒤, 다른 모둠 보드를 직접 써 보고 타일 한 조각과 의견을 남긴다. 받은 피드백에서 고칠 두 가지를 골라 자료를 다듬는 데까지 이어진다.',c:'연수·행사',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digitaltutorgallery/'},
- {no:64,slug:'digital-tutor-day4',t:'디지털튜터 4일차 강의안',d:'경기 디지털튜터 양성과정 4일차 후반 160분을 담은 모션 PPT 강의안 — 학교에서 쓰는 장면은 기기 화면, 만드는 장면은 터미널로 나눠 31장에 섞었다. 코들에 모은 아이디어를 PRD 네 칸으로 다듬어 시제품을 만들고, 5인 1조 모바일 갤러리워크(전반 3명 남고 2명 투어 · 후반 2명 남고 3명 투어)로 써 보게 한 뒤 의견을 반영해 고쳐 내고 수료까지. 장마다 시각이 뜨고, N 키로 강사 메모를 켠다.',c:'연수·행사',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digital-tutor-training/day4/'},
- {no:63,slug:'kfta-tiro-artwall',t:'티로 수능응원 아트월',d:'2026 수능을 앞두고 전국 교총 선생님들의 한마디가 한 조각씩 모여 마스코트 티로를 완성하는 참여형 아트월 — 낮·밤 응원 카드 네 종 가운데 하나를 골라 응원을 적어 보내고, 17개 시·도교총별 조각 현황을 살피고, 드래그·확대로 둘러보는 미디어아트 화면에선 내 조각 찾기·랜덤 응원·사이니지 모드까지. 수능 전날 11월 18일에 완성 작품이 공개된다.',c:'연수·행사',date:'2026.10',host:'github.io',url:'https://bestcho74-creator.github.io/kfta-tiro-artwall/index.html'},
- {no:62,slug:'tio-character-library',t:'TIO 캐릭터 레퍼런스',d:'교사크리에이터협회 캐릭터 TIO를 어떤 AI로 뽑아도 같은 모습으로 — 고정 원형 PNG와 4K 캐릭터 시트, 눌러서 복사하는 컬러 칩, 시드·생성 ID까지 적어 둔 마스터 프롬프트에 카드뉴스·릴스 커버·유튜브 썸네일·연수 표지 등 응용 프롬프트 14종을 얹어 한 번에 복사하는 협회 내부용 캐릭터 서가. 표정·포즈 6종씩과 활용 샘플 15장은 레퍼런스 앨범에 모았다.',c:'연구회·브랜드',date:'2026.10',host:'github.io',url:'https://bestcho74-creator.github.io/tio-character-library/'},
- {no:61,slug:'lumi-clinic',t:'닥터루미 창구',d:'보건실 당번이 되어 AI 도우미 닥터루미의 진단이 맞는지 체온계·발진·알레르기 스티커 세 장으로 확인하고, 맞으면 침대로 틀렸으면 보건쌤께 아이를 밀어 보내는 15분 한 동작 게임 — 1일차 세 라운드는 점점 빨라지고, 2일차엔 점수 2배 자동 도장 레버와 급식 알레르기 보스가, 3일차엔 내가 고른 확인 규칙이 기다린다. 사고 수와 레버 선택으로 엔딩 네 갈래, AI 안전성 수업용.',c:'게임',date:'2026.10',host:'workers.dev',url:'https://lumi-clinic.gottkf12087.workers.dev'},
- {no:60,slug:'quoka-motion-lab',t:'쿼카 모션랩',d:'모션 265종을 눌러서 화면으로 보고, 프롬프트나 코드를 복사해 웹앱과 영상에 쓰는 모션 서가 — 글자·키네틱 타이포·문구 느낌의 수업 기록·3D 장면·영상 소스 50종은 직접 짜고, ThreeUI 공개판 원본 107종도 한 목록에 넣었다. 썸네일을 누르면 화면과 프롬프트 복사 창이 뜬다.',c:'생성기·프롬프트',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/quoka-motion-lab/'},
- {no:59,slug:'dmz-robot',t:'DMZ 평화로봇 연구소',d:'4학년 도덕 「비무장 지대, 평화와 생명의 땅」 4차시를 통째로 담은 새벽 연구소 — 비바 소장의 인사 영상으로 문을 열고, 완성형 32종이나 부품 조립로봇을 깨워 블록 규칙을 코딩한 뒤, 점프와 센서 스캔으로 달리는 새벽 순찰 러시를 돈다. 맞는 센서가 없으면 NO SIGNAL — 로봇은 아무것도 느끼지 못한다는 것까지 몸으로 배우고, 사계절 영상관을 지나 우리 반 전시회에 내 로봇을 보낸다.',c:'게임',date:'2026.10',host:'workers.dev',url:'https://dmz-robot.gottkf12087.workers.dev'},
- {no:58,slug:'quoka-character',t:'QUOKA 캐릭터 가이드',d:'연구회 공식 캐릭터 쿼카를 언제 뽑아도 같은 얼굴로 — 앵커 레퍼런스와 마스터 프롬프트, 턴어라운드·표정·포즈·색 견본 캐릭터 시트, 용도별 프롬프트 라이브러리를 스케치북처럼 넘겨 보는 일관성 키트. 파리지앵 의상 20종, 2027 붉은 양의 해 새해 장면, 세배 시퀀스, 극장 의상 42세트와 블로그 인포그래픽 160장까지 샘플 보관소에 모았다.',c:'연구회·브랜드',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/quoka-character/'},
- {no:57,slug:'just-vuild-tiles',t:'JUST VUILD 타일 스튜디오',d:'교사 AI 해커톤 JUST VUILD 현장용 — 팔찌 QR로 입장해 연구회 로고와 취향 타일 스무 조각으로 나만의 등록증을 꾸미고, 갤러리워크에서 마음에 든 팀에 타일 한 조각씩 응원을 보내는 참가자 체크인·응원 스튜디오. 빌더 보드 꾸미기와 팀 럭키드로우까지.',c:'연수·행사',date:'2026.09',host:'workers.dev',url:'https://just-vuild-tiles.gottkf12087.workers.dev/'},
- {no:56,slug:'samsisekki',t:'세 촌락 삼시세끼 차시창',d:'농촌·어촌·산지촌에서 하루 세 끼를 얻는 사람들 — 학년을 고르고 차시를 누르면 도입·전개·정리 화면이 뜨고, 활동 타이머·자료실·80분 축제판·정산 그래프까지 교실 TV에서 바로 돌리는 10차시 세 끼 축제 운영단 수업 진행판.',c:'수업도구',date:'2026.09',host:'workers.dev',url:'https://samsisekki-app.gottkf12087.workers.dev/'},
- {no:55,slug:'vivasam-creator',t:'쌤크리에이터 스튜디오 · 비바샘 연수 기획안 3편',d:'미리캔버스·브루·피지컬 AI 6차시 직무연수 기획안 세 편을 방송 큐시트처럼 — 상단 토글로 편을 바꾸고, 차시별 세그먼트·오프닝 멘트·촬영 메모까지 대본 패널로 넘겨 보는 ON AIR 슬라이드.',c:'연수·행사',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/vivasam-creator/'},
- {no:54,slug:'ai-concept-theater',t:'쿼카 AI 개념극장',d:'"이거 왜 이래?" 하는 순간을 3분에 — 다음 토큰 예측·컨텍스트 창·할루시네이션부터 에이전트·MCP·프롬프트 주입, 어텐션·임베딩·RLHF, 모델 붕괴·온디바이스·AI 기본법까지 5시즌 40편(2026년 10월 전면 개편)에, 2026년 9월 말~10월 초 실제 AI 소식(새 모델·에이전트·실시간 아바타·워터마크·한국 정책)으로 배우는 시즌 777 30편을 더해 총 70편을 코드 애니메이션으로 보고, 만져 보고, 학생에게 할 한 문장까지 챙기는 선생님용 AI 원리 극장. 편마다 옷을 갈아입는 쿼카 해설자와 함께.',c:'연수·행사',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/ai-concept-theater/'},
- {no:53,slug:'vrew-talk',t:'브루 연수 전 40분 특강',d:'브루로 한 가지씩만 바꿔 만든 비교 영상 LAB 5장과 「나의 첫 AI 영상 설계도」 타이머까지 — 티셀파 워크숍 브루 연수 전 특강 강의안.',c:'연수·행사',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/vrew-talk/'},
- {no:52,slug:'ai-video-onair',t:'AI 영상 ON AIR',d:'2026 미디어교육과 AI 영상 제작 흐름을 방송 편성표처럼 풀어낸 61장 교사용 웹 발표 — 진짜·AI 판별 퀴즈와 편집 모드까지.',c:'연수·행사',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/ai-video-onair/'},
- {no:51,slug:'ai-video-media-edu',t:'AI 영상 미디어교육 2026',d:'국내외 미디어교육 동향부터 AI 영상 도구 22개 비교, 브루, AI 활용역량별 차이까지 — AI 영상 수업을 처음 여는 선생님을 위한 대시보드.',c:'연수·행사',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/ai-video-media-edu/'},
- {no:50,slug:'quoka-studio',t:'AI 동화작가 데뷔 스튜디오 · 온라인학교',d:'내 마음이 책이 되는 순간 — 15차시 자기주도 여정으로 나만의 인성동화 한 권을 완성하는 온라인학교 업데이트판.',c:'수업도구',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/quoka-studio/',alt:[['이전 버전','https://gottkf1208.github.io/donghwa-studio/']]},
- {no:49,slug:'feelofmomo',t:'momo · 나의 말랑한 마음 친구',d:'말랑이 친구를 3D로 만지고 감정을 섞으며 아침 3분 마음을 기록하는 사회정서교육 놀이터 — 감정 도감과 교사 통계까지.',c:'수업도구',date:'2026.09',host:'workers.dev',url:'https://feelofmomo.gottkf12087.workers.dev/'},
- {no:48,slug:'eurasia-express',t:'비바와 떠나는 통일 기차여행',d:'서울에서 유럽까지 — 철길 퍼즐·남북 요리·아리랑 연주 미션을 거쳐 여행 앨범을 완성하는 유라시아 횡단 통일 수업 게임.',c:'게임',date:'2026.09',host:'pages.dev',url:'https://eurasia-express.pages.dev/'},
- {no:47,slug:'lifebot-build',t:'라이프봇 3D 조립실',d:'피아노 메트로놈·우리 반 심판·복도 안전 등대 — 레고 로봇 세 대를 3D로 돌려 조립하고 센서 데이터와 블록코딩까지 이어 보는 수업실.',c:'수업도구',date:'2026.09',host:'workers.dev',url:'https://lifebot-build.gottkf12087.workers.dev'},
- {no:46,slug:'idea-evoke',t:'EVOKE · 생각이 흐르는 수업',d:'교사가 사고 맥락을 설계하면 학생이 캔버스에서 생각을 펼치고 잇고 다듬는 브레인스토밍 수업 도구.',c:'수업도구',date:'2026.09',host:'workers.dev',url:'https://idea-evoke.gottkf12087.workers.dev/'},
- {no:45,slug:'quokka-blink-v4',t:'쿼카의 영어 깜빡이 · 네온',d:'깜빡이에 베이퍼웨이브 옷을 입히고, 배경 사진 업로드와 반 전체가 함께 그리고 맞히는 실시간 그림잇기까지 얹은 확장판.',c:'수업도구',date:'2026.09',host:'pages.dev',url:'https://quokka-blink-v4.pages.dev'},
- {no:44,slug:'lifebot',t:'LIFE-BOT 프로젝트',d:'사흘 동안 학교와 집의 불편을 찾아 기록하고, 그 관찰을 피지컬 AI 설계로 바꿔 가는 일곱 단계 탐구 웹앱.',c:'수업도구',date:'2026.09',host:'pages.dev',url:'https://lifebot.pages.dev'},
- {no:43,slug:'sel-training',t:'사회정서교육 AI 실습 도구 모음',d:'150분 연수의 산출물 세 벌 — 감정 데이터 대시보드와 후속학습 플래너, SAFE 영상 제작 패키지를 한 화면에서 열어요.',c:'연수·행사',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/sel-training/'},
- {no:42,slug:'vivasam-blink',t:'비바샘의 영어 깜빡이',d:'비상 초등 영어 5·6학년 단원 뱅크를 그대로 담고 비버 친구가 안내하는, 단원 카드에서 바로 수업이 열리는 자매 버전.',c:'수업도구',date:'2026.08',host:'pages.dev',url:'https://vivasam-blink-v3.pages.dev',alt:[['라이트 버전','https://vivasam-blink.pages.dev']]},
- {no:41,slug:'quokka-blink',t:'쿼카의 영어 깜빡이',d:'단어 목록만 붙여넣으면 소개·깜빡이·퀴즈·팀 대결까지 수업 한 벌이 그대로 나오는 영어 단어 수업 웹앱.',c:'수업도구',date:'2026.08',host:'pages.dev',url:'https://quokka-blink.pages.dev'},
- {no:40,slug:'ethic-city',t:'윤리시티, 성적표의 비밀',d:'같은 문제 같은 시간인데 성적표가 다른 이유를 파헤치고, 우리 반의 공정한 규칙을 함께 정하는 40분짜리 실시간 AI 윤리 수업 게임.',c:'게임',date:'2026.08',host:'workers.dev',url:'https://ethic-city.gottkf12087.workers.dev',alt:[['이전 버전 · AI 과제 배틀','https://ethic-city.higgsfield.app']]},
- {no:39,slug:'sojunghan',t:'나에게 소중한 것',d:'1950년 기억 열차에 올라 소중한 것 열두 가지를 하나씩 내려놓으며 분단의 상실을 체험하는 특별차시 수업.',c:'수업도구',date:'2026.08',host:'pages.dev',url:'https://sojunghan-2oa.pages.dev/'},
- {no:38,slug:'tongil-train',t:'통일열차',d:'도덕 6학년 「통일 한반도의 어느 날」 다섯 차시를 통일열차 탑승 콘셉트로 묶은 디지털 수업 꾸러미.',c:'수업도구',date:'2026.08',host:'higgsfield.app',url:'https://tongil-train.higgsfield.app/'},
- {no:37,slug:'quoka-calendar',t:'모여라, 쿼카 캘린더',d:'경기 쿼카연구회의 연수·행사 일정을 한곳에 모아 신청과 알림, 내 활동 기록까지 챙기는 연구회 전용 캘린더.',c:'연구회·브랜드',date:'2026.08',host:'workers.dev',url:'https://quoka-calendar.gottkf12087.workers.dev',alt:[['이전 버전','https://quokka-calendar.higgsfield.app']]},
+ {no:122,slug:'ai-ethics-1216',t:'교육분야 AI 윤리원칙 현장 의견서',d:'교육부 「교육분야 인공지능 윤리원칙(2026)」 시안을 현장 교사의 눈으로 검토한 의견서예요. 9대 원칙마다 유지·보완·수정 의견을 달고, 해외 기준 11개 문서와 견준 표, 고칠 문구 대조표를 함께 담았어요. 한글과 PDF로도 받을 수 있어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'http://1216.dumokquoka.com/#summary',k:['AI 윤리'],alt:[['보안 연결(https) 주소','https://gottkf1208.github.io/quoka-archive/ai-ethics-1216/']]},
+ {no:121,slug:'michael-worksheet',t:'마이클AI 만능 활동지',d:'마이클AI 한글 에디터에 한 줄로 부탁해 내 활동지 양식을 만들고, 차시마다 찍어 내는 방법을 담은 35장짜리 시연 슬라이드예요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://1215.dumokquoka.com/#1'},
+ {no:120,slug:'app-review',t:'내 교실의 앱 뜯어보기',d:'「내 교실의 앱」 강의안을 처음부터 끝까지 넘겨 보며 멈춘 자리를 적은 리뷰 보드예요. 설계가 흔들리는 곳, 보안 구멍, 차시별 예시와 고칠 문장을 여덟 탭으로 나눴어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://feedback.dumokquoka.com/'},
+ {no:119,slug:'school-2027',t:'2027 쿼카학교·신규 회원 모집',d:'2027 쿼카연구회 신규 회원을 모집하는 사이트예요. 다섯 문항짜리 「나는 어떤 쿼카?」로 어울리는 분과를 찾고, 다섯 분과 소개와 카드뉴스를 본 뒤 바로 신청해요. 모집은 12월 13일부터 31일까지예요.',c:'쿼카연구회',date:'2026.12',host:'dumokquoka.com',url:'https://school.dumokquoka.com/'},
+ {no:118,slug:'introduce',t:'AI 작업실에서 끝내는 연구대회 보고서',d:'12월 10일 ZOOM으로 연 연구대회 보고서 연수 사이트예요. 보고서 11단계 지도, AI 작업실 실습, 전국 1등급 보고서 살펴보기까지 세 차시 흐름과 자료, 수강 후기를 모았어요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://introduce.dumokquoka.com/',k:['크리스마스','연구대회']},
+ {no:117,slug:'aesop-reels',t:'이솦 수업 테스트·릴스 자료실',d:'EBS AI 이솦으로 산타마켓 프로젝트 수업을 직접 해 본 교사 후기와 릴스 자료실이에요. 세로 이미지, 예시 영상, 모션 코드, 그림 원본을 한 번에 받을 수 있어요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://1210.dumokquoka.com/',k:['크리스마스','영상']},
+ {no:116,slug:'ssemclass-survey',t:'쌤클래스 설문 대시보드',d:'2027 교사 수업자료·연수 수요 조사를 자문 영역과 이어 본 대시보드예요. 자료가 필요한 달, 자료 찾는 곳, 라이브 선호 시간을 익명 응답으로 보여 줘요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://1207.dumokquoka.com/'},
+ {no:115,slug:'noel-market',t:'노엘 마켓',d:'쿼카 크리스마스 빌리지에서 반 친구들과 여는 온라인 마켓이에요. 내 가게를 열어 꾸미고, AI 공방에서 선물을 만들고, 친구 가게에 놀러 가 쇼핑백을 채워요.',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://market.dumokquoka.com/',k:['크리스마스']},
+ {no:114,slug:'carol-box',t:'쿼카의 캐롤 박스',d:'캐롤 일곱 곡을 노래와 리코더로 연습하는 음악 교실이에요. 움직이는 악보와 반주, 우리 반 합주, 크리스마스 골든벨 퀴즈, A4 악보 인쇄가 들어 있어요.',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://carol.dumokquoka.com/',k:['크리스마스']},
+ {no:113,slug:'vivapick',t:'비바샘 굿즈 쿠지',d:'티켓 200장에서 번호를 골라 뽑는 우리 반 쿠지예요. 굿즈 라인업과 뽑기 기록이 옆에 보이고, 발표자·모둠·미션 뽑기도 함께 써요.',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://vivapick.dumokquoka.com/',k:['비바샘']},
+ {no:112,slug:'monga',t:'모몽가 아바타 스튜디오',d:'꼬리 쏙, 갸우뚱, 죄수복, 통구이 네 가지 포즈의 3D 모몽가를 돌려 보며 꾸미는 아바타 스튜디오예요. 배경색과 구도를 정해 PNG나 움짤로 저장해요.',c:'제작 도구',date:'2026.12',host:'dumokquoka.com',url:'https://monga.dumokquoka.com/'},
+ {no:111,slug:'quokafit',t:'쿼카연구회 브랜드 자료실',d:'쿼카연구회 로고와 캐릭터, 스티커, 영상 1,344개를 찾아 쓰는 브랜드 자료실이에요. 로고 색을 바꾸거나 캐릭터 옷을 갈아입히고, 필요한 것만 묶어서 내려받아요.',c:'브랜드 자료실',date:'2026.12',host:'dumokquoka.com',url:'https://quokafit.dumokquoka.com/'},
+ {no:110,slug:'vivasheet',t:'비바샘 브랜드 자료실',d:'초등 비바샘 로고와 비버샘 캐릭터 264개를 찾아 색과 배경을 고쳐 내려받는 자료실이에요.',c:'브랜드 자료실',date:'2026.12',host:'dumokquoka.com',url:'https://vivasheet.dumokquoka.com/',k:['비바샘']},
+ {no:109,slug:'vivafit',t:'비바샘 브랜드 자료실 (운영자 메뉴 있음)',d:'비바샘 브랜드 자료실과 같은 자료에 운영자 메뉴가 더 붙은 주소예요.',c:'브랜드 자료실',date:'2026.12',host:'dumokquoka.com',url:'https://vivafit.dumokquoka.com/',k:['비바샘']},
+ {no:108,slug:'staff-1130',t:'11/30 운영진 회의',d:'11월 30일 쿼카 운영진 회의 화면이에요. 안건마다 표를 고르고 의견과 결정을 적으면 모두의 화면에 바로 반영돼요. 최종 회의록, 2027 연간 일정, 조직과 역할, 신청서 초안까지 함께 있어요.',c:'쿼카연구회',date:'2026.12',host:'dumokquoka.com',url:'https://1130.dumokquoka.com/#/meeting'},
+ {no:107,slug:'vivafeedback',t:'비바토피아 시안 협업실',d:'2027 대한민국교육박람회 비바샘 AI 홍보영상 시안을 비상교육 CP님들과 함께 보고 다듬는 협업 공간이에요. 입장 코드로 들어와 7편 실감형 과학관과 8편 VR 역사 답사를 보고, 구간마다 살리기·절반·빼기를 눌러 30초 편집점을 제안하고, 영상 시간과 함께 의견을 남겨요. 세계관·캐릭터 시트·스토리보드로 이어지는 제작 과정도 한눈에 볼 수 있고, 곳곳에서 몽가가 반겨 줘요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://vivafeedback.dumokquoka.com/',k:['비바샘','영상'],lock:true},
+ {no:106,slug:'designmd',t:'Design MD',d:'마음에 드는 홈페이지 주소를 넣으면 색상·글꼴·배치·버튼을 뽑아 AI가 읽을 수 있는 DESIGN.md로 정리해 주는 도구예요. 사이트를 세 곳까지 분석해 “색은 여기, 글꼴은 저기”처럼 항목별로 골라 섞을 수 있고, 오른쪽 미리보기에서 문서가 바로 바뀌어요. 다 고르면 DESIGN.md로 저장하거나 AI 요청문을 복사해 Claude·ChatGPT에 그대로 건네요. 주소가 없어도 쌤동네 예시로 먼저 연습해 볼 수 있어요.',c:'제작 도구',date:'2026.12',host:'dumokquoka.com',url:'https://designmd.dumokquoka.com/',a:'Design MD · 사이트를 디자인 문서로'},
+ {no:105,slug:'outbloom-deck',t:'쿼카 닫는모임 OUTBLOOM',d:'12월 12일 쿼카연구회 닫는모임 ‘OUTBLOOM 연회’를 큰 화면에서 진행하는 웹 PPT예요. 쿼카 모션랩의 ‘정식 초대장’ 슬라이드를 귀족증과 같은 밤하늘·버건디·옅은 금색으로 맞추고, 타이머·낱말 구름·카드 딜링·스포트라이트 뽑기 모션을 섞어 식순, 국정 보고, 이혼 선언식, 귀족 회의, 새해 칙서를 → 키 하나로 넘겨요. 선생님들이 QR로 입궁 등록(/join)을 하면 휴대폰에 귀족증이 나오고, 같은 귀족증이 발표 화면에 여덟 장씩 좌라락 깔려요. 부회장·간사·분과장은 편집 코드로 들어와 자기 보고 장을 직접 고칠 수 있고, 설문 응답과 2027 운영진 장은 코드를 넣은 발표 화면에서만 열려요.',c:'쿼카연구회',date:'2026.12',host:'dumokquoka.com',url:'https://closing.dumokquoka.com/',a:'쿼카 OUTBLOOM 연회 · 진행 웹 PPT'},
+ {no:104,slug:'booklove',t:'사회평론 AI 초등편 기획안',d:'『바쁜 교사를 위한 바로 쓰는 AI』 초등편을 출판사와 함께 읽으려고 만든 기획·마케팅 키트예요. 1권 표지 구조를 이은 흑백 표지 시안(그림은 나노바나나 3), 1권과 같은 4부 29섹션 뼈대로 짠 목차 5개 안과 바로 고칠 수 있는 목차 편집기, 수록 도구 33개, 집필 양식, 마케팅 기획, 강의에서 건져 올린 저자 인사이트를 탭으로 나눴어요. 브루 AI 영상과 EBS AI이솦을 특히 크게 다뤘어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://booklove.dumokquoka.com/',a:'바로 쓰는 AI 초등편 · 출간 기획 키트'},
+ {no:103,slug:'yeonjang-2027',t:'모여라, 전국 연구회장! · 연장협 첫 제안',d:'전국 교사연구회 회장 30명이 비상교육 사옥에 모여 친목을 다지고, “AI 시대 서·논술형 평가, 비상이 만든다면?”을 여섯 테이블이 나눠 푸는 연장협(전국교사연구회장협의회) 첫 행사 기획안이에요. 2026년 서·논술형 평가 흐름과 현장의 걱정을 출처와 함께 모으고, 분 단위 진행표, 평가 한 바퀴를 나눈 6트랙 카드·서비스 캔버스 9칸·심사 100점, 참가자·운영진 가이드북(D-49~D+30, MC 멘트, 체크리스트), 비상 협업안 A·B·C와 청렴 체크를 탭으로 나눴어요. 비바샘 화면의 색과 모양을 빌려 짰고, 08 탭에는 말풍선·스패너·너트를 코드로 그린 연장협 로고와 영문 이름 SPAN을 담았어요.',c:'행사',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/yeonjang-2027/'},
+ {no:102,slug:'quoka-newsroom',t:'우리 반 뉴스룸',d:'태블릿으로 대본을 쓰고, 프롬프터를 보며 찍고, 앵커 데스크·속보 자막·팩트체크 같은 뉴스 효과를 얹어 우리 반 뉴스를 만드는 학생용 영상 편집 앱이에요. 모션랩 OVERLAY 효과 100가지 엔진을 그대로 품어 사람만 오려 앞뒤로 효과를 얹고, 꼭지를 한 편으로 이어 저장해요. 앱처럼 설치되고 한 번 열면 와이파이가 약해도 돌아가요. 학급 코드로 우리 반 갤러리에 올리면, 선생님 페이지에서 1~6학년 국어 매체 단원·차시 매칭표를 보고 루브릭으로 평가해 교과평어 초안까지 만들어요.',c:'교실 도구',date:'2026.12',host:'dumokquoka.com',url:'https://newsroom.dumokquoka.com/',k:['영상']},
+ {no:101,slug:'quoka-closing-2026',t:'쿼카연구회 닫는모임 기획 대시보드',d:'“이혼은 승인한다. 단, 재혼 상대는 쿼카 황후로 한다.” 12월 12일 쿼카연구회 송년회를 『재혼황후』 패러디로 짠 기획 대시보드예요. 전원이 다이소 1,000원 왕관을 쓰고 역할을 뽑아, 올해와 이혼하는 통보식부터 재혼 승인식·쿼카 어워즈까지 황궁의 밤 5막으로 이어 가요. 3단계 드레스코드, 왕관·선물 쇼핑 카드, 16명 기준 예산 계산기, D-5 준비 체크리스트, 단톡방 공지 복사 버튼까지 한 장에 담았어요.',c:'쿼카연구회',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-closing-2026/'},
+ {no:100,slug:'viva',t:'비바샘 수업사례 「질문이 출발역, 약속이 종착역」',d:'2026 비바샘 현장수업연구대회 본선 10분 발표를 움직이는 웹 슬라이드 50장으로 담았어요. 2022년 부산역 영상으로 문을 열고, 학교 통일교육 실태조사 숫자로 문제의식을 세운 뒤 연구 질문으로 이어 가요. 6학년 「통일열차」 다섯 정거장은 칠판 간지와 실제 웹앱 화면으로, 4학년 「DMZ 평화로봇 연구소」, 샘보드+·샘퀴즈 확산 성과, AI 시대 구술평가 루브릭까지 → 키 하나로 넘겨 봐요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://viva.dumokquoka.com/',a:'질문이 출발역, 약속이 종착역 · 비바샘 본선 발표',k:['비바샘','통일','연구대회']},
+ {no:99,slug:'ssemclass',t:'쌤클래스 교사 자문실',d:'아이스크림미디어 쌤클래스 교사 자문단과 함께 쓰는 자문실. 종덕초 김햇살의 눈으로 일곱 영역 38문항에 답한 자문 응답, 쿼카연구회 설문을 자문 문항과 이어 응답이 늘 때마다 숫자가 다시 계산되는 대시보드, 국내외 경쟁사 분석과 90일 실행안, 영역별 논의·의견 게시판·개발 캘린더를 탭으로 담았어요. 직원은 입장 코드로 들어오고, 운영실에서 자문 응답 편집과 설문 동기화, 입장 코드를 관리해요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://ssemclass.dumokquoka.com/',lock:true},
+ {no:98,slug:'mojibadminton',t:'모지 배드민턴, 넘겨라 셔틀콕!',d:'미래엔 모지모지 친구 다섯이 모두 출전하는 3D 배드민턴 체육 웹게임 — 서브·스트로크 연습, 배드민턴 규칙 미션 여덟, 빈 곳으로 보내고 내 구역을 지키는 작전 훈련, 2대2 모지 컵과 심판 되어 보기까지. 화면을 톡 누르면 치는 조작이라 태블릿에서도 쉽고, 수업 뒤에는 자유 코트 경기로, 4학년은 라켓 미니게임 셋으로 즐겨요.',c:'게임',date:'2026.12',host:'pages.dev',url:'https://mojibadminton.pages.dev',k:['모지','체육']},
+ {no:97,slug:'mojiroom',t:'미래엔 모지 시리즈 협업실',d:'미래엔과 모지 티볼·수영·배드민턴 세 게임을 함께 다듬는 협업 공간. 입장 코드로 들어와 처음 한 번만 이름과 연락처를 적으면, 게임별 개요·자료실·피드백·일정 탭에서 수업 PPT·활동지·캐릭터 시트를 바로 넘겨 보고 내려받고, 수정 의견을 남겨 반영 상태까지 함께 확인해요. 운영실에서는 자료 올리기, 답글과 상태 바꾸기, 주소록, 입장 코드를 한 화면에서 관리해요. 길게 내리는 스크롤 없이 한 화면에 담았고, 쿼카·봉봉 스티커가 곳곳에 숨어 있어요.',c:'협업·자문',date:'2026.12',host:'dumokquoka.com',url:'https://moji.dumokquoka.com/',a:'모지 협업실',k:['모지'],lock:true},
+ {no:96,slug:'bongbong',t:'봉봉 스티커 가게',d:'통통한 3D 봉봉 스티커를 굿즈샵처럼 판으로 골라 가는 스티커 가게. 한 판은 가로 4개씩 8줄이고, 낱개나 판 통째로 배경이 투명한 그림(PNG)으로 받아요. 꾸미기 판에서는 스티커를 붙이고 옮기고 키우고 돌려 그림 한 장으로 만들 수 있어요. 테마 스티커와 쿼카 스티커 판을 계속 채우는 중이에요.',c:'제작 도구',date:'2026.12',host:'dumokquoka.com',url:'https://bongbong.dumokquoka.com/',lock:true},
+ {no:95,slug:'mojiswim',t:'모지 수영, 물살을 가르자!',d:'미래엔 모지모지 친구 다섯과 헤엄치기를 배우는 체육 웹게임 — 발 차기·팔 젓기·숨 쉬기·누워 뜨기, 수영 규칙 미션 여섯, 자유 수영과 지역 예선, 네 친구가 이어 헤엄치는 혼계영까지. 영법·생존수영 체험관은 새 탭으로.',c:'게임',date:'2026.12',host:'pages.dev',url:'https://mojiswim.pages.dev',k:['모지','체육']},
+ {no:94,slug:'gate2027',t:'GATE 포럼 × 쿼카 2027 보드',d:'2026 GATE 포럼 정책 자료집을 2027 쿼카연구회 다섯 분과의 연구 제안으로 옮긴 탭 보드. 연설별 요약·시사점, 출처 검증, 참가국 AI 교육 정책, 다섯 갈래로 고른 참고 영상 30편(팝업 재생), 54쪽 자료집을 넘겨 보는 플립북까지 담았어요.',c:'쿼카연구회',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/gate2027/'},
+ {no:93,slug:'1215live',t:'경콘 AWARDS 라이브 준비 보드',d:'교크협 경기지회 연구대회 특별 LIVE를 앞두고 연사와 진행자가 함께 펴 보는 운영 보드. 연수 개요·순서, 마스킹한 신청 통계와 사전 질문, 사회자 멘트, 전환마다 띄울 가입 홍보 릴스(브루 음악 박자에 맞춘 9:16 영상)까지 탭 넷에 담았어요.',c:'연수·강의',date:'2026.12',host:'dumokquoka.com',url:'https://1215live.dumokquoka.com/',k:['연구대회']},
+ {no:92,slug:'seoul-master-teacher-2026',t:'서울수석교사준비(2026년)',d:'2027학년도 수석교사 선발 2차 전형(2026. 11. 25. 시행)을 준비하는 선생님을 위한 실전 가이드. 응시자 기억으로 복원한 기출 6문항, 선발 구조와 평가 당일 안내, 수업컨설팅(디지털 기기 활용 수업·미래형 학생평가)과 심층면접(저경력 교사 연수·사회정서교육·TALIS·선배 교사 지원) 주제별 정리, 시기별 준비 로드맵을 담았어요. 실전 모의평가 3회와 예상문항 20선, 답안지·구상지 인쇄용과 자기채점 도구까지 있고, 학습 기록은 브라우저에만 저장돼요.',c:'업무·연구',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/seoul-master-teacher-2026/'},
+ {no:91,slug:'recruit-2027',t:'2027 쿼카 회원 모집 기획 보드',d:'2027 신규 회원 모집과 기존 회원 갱신을 따로 짠 기획 보드 — 정미년 붉은 양 × “나는 어떤 쿼카?” 방향으로 영상·GIF·블로그·카드뉴스·릴스 4안을 힉스필드 예시 이미지와 나란히 보고, 릴스 콘티와 캐릭터 시트, 공지·문자 14개를 휴대폰 화면으로 고르고 빈칸을 한 번에 채우는 쿼카 문자나라(바이트 계산·이메일 버전), 해외여행 선생님을 위한 “이메일로도 안내해 주세요” 신청서 문항까지 탭으로 나눴다. 08 탭에는 뽀얀 양털에서 크림슨으로 넘어가는 첫 화면에 2026 우리 사진을 채운 신규 모집 페이지를 그대로 담았다.',c:'쿼카연구회',date:'2026.12',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/recruit-2027/'},
+ {no:90,slug:'timer',t:'교실 타이머',d:'교시가 끝나는 시각과 지켜야 할 활동을 함께 계산하는 초등·유아 교실용 타이머. 지도안 메모를 붙여 넣으면 실행안이 되고, 토의를 3분 늘리면 발표를 몇 분으로 줄여야 제시간에 끝나는지 두 가지 안으로 보여 줘요. 발표 시간 배분, 모둠 스테이션 순환표, 네 가지 디자인의 학생 화면, 수업 후 계획·실제 비교까지 담았고 기록은 브라우저 안에만 저장해요.',c:'교실 도구',date:'2026.11',host:'dumokquoka.com',url:'https://timer.dumokquoka.com/',a:'ALL IN ONE 교실 타이머'},
+ {no:89,slug:'pencil',t:'손글씨 놀이터',d:'활동지에 쓴 글자를 사진으로 찍으면 내 글꼴(TTF)이 되는 초등 수업 도구. 자음·모음만 써도 나머지 한글을 모아 만들고, 같은 글꼴로 포스터·두 컷 만화·스티커·게임 대사창·엽서·책 표지 여섯 작품을 꾸며 PNG로 저장해요. 사진과 글씨는 기기 안에서만 처리해요.',c:'교실 도구',date:'2026.11',host:'dumokquoka.com',url:'https://pencil.dumokquoka.com/',lock:true},
+ {no:88,slug:'vrewsample',t:'브루 AI 샘플러',d:'브루(Vrew) 연수용 34장짜리 샘플러. 어린 왕자 그림 한 장에서 캐릭터 시트, 콘티 4장, 브루에 내장된 Seedance 2.5 콜라주 20초, 자막·AI 목소리·배경 음악을 얹은 졸업 축하 영상까지 네 단계를 브루에서 직접 만들어 보여 줘요. 같은 프롬프트로 뽑은 이미지 모델 10종과 그림체 8종 비교, 유형별로 들어 보는 AI 배경 음악 9곡, 대본부터 한 번에 만드는 「텍스트로 비디오 만들기」, 브루 4.9.2 기준 모델 표와 달라진 점, 브루 5.0 미리 보기, 누르면 복사되는 프롬프트와 내려받기까지 담았어요.',c:'제작 도구',date:'2026.11',host:'dumokquoka.com',url:'https://vrewsample.dumokquoka.com/',k:['영상']},
+ {no:87,slug:'cnfta-gyobasi',t:'충남교총 「오늘 배워 내일 쓰는 AI」',d:'충남교총 〈교.바.시〉 자율연수(12월 3일, ZOOM) 안내·강의 입장 사이트. Part 1은 마이클 AI로 가정통신문·회의록·계획서를 한글 문서로 만들고, Part 2는 브루 AI로 크리스마스 선물 영상과 학교 홍보 영상을 만들어요. 연수 흐름, 참여 혜택과 추첨 선물, 강사 소개까지 한 화면에 담았어요.',c:'연수·강의',date:'2026.11',host:'dumokquoka.com',url:'https://cnfta.dumokquoka.com/',a:'오늘 배워 내일 쓰는 AI · 충남교총 〈교.바.시〉'},
+ {no:86,slug:'ai-workshop',t:'선생님의 AI 작업실',d:'경기도하이브교육연구회 AI 활용 연수(구글 미트 실시간, 2시간 × 2회) 안내·강의 입장 사이트. 1차시는 챗GPT로 캐릭터·이모티콘·움짤·썸네일·퀴즈, 클로드로 한글 계획서·설문지·코드 애니메이션을 만들고, 2차시는 클로드에 힉스필드를 연결해 숏츠를 만들어요. 연수 흐름과 준비물, 누르면 복사되는 프롬프트 21개까지 한곳에.',c:'연수·강의',date:'2026.11',host:'github.io',url:'https://bestcho74-creator.github.io/ai-workshop/'},
+ {no:85,slug:'hsampler',t:'힉스필드 모델 샘플러',d:'프롬프트는 그대로 두고 모델만 바꿔 나란히 놓은 31장짜리 비교 덱. 동화책 삽화는 이미지 모델 16종, 졸업식 인트로와 모션 타이포는 영상 모델 12종으로 직접 만들어 같은 조건에서 결과가 어떻게 다른지 한눈에 비교해요.',c:'제작 도구',date:'2026.11',host:'github.io',url:'https://bestcho74-creator.github.io/hsampler/',k:['영상']},
+ {no:84,slug:'quoka-blog',t:'두목쿼카의 기록 · 블로그 포스팅 보관함',d:'Claude와 함께 쓴 네이버 블로그 포스팅을 한곳에 모은 보관함. 네이버 블로그처럼 카테고리와 앨범형·목록형 보기, 새 글 N 표시, 검색이 있고, 카드를 누르면 포스팅 원본이 새 탭으로 열려요. 새 글은 목록 파일에 한 줄만 더하면 올라가요.',c:'내 공간',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/blog/'},
+ {no:83,slug:'kfta-welfare-ppt',t:'복지·연수 분과 회의 결과 발표',d:'한국교총 복지·연수 분과 회의 결과를 5분에 전하는 10장 발표 덱. 3D 발표자 캐릭터와 AI 모션랩 아이콘, 글자가 하나씩 뜨는 제목, 효과음과 색종이를 넣고, AI 시대 평가혁신 연구대회 제안을 한 장에 담았어요.',c:'연수·강의',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/kfta-welfare-dashboard/ppt/'},
+ {no:82,slug:'kfta-welfare-dashboard',t:'한국교총 회원복지 대시보드',d:'한국교총 본부 혜택 8종과 17개 시·도 지원금을 공개 자료로 대조한 대시보드. 시·도 비교표, 본부 지원 실적, 공개 언급 35건을 탭으로 나누고, 네이비 바탕에 실버 글리터를 얹었어요. 회의를 녹음해 정리한 글을 모션 PPT 발표로 바꾸는 탭도 있어요.',c:'업무·연구',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/kfta-welfare-dashboard/'},
+ {no:81,slug:'research-teacher-2027',t:'서울대 연구하는 교사되기 2027',d:'서울대 사범대 교육연수원 직무연수 「연구하는 교사되기」 운영 사이트. 시간표, 출석체크·퇴실체크, 연수자료, Q&A와 환불 요청, 내 현황 조회까지 연수생이 한곳에서 해결해요.',c:'연수·강의',date:'2026.11',host:'dumokquoka.com',url:'https://snu27.dumokquoka.com/#/guide',a:'연구하는 교사되기 2027'},
+ {no:80,slug:'edutrend',t:'2027 대한민국 미래 교육 트렌드 저자 홍보 키트',d:'『2027 대한민국 미래 교육 트렌드』 공저자 서른 명이 이름과 키워드만 넣으면 홍보 카드를 피드·스토리·프사·카톡 배경까지 일곱 가지 크기 고화질로 받고, SNS별 올릴 글과 해시태그, AI 프롬프트를 바로 복사하는 한 화면짜리 홍보 키트. 키워드 그림 21장과 완성 포스터, 통통 튀는 책 영상·GIF가 진열대에 놓여 있고, 곳곳에 티오가 숨어 있어요.',c:'협업·자문',date:'2026.11',host:'dumokquoka.com',url:'https://edutrend.dumokquoka.com/',a:'2027 미래 교육 트렌드 · 저자 홍보 키트'},
+ {no:79,slug:'quoka-masking',t:'쿼카 마스킹 · 개인정보 마스킹 도구',d:'AI에 넣기 전 학생·보호자 이름과 연락처·주소·생년월일을 ‘A학생’, ‘[전화1]’ 같은 표시로 바꾸고, 마이클에서 받은 결과는 은/는·이/가 조사까지 맞춰 원래 이름으로 되돌리는 선생님용 도구. txt·hwpx·docx를 바로 열고, 브라우저 안에서만 돌아가 인터넷으로 아무것도 보내지 않아요. 파일 하나로 내려받아 인터넷을 끄고도 써요. 충남교총 〈교.바.시〉 연수에서 함께 쓰는 도구.',c:'업무·연구',date:'2026.11',host:'dumokquoka.com',url:'https://cnfta.dumokquoka.com/tools/masking/'},
+ {no:78,slug:'dumok-quoka-home',t:'두목쿼카의 집',d:'아파트 조감도에서 방을 눌러 할 일·가전·소모품을 챙기고, 관리비·차량·보험·문서까지 한곳에 적어 두는 우리 집 관리 앱. 개인용이라 공개 화면은 로그인이고, 안쪽은 비밀번호로 들어가요.',c:'내 공간',date:'2026.11',host:'dumokquoka.com',url:'https://house.dumokquoka.com/',a:'두목쿼카의 집 · 우리 집 관리',lock:true},
+ {no:77,slug:'quokavideolab',t:'쿼카 비디오랩 · 교육영상 편집기',d:'영상·사진·음악을 폴더째 열어 타임라인에 올리고, 영상마다 새로 만드는 자막바와 반짝이는 블링 배경·코드 애니메이션을 얹어 릴스·가로·정사각 교육영상으로 다듬는 브라우저 편집기.',c:'제작 도구',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quokavideolab/',k:['영상']},
+ {no:76,slug:'quoka-atlas',t:'Research Chart Atlas · 연구 차트 아틀라스',d:'비교·변화·분포·관계까지 연구 차트 36종을 직접 조작해 보며 어떤 질문에 어울리는지 익히고, 내 데이터로 바꿔 쓸 제작 프롬프트를 바로 복사하는 연구자용 차트 도감.',c:'제작 도구',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/quoka-atlas/'},
+ {no:75,slug:'xmas-photo-studio',t:'우리 반 크리스마스 사진관',d:'크리스마스 일러스트 배경 속에서 네컷을 찍고 한 해의 마음을 한 문장으로 적으면, 사진이 3D 트리에 장식으로 걸리는 학급 사진관. 초록 천이 없어도 사람만 자동으로 오려내요.',c:'교실 도구',date:'2026.11',host:'dumokquoka.com',url:'https://xmas.dumokquoka.com/',k:['크리스마스']},
+ {no:74,slug:'mirae-n-tball',t:'모지 T-ball · 치고 달려라!',d:'미래엔 모지모지 캐릭터로 새 단장한 티볼 규칙 학습 게임 — 오프닝 영상, 10팀 유니폼, 규칙 미션 리그와 결승전까지.',c:'게임',date:'2026.11',host:'pages.dev',url:'https://mirae-n-tball.pages.dev',k:['모지','체육']},
+ {no:73,slug:'jvi-retro',t:'JUST VUILD 2026 회고 · 2027 실무 가이드북',d:'교사 연합 AI 해커톤 JUST VUILD 2026을 마치고 만든 회고 페이지 — 당일 설문 120명과 온보딩 설문 146건을 차트로 한 화면에 모으고, 제2회 시사점, 선물 정리, 팀 이름·닉네임만으로 장문 문자를 꾸리는 선물 발송 문자나라, 개발물 활용 전략(가안), 온보딩 강의 총괄을 탭으로 나눴다. 07 탭에는 이상선 CP의 2027 실무 진행 가이드북 여덟 장을 토글로 옮겨 6단계 준비 타임라인, 2026·2027 런시트 비교, 단계별 체크리스트로 다음 해 준비를 바로 이어 간다.',c:'행사',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/quoka-archive/jvi-retro/'},
+ {no:72,slug:'lumiteach-kr-pm',t:'루미티치 PM',d:'초·중·고 콘텐츠 개발 교사 모집과 캐스팅, 일정, 자료실, 도구 의견을 한곳에서 관리하는 PM 운영 사이트. 공개 화면은 모집 안내이고, 나머지는 팀 코드로 들어간다.',c:'협업·자문',date:'2026.11',host:'workers.dev',url:'https://lumiteach-kr-pm.gottkf12087.workers.dev/',lock:true},
+ {no:71,slug:'textrip',t:'TEXTRIP 텍스트립 · 나만의 독서 지도',d:'읽은 책의 이야기 배경을 장소·시대·나의 메모로 잇는 개인 독서 지도 — 책장 사진을 찍으면 Claude가 책등을 읽어 후보를 보여 주고, 이야기 배경과 사상가의 활동 무대가 지도에 핀으로 꽂힌다. 출처를 확인한 연결만 ‘출처 있음’으로 표시하고, 세계정복 화면에서 다녀온 나라·대륙·시간 폭과 원정 코스를 본다. 수집함에는 장소 스티커 41종이 붙는 여행 가방, 메모가 뒷면에 적히는 책 엽서, 칭호 핀 배지, 이야기 속 연도로 찍히는 독서 여권 도장과 책 탑승권이 모인다. 두목쿼카의 실제 책장 70편이 샘플로 들어 있는 JUST VUILD 2026 그룹22 예시작.',c:'교실 도구',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/textrip/?sample=1'},
+ {no:70,slug:'christmas-shorts',t:'크리스마스 선물 쇼츠 · AI 영상 연수',d:'디지털튜터 선생님들이 ‘받고 싶은 크리스마스 선물’을 주제로 Vrew AI 쇼츠를 만드는 연수 슬라이드 — 선물 장면 고르기부터 제미나이 캐릭터시트 프롬프트, 5문장 대본, Vrew 이미지·영상 생성, 내보내기까지 실제 화면 캡처로 따라가고, 3,000크레딧 중 1,000 이하로 끝내는 절약 플랜과 체험권 등록법을 담았다. 사이트 안에서 캐릭터시트·완성영상 갤러리에 바로 올리고, Vrew 캐롤이 흐르며, 마지막은 만족도 조사로 마무리한다.',c:'연수·강의',date:'2026.11',host:'github.io',url:'https://gottkf1208.github.io/christmas-shorts/',k:['크리스마스','영상']},
+ {no:69,slug:'just-vuild-v2-card',t:'JUST VUILD V2 · 나의 빌더 등록증',d:'교사 AI 해커톤 JUST VUILD 두 번째 판 — 닉네임과 4자리 PIN으로 들어와 앞면 대표 타일 세 개와 뒷면 스무 가지 취향으로 나만의 빌더 등록증을 꾸민다. 큰 문구·색·패턴·글꼴·사진까지 바꾸고, 이미지·인스타그램 스토리 크기로 저장하거나 QR로 선생님들과 등록증을 교환해 명함첩을 채운다. 명찰 인쇄 미리보기, 다른 기기 로그인, JVI 갤러리워크 투표로 이어진다.',c:'행사',date:'2026.10',host:'workers.dev',url:'https://just-vuild-v2.gottkf12087.workers.dev/card'},
+ {no:68,slug:'quoka-scoopmarket',t:'쿼카 AI 스쿱마켓',d:'경기도 AI융합교육 Q.U.O.K.A 연구회의 2026 성과를 11월 28일 경기교육페스타 부스 「쿼카의 AI 스쿱마켓」으로 꾸민 포트폴리오 사이트 — 첫 화면 유리병에서 비즈를 한 스쿱 뜨면 성과 카드 한 장이 나오고, 마켓에 들어가면 연구회 소개와 성과 여덟 가지, 뒤집히는 활동 장면 타일, 행사 앨범, 언론보도, 소식, 연락처·연혁이 이어진다. 비즈는 마우스와 스크롤을 따라 움직이며 반짝이고, 제목은 커서 가까운 글자부터 굵어진다. 운영진은 비밀번호로 들어와 사진·자료·연락처를 직접 올린다.',c:'쿼카연구회',date:'2026.10',host:'dumokquoka.com',url:'https://scoop.dumokquoka.com/',a:'쿼카의 AI 스쿱마켓'},
+ {no:67,slug:'ethicity-pack',t:'윤리시티 · AI 윤리 탐험대 3편',d:'창의재단 AI 윤리 연구회가 함께 쓰는 공통 픽셀 세계(지호·하늘·새봄·온유·다온과 안내 로봇, 학교 여섯 공간)로 만든 초등 AI 윤리 게임 세 편 — 반 전체가 QR로 들어와 운으로 받은 AI 요금제의 격차를 겪는 연대성 「성적표의 비밀」, 보건실 AI 닥터루미의 답을 증거 카드로 확인하며 못 보는 것과 안전장치를 배우는 안전성 「닥터루미 창구」, 표시 없는 숏츠로 발표 자료를 모았다가 속아 보는 투명성 「루미튜브로 발표 준비하기」. 세 편 모두 점수 대신 관찰·선택·성찰로 끝난다.',c:'게임',date:'2026.10',host:'workers.dev',url:'https://ethicity-games-preview.gottkf12087.workers.dev/pack/',k:['AI 윤리']},
+ {no:66,slug:'digitaltutor-archive',t:'디지털튜터 자료실',d:'디지털튜터 연수 마지막 날, 6개 모둠이 만든 웹앱·활동지·발표자료·영상을 링크 하나로 모아 두고 다음 수업에서 다시 꺼내 쓰는 공유 서가 — 종류·모둠별로 골라 보고, 최근 등록순·이름순으로 정렬하고, 마음에 드는 자료는 별표로 담아 둔다. 내 자료도 바로 등록할 수 있다.',c:'연수·강의',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digitaltutor-archive/'},
+ {no:65,slug:'digitaltutorgallery',t:'디지털튜터 갤러리워크',d:'디지털튜터 연수 30명·6개 조를 위한 갤러리워크 투표 도구 — 우리 조와 이름을 등록하고 나다운 취향 타일 12개를 고른 뒤, 다른 모둠 보드를 직접 써 보고 타일 한 조각과 의견을 남긴다. 받은 피드백에서 고칠 두 가지를 골라 자료를 다듬는 데까지 이어진다.',c:'연수·강의',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digitaltutorgallery/'},
+ {no:64,slug:'digital-tutor-day4',t:'디지털튜터 4일차 강의안',d:'경기 디지털튜터 양성과정 4일차 후반 160분을 담은 모션 PPT 강의안 — 학교에서 쓰는 장면은 기기 화면, 만드는 장면은 터미널로 나눠 31장에 섞었다. 코들에 모은 아이디어를 PRD 네 칸으로 다듬어 시제품을 만들고, 5인 1조 모바일 갤러리워크(전반 3명 남고 2명 투어 · 후반 2명 남고 3명 투어)로 써 보게 한 뒤 의견을 반영해 고쳐 내고 수료까지. 장마다 시각이 뜨고, N 키로 강사 메모를 켠다.',c:'연수·강의',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/digital-tutor-training/day4/'},
+ {no:63,slug:'kfta-tiro-artwall',t:'티로 수능응원 아트월',d:'2026 수능을 앞두고 전국 교총 선생님들의 한마디가 한 조각씩 모여 마스코트 티로를 완성하는 참여형 아트월 — 낮·밤 응원 카드 네 종 가운데 하나를 골라 응원을 적어 보내고, 17개 시·도교총별 조각 현황을 살피고, 드래그·확대로 둘러보는 미디어아트 화면에선 내 조각 찾기·랜덤 응원·사이니지 모드까지. 수능 전날 11월 18일에 완성 작품이 공개된다.',c:'행사',date:'2026.10',host:'github.io',url:'https://bestcho74-creator.github.io/kfta-tiro-artwall/index.html'},
+ {no:62,slug:'tio-character-library',t:'TIO 캐릭터 레퍼런스',d:'교사크리에이터협회 캐릭터 TIO를 어떤 AI로 뽑아도 같은 모습으로 — 고정 원형 PNG와 4K 캐릭터 시트, 눌러서 복사하는 컬러 칩, 시드·생성 ID까지 적어 둔 마스터 프롬프트에 카드뉴스·릴스 커버·유튜브 썸네일·연수 표지 등 응용 프롬프트 14종을 얹어 한 번에 복사하는 협회 내부용 캐릭터 서가. 표정·포즈 6종씩과 활용 샘플 15장은 레퍼런스 앨범에 모았다.',c:'브랜드 자료실',date:'2026.10',host:'github.io',url:'https://bestcho74-creator.github.io/tio-character-library/'},
+ {no:61,slug:'lumi-clinic',t:'닥터루미 창구',d:'보건실 당번이 되어 AI 도우미 닥터루미의 진단이 맞는지 체온계·발진·알레르기 스티커 세 장으로 확인하고, 맞으면 침대로 틀렸으면 보건쌤께 아이를 밀어 보내는 15분 한 동작 게임 — 1일차 세 라운드는 점점 빨라지고, 2일차엔 점수 2배 자동 도장 레버와 급식 알레르기 보스가, 3일차엔 내가 고른 확인 규칙이 기다린다. 사고 수와 레버 선택으로 엔딩 네 갈래, AI 안전성 수업용.',c:'게임',date:'2026.10',host:'workers.dev',url:'https://lumi-clinic.gottkf12087.workers.dev',k:['AI 윤리']},
+ {no:60,slug:'quoka-motion-lab',t:'쿼카 모션랩',d:'모션 265종을 눌러서 화면으로 보고, 프롬프트나 코드를 복사해 웹앱과 영상에 쓰는 모션 서가 — 글자·키네틱 타이포·문구 느낌의 수업 기록·3D 장면·영상 소스 50종은 직접 짜고, ThreeUI 공개판 원본 107종도 한 목록에 넣었다. 썸네일을 누르면 화면과 프롬프트 복사 창이 뜬다.',c:'제작 도구',date:'2026.10',host:'dumokquoka.com',url:'https://motion.dumokquoka.com/',k:['영상'],lock:true},
+ {no:59,slug:'dmz-robot',t:'DMZ 평화로봇 연구소',d:'4학년 도덕 「비무장 지대, 평화와 생명의 땅」 4차시를 통째로 담은 새벽 연구소 — 비바 소장의 인사 영상으로 문을 열고, 완성형 32종이나 부품 조립로봇을 깨워 블록 규칙을 코딩한 뒤, 점프와 센서 스캔으로 달리는 새벽 순찰 러시를 돈다. 맞는 센서가 없으면 NO SIGNAL — 로봇은 아무것도 느끼지 못한다는 것까지 몸으로 배우고, 사계절 영상관을 지나 우리 반 전시회에 내 로봇을 보낸다.',c:'주제 수업',date:'2026.10',host:'workers.dev',url:'https://dmz-robot.gottkf12087.workers.dev',k:['비바샘','통일']},
+ {no:58,slug:'quoka-character',t:'QUOKA 캐릭터 가이드',d:'연구회 공식 캐릭터 쿼카를 언제 뽑아도 같은 얼굴로 — 앵커 레퍼런스와 마스터 프롬프트, 턴어라운드·표정·포즈·색 견본 캐릭터 시트, 용도별 프롬프트 라이브러리를 스케치북처럼 넘겨 보는 일관성 키트. 파리지앵 의상 20종, 2027 붉은 양의 해 새해 장면, 세배 시퀀스, 극장 의상 42세트와 블로그 인포그래픽 160장까지 샘플 보관소에 모았다.',c:'브랜드 자료실',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/quoka-character/'},
+ {no:57,slug:'just-vuild-tiles',t:'JUST VUILD 타일 스튜디오',d:'교사 AI 해커톤 JUST VUILD 현장용 — 팔찌 QR로 입장해 연구회 로고와 취향 타일 스무 조각으로 나만의 등록증을 꾸미고, 갤러리워크에서 마음에 든 팀에 타일 한 조각씩 응원을 보내는 참가자 체크인·응원 스튜디오. 빌더 보드 꾸미기와 팀 럭키드로우까지.',c:'행사',date:'2026.09',host:'workers.dev',url:'https://just-vuild-tiles.gottkf12087.workers.dev/'},
+ {no:56,slug:'samsisekki',t:'세 촌락 삼시세끼 차시창',d:'농촌·어촌·산지촌에서 하루 세 끼를 얻는 사람들 — 학년을 고르고 차시를 누르면 도입·전개·정리 화면이 뜨고, 활동 타이머·자료실·80분 축제판·정산 그래프까지 교실 TV에서 바로 돌리는 10차시 세 끼 축제 운영단 수업 진행판.',c:'주제 수업',date:'2026.09',host:'workers.dev',url:'https://samsisekki-app.gottkf12087.workers.dev/'},
+ {no:55,slug:'vivasam-creator',t:'쌤크리에이터 스튜디오 · 비바샘 연수 기획안 3편',d:'미리캔버스·브루·피지컬 AI 6차시 직무연수 기획안 세 편을 방송 큐시트처럼 — 상단 토글로 편을 바꾸고, 차시별 세그먼트·오프닝 멘트·촬영 메모까지 대본 패널로 넘겨 보는 ON AIR 슬라이드.',c:'연수·강의',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/vivasam-creator/',k:['비바샘']},
+ {no:54,slug:'ai-concept-theater',t:'쿼카 AI 개념극장',d:'"이거 왜 이래?" 하는 순간을 3분에 — 다음 토큰 예측·컨텍스트 창·할루시네이션부터 에이전트·MCP·프롬프트 주입, 어텐션·임베딩·RLHF, 모델 붕괴·온디바이스·AI 기본법까지 5시즌 40편(2026년 10월 전면 개편)에, 2026년 9월 말~10월 초 실제 AI 소식(새 모델·에이전트·실시간 아바타·워터마크·한국 정책)으로 배우는 시즌 777 30편을 더해 총 70편을 코드 애니메이션으로 보고, 만져 보고, 학생에게 할 한 문장까지 챙기는 선생님용 AI 원리 극장. 편마다 옷을 갈아입는 쿼카 해설자와 함께.',c:'연수·강의',date:'2026.10',host:'github.io',url:'https://gottkf1208.github.io/ai-concept-theater/'},
+ {no:53,slug:'vrew-talk',t:'브루 연수 전 40분 특강',d:'브루로 한 가지씩만 바꿔 만든 비교 영상 LAB 5장과 「나의 첫 AI 영상 설계도」 타이머까지 — 티셀파 워크숍 브루 연수 전 특강 강의안.',c:'연수·강의',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/vrew-talk/',k:['영상']},
+ {no:52,slug:'ai-video-onair',t:'AI 영상 ON AIR',d:'2026 미디어교육과 AI 영상 제작 흐름을 방송 편성표처럼 풀어낸 61장 교사용 웹 발표 — 진짜·AI 판별 퀴즈와 편집 모드까지.',c:'연수·강의',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/ai-video-onair/',k:['영상']},
+ {no:51,slug:'ai-video-media-edu',t:'AI 영상 미디어교육 2026',d:'국내외 미디어교육 동향부터 AI 영상 도구 22개 비교, 브루, AI 활용역량별 차이까지 — AI 영상 수업을 처음 여는 선생님을 위한 대시보드.',c:'연수·강의',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/ai-video-media-edu/',k:['영상']},
+ {no:50,slug:'quoka-studio',t:'AI 동화작가 데뷔 스튜디오 · 온라인학교',d:'내 마음이 책이 되는 순간 — 15차시 자기주도 여정으로 나만의 인성동화 한 권을 완성하는 온라인학교 업데이트판.',c:'주제 수업',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/quoka-studio/',k:['사회정서'],alt:[['이전 버전','https://gottkf1208.github.io/donghwa-studio/']]},
+ {no:49,slug:'feelofmomo',t:'momo · 나의 말랑한 마음 친구',d:'말랑이 친구를 3D로 만지고 감정을 섞으며 아침 3분 마음을 기록하는 사회정서교육 놀이터 — 감정 도감과 교사 통계까지.',c:'주제 수업',date:'2026.09',host:'workers.dev',url:'https://feelofmomo.gottkf12087.workers.dev/',k:['사회정서']},
+ {no:48,slug:'eurasia-express',t:'비바와 떠나는 통일 기차여행',d:'서울에서 유럽까지 — 철길 퍼즐·남북 요리·아리랑 연주 미션을 거쳐 여행 앨범을 완성하는 유라시아 횡단 통일 수업 게임.',c:'게임',date:'2026.09',host:'pages.dev',url:'https://eurasia-express.pages.dev/',k:['통일']},
+ {no:47,slug:'lifebot-build',t:'라이프봇 3D 조립실',d:'피아노 메트로놈·우리 반 심판·복도 안전 등대 — 레고 로봇 세 대를 3D로 돌려 조립하고 센서 데이터와 블록코딩까지 이어 보는 수업실.',c:'주제 수업',date:'2026.09',host:'workers.dev',url:'https://lifebot-build.gottkf12087.workers.dev'},
+ {no:46,slug:'idea-evoke',t:'EVOKE · 생각이 흐르는 수업',d:'교사가 사고 맥락을 설계하면 학생이 캔버스에서 생각을 펼치고 잇고 다듬는 브레인스토밍 수업 도구.',c:'교실 도구',date:'2026.09',host:'workers.dev',url:'https://idea-evoke.gottkf12087.workers.dev/'},
+ {no:45,slug:'quokka-blink-v4',t:'쿼카의 영어 깜빡이 · 네온',d:'깜빡이에 베이퍼웨이브 옷을 입히고, 배경 사진 업로드와 반 전체가 함께 그리고 맞히는 실시간 그림잇기까지 얹은 확장판.',c:'교실 도구',date:'2026.09',host:'pages.dev',url:'https://quokka-blink-v4.pages.dev'},
+ {no:44,slug:'lifebot',t:'LIFE-BOT 프로젝트',d:'사흘 동안 학교와 집의 불편을 찾아 기록하고, 그 관찰을 피지컬 AI 설계로 바꿔 가는 일곱 단계 탐구 웹앱.',c:'주제 수업',date:'2026.09',host:'pages.dev',url:'https://lifebot.pages.dev'},
+ {no:43,slug:'sel-training',t:'사회정서교육 AI 실습 도구 모음',d:'150분 연수의 산출물 세 벌 — 감정 데이터 대시보드와 후속학습 플래너, SAFE 영상 제작 패키지를 한 화면에서 열어요.',c:'연수·강의',date:'2026.09',host:'github.io',url:'https://gottkf1208.github.io/sel-training/',k:['사회정서']},
+ {no:42,slug:'vivasam-blink',t:'비바샘의 영어 깜빡이',d:'비상 초등 영어 5·6학년 단원 뱅크를 그대로 담고 비버 친구가 안내하는, 단원 카드에서 바로 수업이 열리는 자매 버전.',c:'교실 도구',date:'2026.08',host:'pages.dev',url:'https://vivasam-blink-v3.pages.dev',k:['비바샘'],alt:[['라이트 버전','https://vivasam-blink.pages.dev']]},
+ {no:41,slug:'quokka-blink',t:'쿼카의 영어 깜빡이',d:'단어 목록만 붙여넣으면 소개·깜빡이·퀴즈·팀 대결까지 수업 한 벌이 그대로 나오는 영어 단어 수업 웹앱.',c:'교실 도구',date:'2026.08',host:'pages.dev',url:'https://quokka-blink.pages.dev'},
+ {no:40,slug:'ethic-city',t:'윤리시티, 성적표의 비밀',d:'같은 문제 같은 시간인데 성적표가 다른 이유를 파헤치고, 우리 반의 공정한 규칙을 함께 정하는 40분짜리 실시간 AI 윤리 수업 게임.',c:'게임',date:'2026.08',host:'workers.dev',url:'https://ethic-city.gottkf12087.workers.dev',k:['AI 윤리'],alt:[['이전 버전 · AI 과제 배틀','https://ethic-city.higgsfield.app']]},
+ {no:39,slug:'sojunghan',t:'나에게 소중한 것',d:'1950년 기억 열차에 올라 소중한 것 열두 가지를 하나씩 내려놓으며 분단의 상실을 체험하는 특별차시 수업.',c:'주제 수업',date:'2026.08',host:'pages.dev',url:'https://sojunghan-2oa.pages.dev/',k:['통일']},
+ {no:38,slug:'tongil-train',t:'통일열차',d:'도덕 6학년 「통일 한반도의 어느 날」 다섯 차시를 통일열차 탑승 콘셉트로 묶은 디지털 수업 꾸러미.',c:'주제 수업',date:'2026.08',host:'higgsfield.app',url:'https://tongil-train.higgsfield.app/',k:['비바샘','통일']},
+ {no:37,slug:'quoka-calendar',t:'모여라, 쿼카 캘린더',d:'경기 쿼카연구회의 연수·행사 일정을 한곳에 모아 신청과 알림, 내 활동 기록까지 챙기는 연구회 전용 캘린더.',c:'쿼카연구회',date:'2026.08',host:'workers.dev',url:'https://quoka-calendar.gottkf12087.workers.dev',lock:true,alt:[['이전 버전','https://quokka-calendar.higgsfield.app']]},
  {no:36,slug:'asia-food-street',t:'ASIA FOOD STREET',d:'아시아 야시장에 나만의 음식점을 열고 영어로 세계 손님을 맞이하는 영어과 경영 시뮬레이션 게임.',c:'게임',date:'2026.07',host:'higgsfield.app',url:'https://asia-food-street.higgsfield.app'},
- {no:35,slug:'quoka-workflow',t:'연구 워크플로우 스튜디오',d:'진단부터 제목 수술실·킬링 키워드 랩·증거자료 맵·제출 응급실까지, 연구대회 보고서 완주를 옆에서 코치하는 교사용 워크스페이스.',c:'수업도구',date:'2026.07',host:'dumokquoka.com',url:'https://report.dumokquoka.com'},
- {no:34,slug:'prompt-seoga',t:'사서 선생님의 프롬프트 서가',d:'사서 선생님을 위한 학교 AI 프롬프트 86편 — 월별 도서관 살림과 저작권 도구까지 갖춘 두 번째 서가.',c:'생성기·프롬프트',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/prompt-seoga/'},
- {no:33,slug:'prompt-seojae',t:'선생님의 프롬프트 서재',d:'상담교사 1정 연수를 위한 학교 생성형 AI 프롬프트 85편 — 교육부·교육청 지침 열여섯 편을 근거로 엮은 서재.',c:'생성기·프롬프트',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/prompt-seojae/'},
- {no:32,slug:'alcohol-pairing',t:'만취능력자의 알콜페어링',d:'술 이름은 묻지 않아요 — 다섯 문항으로 오늘 하루를 읽어 전국 17개 시·도 특산주와 향토 안주 한 상을 골라 주는 추천 앱.',c:'일상·재미',date:'2026.07',host:'higgsfield.app',url:'https://alcohol-pairing.higgsfield.app'},
- {no:31,slug:'quokka-art-academy',t:'쿼카의 아트 아카데미',d:'그리고(DRAW)·움직이고(MOVE)·놀면서(PLAY) 배우는 디지털 아트 체험관 — 크레용 그림이 네온 무대로 입장해요.',c:'수업도구',date:'2026.07',host:'higgsfield.app',url:'https://quokka-art-academy.higgsfield.app/'},
- {no:30,slug:'memory-photo-studio',t:'우리 반 1학기 추억 사진관',d:'추억 배경을 고르고 사진과 그때의 마음 한 문장을 남기는 학급 추억 갤러리 — 인생네컷 찍기까지.',c:'수업도구',date:'2026.07',host:'netlify.app',url:'https://merry-melba-07d247.netlify.app/'},
- {no:29,slug:'kfta-insight',t:'KFTA 교권보호 데이터 인사이트',d:'한국교총 교권침해 상담 438건을 침해 주체·학교급·지역·소송비 지원까지 열 가지 섹션으로 분석한 대시보드.',c:'수업도구',date:'2026.07',host:'pages.dev',url:'https://kfta-insight.pages.dev/'},
+ {no:35,slug:'quoka-workflow',t:'연구 워크플로우 스튜디오',d:'진단부터 제목 수술실·킬링 키워드 랩·증거자료 맵·제출 응급실까지, 연구대회 보고서 완주를 옆에서 코치하는 교사용 워크스페이스.',c:'업무·연구',date:'2026.07',host:'dumokquoka.com',url:'https://report.dumokquoka.com',k:['연구대회'],lock:true},
+ {no:34,slug:'prompt-seoga',t:'사서 선생님의 프롬프트 서가',d:'사서 선생님을 위한 학교 AI 프롬프트 86편 — 월별 도서관 살림과 저작권 도구까지 갖춘 두 번째 서가.',c:'제작 도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/prompt-seoga/'},
+ {no:33,slug:'prompt-seojae',t:'선생님의 프롬프트 서재',d:'상담교사 1정 연수를 위한 학교 생성형 AI 프롬프트 85편 — 교육부·교육청 지침 열여섯 편을 근거로 엮은 서재.',c:'제작 도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/prompt-seojae/'},
+ {no:32,slug:'alcohol-pairing',t:'만취능력자의 알콜페어링',d:'술 이름은 묻지 않아요 — 다섯 문항으로 오늘 하루를 읽어 전국 17개 시·도 특산주와 향토 안주 한 상을 골라 주는 추천 앱.',c:'내 공간',date:'2026.07',host:'higgsfield.app',url:'https://alcohol-pairing.higgsfield.app'},
+ {no:31,slug:'quokka-art-academy',t:'쿼카의 아트 아카데미',d:'그리고(DRAW)·움직이고(MOVE)·놀면서(PLAY) 배우는 디지털 아트 체험관 — 크레용 그림이 네온 무대로 입장해요.',c:'교실 도구',date:'2026.07',host:'higgsfield.app',url:'https://quokka-art-academy.higgsfield.app/'},
+ {no:30,slug:'memory-photo-studio',t:'우리 반 1학기 추억 사진관',d:'추억 배경을 고르고 사진과 그때의 마음 한 문장을 남기는 학급 추억 갤러리 — 인생네컷 찍기까지.',c:'교실 도구',date:'2026.07',host:'netlify.app',url:'https://merry-melba-07d247.netlify.app/'},
+ {no:29,slug:'kfta-insight',t:'KFTA 교권보호 데이터 인사이트',d:'한국교총 교권침해 상담 438건을 침해 주체·학교급·지역·소송비 지원까지 열 가지 섹션으로 분석한 대시보드.',c:'업무·연구',date:'2026.07',host:'pages.dev',url:'https://kfta-insight.pages.dev/'},
  {no:28,slug:'naneun-quoka-arcade',t:'나는 QUOKA · 슈퍼데이트권 아케이드',d:'여덟 가지 아케이드 미니게임 중 네 개를 클리어하면 슈퍼데이트권을 발급하는 박람회 부스 게임.',c:'게임',date:'2026.07',host:'higgsfield.gg',url:'https://golden-zephyr-854.higgsfield.gg/'},
- {no:27,slug:'maeum-studio',t:'튼튼 마음근력 스튜디오',d:'6학년 체육 17개 제재에 한국형 사회정서교육(K-SEL)을 얹은 17차시 수업 운영 스튜디오.',c:'수업도구',date:'2026.07',host:'higgsfield.app',url:'https://maeum-studio.higgsfield.app'},
- {no:26,slug:'naneun-quoka',t:'나는 QUOKA · 쿼카의 솔로나라',d:'다섯 가지 미션으로 수업 스타일을 진단해 나에게 맞는 AI 에듀테크 짝을 찾아 주는 박람회 부스 체험앱.',c:'연수·행사',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/naneun-quoka/'},
- {no:25,slug:'teacher-ai-survey',t:'교사 AI 설문 분석 대시보드',d:'전국 교사 236명의 디지털·AI 도구 활용 설문을 역할 인식·도구 생태계까지 파고드는 연구 분석 대시보드.',c:'수업도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/teacher-ai-survey/'},
- {no:23,slug:'redmenta-dashboard',t:'레드멘타 평가 대시보드',d:'평가 결과 엑셀을 올리면 성취수준 분포·문항별 성취율·재지도 우선순위까지 브라우저 안에서 분석해 주는 교사용 대시보드.',c:'수업도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/redmenta-dashboard/'},
- {no:22,slug:'jiphap13-script',t:'집합13 발표 대본 뷰어',d:'“배움을 돌아보고, 성장을 설계하다” 연수 발표 대본을 타이머와 함께 슬라이드처럼 넘기는 발표자용 뷰어.',c:'연수·행사',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/jiphap13-script/'},
- {no:21,slug:'quoka-see-presenter',t:'SEE 피드백 발표자 뷰',d:'집합12 갤러리워크 안내 슬라이드 5장을 발표 대본과 나란히 놓고 키보드로 넘기는 발표자 화면.',c:'연수·행사',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quoka-see-presenter/'},
- {no:20,slug:'quoka-splash',t:'쿼카 스플래시',d:'체육 4-2 헤엄치기 단원을 지역 대회부터 국가대표 선발전까지, 3단 대회 커리어로 배우는 수영 웹게임.',c:'게임',date:'2026.07',host:'higgsfield.app',url:'https://quoka-splash.higgsfield.app',feat:true},
- {no:19,slug:'donghwa-studio',t:'AI 동화작가 데뷔 스튜디오',d:'차시별 실습 스튜디오와 캐릭터 프롬프트 생성기로 학생이 자기 마음을 담은 동화책을 완성하는 수업 허브.',c:'수업도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/donghwa-studio/'},
- {no:18,slug:'see-feedback',t:'갤러리워크 SEE 피드백',d:'SEE 문장틀로 동료 피드백을 주고받고 구글 시트 연동·PDF 저장까지 되는 연수용 피드백 앱.',c:'수업도구',date:'2026.07',host:'higgsfield.app',url:'https://see-feedback.higgsfield.app'},
- {no:17,slug:'quokka-tball',t:'쿼카 티볼 리그',d:'티볼 규칙을 미션 리그로 익히고 실전 경기까지 뛰어 보는 체육 수업용 웹게임.',c:'게임',date:'2026.07',host:'higgsfield.app',url:'https://quokka-tball.higgsfield.app',feat:true},
- {no:16,slug:'landmark-explorer',t:'세계 랜드마크 탐험대',d:'나라·도시를 검색해 평면 지도와 지구본에서 랜드마크와 위경도를 탐구하는 사회과 수업 웹앱.',c:'수업도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/landmark-explorer/'},
- {no:15,slug:'quokka-fighter',t:'쿼카 파이터',d:'쿼카요원이 쌍둥이 브라더스와 맞서는, 필살기 게이지를 갖춘 2D 격투 웹게임.',c:'게임',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokka-fighter/',feat:true},
- {no:14,slug:'quoka-onair',t:'QUOKA ON AIR',d:'발표 화면과 라이브 참여가 한 몸으로 움직이는 연구회 인터랙티브 발표 공간.',c:'연수·행사',date:'2026.07',host:'higgsfield.app',url:'https://quoka-onair.higgsfield.app'},
- {no:13,slug:'lumos-sel',t:'LUMOS 사회정서학습',d:'초등 3~6학년 교실을 위한 실시간 사회정서학습 도구 — 별칭 참여, 익명 집계, 10가지 마음 활동.',c:'수업도구',date:'2026.07',host:'higgsfield.app',url:'https://lumos-sel.higgsfield.app',feat:true},
- {no:12,slug:'quokacardmaker',t:'교과 활동 카드 생성기',d:'교과·학년군·카드 유형을 고르면 수업용 이미지 카드 프롬프트와 배치 코드까지 만들어 주는 빌더.',c:'생성기·프롬프트',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokacardmaker/'},
- {no:11,slug:'quokastorymaker',t:'동화 일러스트 생성기',d:'동화 제목·주인공·장면을 6단계로 입력하면 그림책 일러스트 프롬프트를 완성해 주는 꼬마 동화작가 도구.',c:'생성기·프롬프트',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokastorymaker/',feat:true},
- {no:10,slug:'ssamtcontents',t:'쌤티 과거시험 시제모음',d:'520개 콘텐츠 시제를 필터로 골라 보고 계기교육 달력과 연결하는 교사용 영감 웹앱.',c:'생성기·프롬프트',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/ssamtcontents/'},
- {no:9,slug:'quoka2026',t:'Q.U.O.K.A 연구회 랜딩',d:'연구회의 소개·핵심가치·로드맵·분과를 3D 인터랙티브로 담은 브랜드 원페이지.',c:'연구회·브랜드',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/quoka2026/'},
- {no:8,slug:'selgarden',t:'식물 키우기 협동대',d:'6학년 과학 ‘식물의 구조와 기능’을 주사위 자원 교환으로 배우는 카탄형 협력 보드게임.',c:'게임',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/selgarden/'},
- {no:7,slug:'applesel',t:'꽃가루 탐정단',d:'꽃의 구조와 꽃가루받이를 배우며 친구들과 협력해 사과농장을 구하는 초등 과학 게임.',c:'게임',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/applesel/',alt:[['이전 버전','https://gottkf1208.github.io/applefarm/%EA%BD%83%EA%B0%80%EB%A3%A8_%ED%83%90%EC%A0%95%EB%8B%A8.html']]},
+ {no:27,slug:'maeum-studio',t:'튼튼 마음근력 스튜디오',d:'6학년 체육 17개 제재에 한국형 사회정서교육(K-SEL)을 얹은 17차시 수업 운영 스튜디오.',c:'주제 수업',date:'2026.07',host:'higgsfield.app',url:'https://maeum-studio.higgsfield.app',k:['사회정서','체육']},
+ {no:26,slug:'naneun-quoka',t:'나는 QUOKA · 쿼카의 솔로나라',d:'다섯 가지 미션으로 수업 스타일을 진단해 나에게 맞는 AI 에듀테크 짝을 찾아 주는 박람회 부스 체험앱.',c:'행사',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/naneun-quoka/'},
+ {no:25,slug:'teacher-ai-survey',t:'교사 AI 설문 분석 대시보드',d:'전국 교사 236명의 디지털·AI 도구 활용 설문을 역할 인식·도구 생태계까지 파고드는 연구 분석 대시보드.',c:'업무·연구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/teacher-ai-survey/'},
+ {no:24,slug:'quoka-archive',t:'두목쿼카의 AI 작업실',d:'지금 보고 있는 이 사이트예요. 두목쿼카가 만든 웹앱을 전부 모아 두었어요.',c:'내 공간',date:'2026.07',host:'github.io',url:'',a:'두목쿼카의 코딩 아카이브',self:true},
+ {no:23,slug:'redmenta-dashboard',t:'레드멘타 평가 대시보드',d:'평가 결과 엑셀을 올리면 성취수준 분포·문항별 성취율·재지도 우선순위까지 브라우저 안에서 분석해 주는 교사용 대시보드.',c:'업무·연구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/redmenta-dashboard/'},
+ {no:22,slug:'jiphap13-script',t:'집합13 발표 대본 뷰어',d:'“배움을 돌아보고, 성장을 설계하다” 연수 발표 대본을 타이머와 함께 슬라이드처럼 넘기는 발표자용 뷰어.',c:'연수·강의',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/jiphap13-script/'},
+ {no:21,slug:'quoka-see-presenter',t:'SEE 피드백 발표자 뷰',d:'집합12 갤러리워크 안내 슬라이드 5장을 발표 대본과 나란히 놓고 키보드로 넘기는 발표자 화면.',c:'연수·강의',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quoka-see-presenter/'},
+ {no:20,slug:'quoka-splash',t:'쿼카 스플래시',d:'체육 4-2 헤엄치기 단원을 지역 대회부터 국가대표 선발전까지, 3단 대회 커리어로 배우는 수영 웹게임.',c:'게임',date:'2026.07',host:'higgsfield.app',url:'https://quoka-splash.higgsfield.app',k:['체육']},
+ {no:19,slug:'donghwa-studio',t:'AI 동화작가 데뷔 스튜디오',d:'차시별 실습 스튜디오와 캐릭터 프롬프트 생성기로 학생이 자기 마음을 담은 동화책을 완성하는 수업 허브.',c:'주제 수업',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/donghwa-studio/',k:['사회정서']},
+ {no:18,slug:'see-feedback',t:'갤러리워크 SEE 피드백',d:'SEE 문장틀로 동료 피드백을 주고받고 구글 시트 연동·PDF 저장까지 되는 연수용 피드백 앱.',c:'연수·강의',date:'2026.07',host:'higgsfield.app',url:'https://see-feedback.higgsfield.app'},
+ {no:17,slug:'quokka-tball',t:'쿼카 티볼 리그',d:'티볼 규칙을 미션 리그로 익히고 실전 경기까지 뛰어 보는 체육 수업용 웹게임.',c:'게임',date:'2026.07',host:'higgsfield.app',url:'https://quokka-tball.higgsfield.app',k:['체육']},
+ {no:16,slug:'landmark-explorer',t:'세계 랜드마크 탐험대',d:'나라·도시를 검색해 평면 지도와 지구본에서 랜드마크와 위경도를 탐구하는 사회과 수업 웹앱.',c:'주제 수업',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/landmark-explorer/'},
+ {no:15,slug:'quokka-fighter',t:'쿼카 파이터',d:'쿼카요원이 쌍둥이 브라더스와 맞서는, 필살기 게이지를 갖춘 2D 격투 웹게임.',c:'게임',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokka-fighter/'},
+ {no:14,slug:'quoka-onair',t:'QUOKA ON AIR',d:'발표 화면과 라이브 참여가 한 몸으로 움직이는 연구회 인터랙티브 발표 공간.',c:'쿼카연구회',date:'2026.07',host:'higgsfield.app',url:'https://quoka-onair.higgsfield.app'},
+ {no:13,slug:'lumos-sel',t:'LUMOS 사회정서학습',d:'초등 3~6학년 교실을 위한 실시간 사회정서학습 도구 — 별칭 참여, 익명 집계, 10가지 마음 활동.',c:'주제 수업',date:'2026.07',host:'higgsfield.app',url:'https://lumos-sel.higgsfield.app',k:['사회정서']},
+ {no:12,slug:'quokacardmaker',t:'교과 활동 카드 생성기',d:'교과·학년군·카드 유형을 고르면 수업용 이미지 카드 프롬프트와 배치 코드까지 만들어 주는 빌더.',c:'제작 도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokacardmaker/'},
+ {no:11,slug:'quokastorymaker',t:'동화 일러스트 생성기',d:'동화 제목·주인공·장면을 6단계로 입력하면 그림책 일러스트 프롬프트를 완성해 주는 꼬마 동화작가 도구.',c:'제작 도구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/quokastorymaker/'},
+ {no:10,slug:'ssamtcontents',t:'쌤티 과거시험 시제모음',d:'520개 콘텐츠 시제를 필터로 골라 보고 계기교육 달력과 연결하는 교사용 영감 웹앱.',c:'업무·연구',date:'2026.07',host:'github.io',url:'https://gottkf1208.github.io/ssamtcontents/'},
+ {no:9,slug:'quoka2026',t:'Q.U.O.K.A 연구회 랜딩',d:'연구회의 소개·핵심가치·로드맵·분과를 3D 인터랙티브로 담은 브랜드 원페이지.',c:'쿼카연구회',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/quoka2026/'},
+ {no:8,slug:'selgarden',t:'식물 키우기 협동대',d:'6학년 과학 ‘식물의 구조와 기능’을 주사위 자원 교환으로 배우는 카탄형 협력 보드게임.',c:'게임',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/selgarden/',k:['사회정서']},
+ {no:7,slug:'applesel',t:'꽃가루 탐정단',d:'꽃의 구조와 꽃가루받이를 배우며 친구들과 협력해 사과농장을 구하는 초등 과학 게임.',c:'게임',date:'2026.06',host:'github.io',url:'https://gottkf1208.github.io/applesel/',k:['사회정서'],alt:[['이전 버전','https://gottkf1208.github.io/applefarm/%EA%BD%83%EA%B0%80%EB%A3%A8_%ED%83%90%EC%A0%95%EB%8B%A8.html']]},
  {no:6,slug:'mathgame',t:'약수와 배수 두더지 잡기',d:'미션 숫자의 약수·배수 두더지만 골라 잡는 3단계 난이도의 초등 수학 게임.',c:'게임',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/mathgame/mole_game.html'},
- {no:5,slug:'mathtool',t:'MathEdu Toolkit',d:'GeoGebra·Desmos 등 수학 에듀테크 32종을 탐색하고 CBI 7단계 수업안까지 설계하는 수학교사용 플랫폼.',c:'수업도구',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/mathtool/'},
- {no:4,slug:'quokacheck',t:'연구회 회장 체크리스트',d:'교육연구회 회장의 분기별 업무 30항목을 점검하고 메모·백업까지 지원하는 운영 도구.',c:'연구회·브랜드',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/quokacheck/'},
- {no:3,slug:'warmword',t:'마음이야기 따뜻한 말 생성기',d:'학급 감정 CSV를 올리면 감정 분포 분석과 격려 메시지, SEL 활동 추천을 만들어 주는 담임용 도구.',c:'수업도구',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/warmword/'},
- {no:2,slug:'gtxmou',t:'손에 손잡고 · MOU 초대장',d:'교사크리에이터협회 경기지회와 5개 단체가 함께한 MOU 협약식 온라인 초대장.',c:'연수·행사',date:'2026.03',host:'github.io',url:'https://gottkf1208.github.io/gtxmou/invitation.html'},
- {no:1,slug:'quoka321',t:'IN BLOOM · 2026 총회',d:'서울교대에서 열린 쿼카연구회 2026 정기총회 ‘IN BLOOM’ 초대 페이지.',c:'연수·행사',date:'2026.03',host:'github.io',url:'https://gottkf1208.github.io/quoka321/',alt:[['초기 시안','https://gottkf1208.github.io/quoka0321/']]},
+ {no:5,slug:'mathtool',t:'MathEdu Toolkit',d:'GeoGebra·Desmos 등 수학 에듀테크 32종을 탐색하고 CBI 7단계 수업안까지 설계하는 수학교사용 플랫폼.',c:'업무·연구',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/mathtool/'},
+ {no:4,slug:'quokacheck',t:'연구회 회장 체크리스트',d:'교육연구회 회장의 분기별 업무 30항목을 점검하고 메모·백업까지 지원하는 운영 도구.',c:'쿼카연구회',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/quokacheck/'},
+ {no:3,slug:'warmword',t:'마음이야기 따뜻한 말 생성기',d:'학급 감정 CSV를 올리면 감정 분포 분석과 격려 메시지, SEL 활동 추천을 만들어 주는 담임용 도구.',c:'업무·연구',date:'2026.04',host:'github.io',url:'https://gottkf1208.github.io/warmword/',k:['사회정서']},
+ {no:2,slug:'gtxmou',t:'손에 손잡고 · MOU 초대장',d:'교사크리에이터협회 경기지회와 5개 단체가 함께한 MOU 협약식 온라인 초대장.',c:'행사',date:'2026.03',host:'github.io',url:'https://gottkf1208.github.io/gtxmou/invitation.html'},
+ {no:1,slug:'quoka321',t:'IN BLOOM · 2026 총회',d:'서울교대에서 열린 쿼카연구회 2026 정기총회 ‘IN BLOOM’ 초대 페이지.',c:'쿼카연구회',date:'2026.03',host:'github.io',url:'https://gottkf1208.github.io/quoka321/',alt:[['초기 시안','https://gottkf1208.github.io/quoka0321/']]},
 ];
+WORKS.forEach(w=>{ w.c = OLD[w.c] || w.c; if(!CATS[w.c]) w.c = '내 공간'; });
+WORKS.sort((a,b)=>b.no-a.no);
 
-const grid = document.getElementById('grid');
-const empty = document.getElementById('empty');
-const chipsBox = document.getElementById('chips');
-let cat = '전체', q = '';
-const pad = n => String(n).padStart(2,'0');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const addr = w => (w.url||'').replace(/^https?:\/\//,'').replace(/[#?].*$/,'').replace(/\/$/,'');
 
-const EYE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>`;
-const EYEOFF = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6c2 0 3.7.55 5.1 1.3M22 12s-3.5 6-10 6c-2 0-3.7-.55-5.1-1.3M4 20 20 4"/></svg>`;
-const TRASH = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v5M14 11v5M6 7l1 12h10l1-12M9 7V5h6v2"/></svg>`;
-
-function card(w, i){
-  const [bg, fg] = CATS[w.c];
-  const dot = HOSTDOT[w.host] || '#7D6C33';
-  const hiddenNow = isHidden(w.slug);
-  const link = w.self
-    ? `<span class="here">지금 여기</span>`
-    : `<span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M9 7h8v8"/></svg></span>`;
-  const title = w.self
-    ? `<a href="#top" aria-label="${w.t}">${w.t}</a>`
-    : `<a href="${w.url}" target="_blank" rel="noopener" aria-label="${w.t} 새 탭에서 열기">${w.t}</a>`;
-  const alt = w.alt ? `<div class="alt">${w.alt.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]} ↗</a>`).join(' · ')}</div>` : '';
-  const adm = admin ? `<div class="adm">
-      <button type="button" class="ab" data-act="${hiddenNow?'unhide':'hide'}" data-slug="${w.slug}" title="${hiddenNow?'다시 보이기':'숨김'}" aria-label="${w.t} ${hiddenNow?'다시 보이기':'숨김'}">${hiddenNow?EYE:EYEOFF}</button>
-      <button type="button" class="ab ab-del" data-act="delete" data-slug="${w.slug}" title="삭제" aria-label="${w.t} 삭제">${TRASH}</button>
-    </div>` : '';
-  const badge = (admin && hiddenNow) ? `<span class="hbadge">숨김 중</span>` : '';
-  return `<article class="card enter${admin&&hiddenNow?' is-hidden':''}" id="card-${w.slug}" style="--i:${i}">
-    <div class="thumb">${badge}${adm}<img src="thumbs/${w.slug}.webp" alt="${w.t} 화면" loading="lazy" width="800" height="500"></div>
-    <div class="cbody">
-      <div class="cmeta"><span class="cat" style="background:${bg};color:${fg}">${w.c}</span><span class="idx">No.${pad(w.no)} · ${w.date}</span></div>
-      <h3>${title}</h3>
-      <p>${w.d}</p>
-      ${alt}
-      <div class="cfoot"><span class="host"><i style="background:${dot}"></i>${w.host}</span>${link}</div>
-    </div>
-  </article>`;
+/* ── 찾기 ── 띄어쓰기는 무시하고, 초성만 넣어도 찾는다 */
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const flat = s => s.toLowerCase().replace(/[\s·.,'"“”‘’「」『』()\-–—!?:|/]/g,'');
+const cho = s => [...s].map(ch=>{ const n = ch.charCodeAt(0)-44032; return n>=0 && n<11172 ? CHO[Math.floor(n/588)] : ch; }).join('');
+WORKS.forEach(w=>{
+  w._t = flat(w.t); w._c = cho(w._t);
+  w._m = flat([w.a||'', w.c, (w.k||[]).join(' '), w.slug, addr(w)].join(' '));
+  w._d = flat(w.d);
+});
+/* 제목 > 예전 이름·분류·주제어·주소 > 설명 순서로 앞에 보여 준다 */
+function score(w, text){
+  let total = 0;
+  for(const p of text.split(/\s+/).map(flat).filter(Boolean)){
+    const i = w._t.indexOf(p);
+    const s = i===0 ? 5 : i>0 ? 4 : /^[ㄱ-ㅎ]+$/.test(p) && w._c.includes(p) ? (w._c.startsWith(p)?5:4) : w._m.includes(p) ? 3 : w._d.includes(p) ? 1 : 0;
+    if(!s) return 0;
+    total += s;
+  }
+  return total;
 }
 
-let first = true;
+/* ── 화면 상태 ── */
+let cat = '전체', q = '', word = '', found = [];
+let view = store.get('qa_view', null) || (matchMedia('(max-width:760px)').matches ? 'rows' : 'tiles');
+let favs = store.get('qa_favs', []);
+if(!Array.isArray(favs)) favs = [];
+
+const svg = (n, w, d) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  star: svg(17,2.1,'<path d="m12 3.5 2.600 5.400 5.900.800-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.800z"/>'),
+  info: svg(18,2.200,'<circle cx="12" cy="12" r="9"/><path d="M12 11.500v5M12 7.800v.1"/>'),
+  lock: svg(13,2.800,'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  eye: svg(15,2.200,'<path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.600"/>'),
+  eyeoff: svg(15,2.200,'<path d="M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6S2 12 2 12ZM4 20 20 4"/>'),
+  trash: svg(15,2.200,'<path d="M4 7h16M10 11v5M14 11v5M6 7l1 12h10l1-12M9 7V5h6v2"/>'),
+  x: svg(17,2.800,'<path d="M6 6l12 12M18 6 6 18"/>')
+};
+
+function item(w, main){
+  const off = admin && isHidden(w.slug), t = esc(w.t);
+  const link = w.self ? `<a href="#top">${t}</a>` : `<a href="${esc(w.url)}" target="_blank" rel="noopener" title="${t}">${t}</a>`;
+  const adm = admin ? `<div class="adm"><button type="button" data-act="${off?'unhide':'hide'}" title="${off?'다시 보이기':'숨기기'}" aria-label="${t} ${off?'다시 보이기':'숨기기'}">${off?I.eye:I.eyeoff}</button><button type="button" class="del" data-act="delete" title="삭제" aria-label="${t} 삭제">${I.trash}</button></div>` : '';
+  const info = `<button type="button" class="ib info" data-info aria-label="${t} 설명 보기" title="설명 보기">${I.info}</button>`;
+  const star = `<button type="button" class="ib star" data-fav aria-pressed="${favs.includes(w.slug)}" aria-label="${t} 즐겨찾기" title="즐겨찾기">${I.star}</button>`;
+  const th = `<div class="th"><img src="thumbs/${w.slug}.webp" alt="" loading="lazy" decoding="async" width="800" height="500">${w.lock?`<span class="lockmark" title="코드나 로그인이 필요해요">${I.lock}</span>`:''}</div>`;
+  const tx = `<div class="tx"><h3>${link}</h3><p class="ds">${esc(w.d)}</p></div>`;
+  return `<article class="it${off?' off':''}" data-slug="${w.slug}"${main?` id="card-${w.slug}"`:''}>`
+    + (view==='rows' ? `${th}${tx}<div class="acts">${adm}${info}${star}</div>` : `${th}${adm}<div class="tw">${tx}${star}</div>${info}`) + `</article>`;
+}
+function pic(c){
+  const [x,y,s] = CATS[c].pic, k = 42/s;
+  return `<span class="pic" aria-hidden="true" style="background-size:${1920*k}px ${400*k}px;background-position:${-x*k}px ${-y*k}px"></span>`;
+}
+const cards = (list, main) => `<div class="grid">${list.map(w=>item(w,main)).join('')}</div>`;
+const section = (title, desc, icon, list, main) => `<section class="sec"><div class="sec-h">${icon}<div><h2>${title}<span>${list.length}</span></h2><p>${desc}</p></div></div>${cards(list,main)}</section>`;
+const favSection = (list, main) => section('즐겨찾기', '이 기기에만 저장돼요', '<span class="pic face" aria-hidden="true"></span>', list, main);
+
 function render(){
-  const list = gridWorks().filter(w =>
-    (cat==='전체' || w.c===cat) &&
-    (!q || (w.t+w.d+w.c+w.slug).toLowerCase().includes(q)));
-  /* 자기 자신 카드는 맨 끝으로 — 프라임 슬롯은 진짜 작품에게 */
-  list.sort((a,b)=>(a.self?1:0)-(b.self?1:0));
-  grid.innerHTML = list.map((w,i)=>card(w, first?i:0)).join('');
-  if(!first) grid.querySelectorAll('.card').forEach(el=>el.classList.remove('enter'));
-  empty.hidden = list.length>0;
-  first = false;
-}
-function setCat(name){
-  cat = name;
-  chipsBox.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c.textContent.startsWith(name)));
-}
-
-function chips(){
-  chipsBox.querySelectorAll('.chip').forEach(c=>c.remove());
-  const pool = gridWorks();
-  const counts = {'전체':pool.length};
-  pool.forEach(w=>counts[w.c]=(counts[w.c]||0)+1);
-  const names = ['전체',...Object.keys(CATS)];
-  names.reverse().forEach(name=>{
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.setAttribute('aria-pressed', name===cat);
-    b.innerHTML = `${name}<span class="n">${counts[name]||0}</span>`;
-    b.onclick = ()=>{ cat=name; chipsBox.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); render(); };
-    chipsBox.insertBefore(b, chipsBox.firstChild);
-  });
+  const pool = shown(), query = q || word;
+  const favList = favs.map(s=>pool.find(w=>w.slug===s)).filter(Boolean);
+  if(cat==='즐겨찾기' && !favList.length) cat = '전체';
+  let html = '';
+  if(query){
+    found = pool.map(w=>[q ? score(w,q) : +(w.k||[]).includes(word), w]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0] || b[1].no-a[1].no).map(x=>x[1]);
+    if(found.length) html = `<section class="sec flat">${cards(found,true)}</section>`;
+    $('result').innerHTML = `<b>${esc(query)}</b> ${found.length}개${q?'. Enter를 누르면 첫 번째가 열려요.':''}`;
+  }else if(cat==='즐겨찾기'){
+    found = favList; html = favSection(found, true);
+  }else if(cat!=='전체'){
+    found = pool.filter(w=>w.c===cat);
+    html = section(cat, CATS[cat].d, pic(cat), found, true);
+  }else{
+    found = pool;
+    if(favList.length) html += favSection(favList, false);
+    for(const c in CATS){ const l = pool.filter(w=>w.c===c); if(l.length) html += section(c, CATS[c].d, pic(c), l, true); }
+  }
+  $('list').className = view;
+  $('list').innerHTML = html;
+  $('result').hidden = !query || !found.length;
+  $('empty').hidden = found.length>0;
+  $('clear').hidden = !q;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
+  nav(pool, favList.length);
 }
 
-document.getElementById('q').addEventListener('input', e=>{
-  q = e.target.value.trim().toLowerCase();
-  if(q && cat!=='전체') setCat('전체');   /* 갈래에 갇힌 조용한 0건 방지 */
-  render();
+function nav(pool, favN){
+  const n = {'전체':pool.length, '즐겨찾기':favN};
+  pool.forEach(w=>n[w.c]=(n[w.c]||0)+1);
+  const on = c => !q && !word && c===cat;
+  const names = Object.keys(CATS), tabs = $('tabs'), left = tabs.scrollLeft;
+  tabs.innerHTML = ['전체', ...(favN?['즐겨찾기']:[]), ...names].map(c=>`<button type="button" class="tab" data-cat="${c}" aria-pressed="${on(c)}">${c}<span>${n[c]||0}</span></button>`).join('');
+  tabs.scrollLeft = left;
+  const room = $('room');
+  if(!room.querySelector('.spot')) room.insertAdjacentHTML('beforeend', names.map(c=>`<button type="button" class="spot" data-cat="${c}" style="left:${CATS[c].at[0]}%;top:${CATS[c].at[1]}%">${c}<span></span></button>`).join(''));
+  room.querySelectorAll('.spot').forEach(s=>{ s.setAttribute('aria-pressed', on(s.dataset.cat)); s.lastElementChild.textContent = n[s.dataset.cat]||0; });
+  const words = $('words');
+  if(!words.firstChild) words.innerHTML = WORDS.map(k=>`<button type="button" data-word="${k}">${k}</button>`).join('');
+  words.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.word===word));
+}
+
+/* 목록이 바뀌면 검색 막대가 화면 위에 붙는 자리로 맞춘다 */
+function toList(force){
+  const y = $('roomScroll').offsetHeight;
+  if(force || scrollY > y) window.scrollTo({top:y, behavior:force?'smooth':'instant'});
+}
+function go(next, force){
+  cat = next.cat || '전체'; q = next.q || ''; word = next.word || '';
+  if(!next.typing) $('q').value = q;
+  render(); toList(force);
+  const t = $('tabs').querySelector('[aria-pressed="true"]');
+  $('tabs').scrollTo({left: t ? t.offsetLeft-$('tabs').offsetLeft-60 : 0, behavior:'smooth'});
+}
+$('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  go({cat:b.dataset.cat});
+  $('tabs').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
 });
-document.getElementById('resetAll').addEventListener('click', ()=>{
-  document.getElementById('q').value = ''; q = ''; setCat('전체'); render();
+$('room').addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  if(b.getAttribute('aria-pressed')==='true') go({}); else go({cat:b.dataset.cat}, true);
 });
-
-/* ── featured carousel ── */
-let FEAT = [];
-const stage = document.getElementById('stage');
-const dots = document.getElementById('dots');
-let cur = 0, timer = null;
-function show(i){
-  if(!FEAT.length) return;
-  cur = i;
-  stage.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on', j===i));
-  dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current', j===i));
-  const w = FEAT[i];
-  document.getElementById('cap-t').textContent = w.t;
-  document.getElementById('cap-d').textContent = w.d;
-  document.getElementById('cap-a').href = w.url;
-}
-function auto(){ clearInterval(timer); if(FEAT.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(()=>show((cur+1)%FEAT.length), 5000); }
-let featKey = null;
-function buildCarousel(){
-  const items = visibleWorks().filter(w=>w.feat);
-  const key = items.map(w=>w.slug).join(',');
-  if(key === featKey) return;
-  featKey = key;
-  FEAT = items;
-  const feature = document.querySelector('.feature');
-  clearInterval(timer);
-  if(!FEAT.length){ feature.style.display='none'; return; }
-  feature.style.display='';
-  stage.innerHTML = FEAT.map((w,i)=>`<img src="thumbs/${w.slug}.webp" alt="${w.t}" ${i?'loading="lazy"':''} class="${i===0?'on':''}">`).join('');
-  dots.innerHTML = FEAT.map((w,i)=>`<button role="tab" aria-current="${i===0}" aria-label="${w.t}" data-i="${i}"></button>`).join('');
-  show(0); auto();
-}
-dots.addEventListener('click', e=>{ const b = e.target.closest('button'); if(b){ show(+b.dataset.i); auto(); } });
-document.querySelector('.feature').addEventListener('mouseenter', ()=>clearInterval(timer));
-document.querySelector('.feature').addEventListener('mouseleave', auto);
-
-/* ── rail scroller ── */
-const rail = document.getElementById('rail');
-function buildRail(){
-  rail.innerHTML = visibleWorks().filter(w=>!w.self).map(w=>
-    `<a class="rcard" href="#card-${w.slug}" title="${w.t}" aria-label="${w.t} 카드로 이동">
-      <img src="thumbs/${w.slug}.webp" alt="" loading="lazy" width="800" height="500">
-      <span class="rt"><div><h3>${w.t}</h3><p>No.${pad(w.no)} · ${w.date}</p></div><i></i></span>
-    </a>`).join('');
-}
-rail.addEventListener('click', ()=>{
-  /* 필터가 걸려 있으면 대상 카드가 없을 수 있으니 먼저 전체로 복원 */
-  if(cat!=='전체' || q){ document.getElementById('q').value=''; q=''; setCat('전체'); render(); }
+$('words').addEventListener('click', e=>{
+  const b = e.target.closest('[data-word]'); if(b) go({word: b.dataset.word===word ? '' : b.dataset.word});
 });
-document.getElementById('railPrev').onclick = ()=>rail.scrollBy({left:-644,behavior:'smooth'});
-document.getElementById('railNext').onclick = ()=>rail.scrollBy({left:644,behavior:'smooth'});
+$('q').addEventListener('input', e=>go({q:e.target.value.trim(), typing:true}));
+$('q').addEventListener('keydown', e=>{
+  if(e.isComposing) return;
+  if(e.key==='Enter' && q && found[0] && found[0].url) window.open(found[0].url, '_blank', 'noopener');
+  if(e.key==='Escape'){ e.preventDefault(); if(e.target.value) go({}); else e.target.blur(); }
+});
+$('clear').addEventListener('click', ()=>{ go({}); $('q').focus(); });
+$('resetAll').addEventListener('click', ()=>go({}));
+document.addEventListener('keydown', e=>{
+  if(e.key!=='/' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(document.querySelector('dialog[open]') || document.documentElement.classList.contains('locked')) return;
+  e.preventDefault(); $('q').focus(); $('q').select();
+});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click', ()=>{ view = b.dataset.view; store.set('qa_view', view); render(); }));
+
+/* ── 카드 안 버튼 ── */
+$('list').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const slug = b.closest('.it').dataset.slug;
+  if('fav' in b.dataset) toggleFav(slug);
+  else if('info' in b.dataset) openSheet(WORKS.find(w=>w.slug===slug));
+  else if(b.dataset.act){
+    if(b.dataset.act==='delete' && !confirm('이 작품을 목록에서 뺄까요?\n관리 모드 맨 아래 "삭제한 작품"에서 되돌릴 수 있어요.')) return;
+    doAction(b.dataset.act, slug);
+  }
+});
+function toggleFav(slug){
+  const card = () => document.getElementById('card-'+slug);
+  const add = !favs.includes(slug), before = card()?.getBoundingClientRect().top;
+  favs = add ? [...favs, slug] : favs.filter(s=>s!==slug);
+  store.set('qa_favs', favs); render();
+  /* 위에 즐겨찾기 칸이 생기거나 사라져도 보던 카드는 제자리에 있게 한다 */
+  const el = card();
+  if(el && before !== undefined && scrollY > 0) window.scrollBy({top:el.getBoundingClientRect().top-before, behavior:'instant'});
+  el?.querySelector('[data-fav]').focus({preventScroll:true});
+  toast(add ? '즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요');
+}
+
+/* ── 자세히 보기 ── */
+const sheet = $('sheet');
+function openSheet(w){
+  const [y, m] = w.date.split('.');
+  sheet.innerHTML = `<button type="button" class="x" data-x aria-label="닫기">${I.x}</button>
+    <img class="big" src="thumbs/${w.slug}.webp" alt="${esc(w.t)} 화면" width="800" height="500">
+    <div class="in"><h2 id="sheetT">${esc(w.t)}</h2>
+    <p class="mt">${w.c}, ${y}년 ${+m}월${w.url?`<br>${esc(addr(w))}`:''}${w.lock?'<br>코드나 로그인이 필요한 곳이에요':''}</p>
+    <p class="dd">${esc(w.d)}</p>
+    <div class="go">${w.url?`<a class="btn main" href="${esc(w.url)}" target="_blank" rel="noopener">열기</a><button type="button" class="btn" data-copy>주소 복사</button>`:''}<button type="button" class="btn" data-f>${favs.includes(w.slug)?'즐겨찾기에서 빼기':'즐겨찾기에 넣기'}</button></div>
+    ${w.alt?`<div class="al">${w.alt.map(a=>`<a href="${esc(a[1])}" target="_blank" rel="noopener">${esc(a[0])}</a>`).join('')}</div>`:''}</div>`;
+  sheet.onclick = async e=>{
+    if(e.target===sheet || e.target.closest('[data-x]')) return sheet.close();
+    const c = e.target.closest('[data-copy]');
+    if(c){ try{ await navigator.clipboard.writeText(w.url); c.textContent = '복사했어요'; }catch(err){ prompt('이 주소를 복사해 주세요', w.url); } }
+    if(e.target.closest('[data-f]')){ sheet.close(); toggleFav(w.slug); }
+  };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
 
 /* ── 관리 모드 ── */
-const delzone = document.getElementById('delzone');
-const adminBar = document.getElementById('adminBar');
-const modal = document.getElementById('adminModal');
-const toastEl = document.getElementById('toast');
+const delzone = $('delzone'), pwBox = $('pw');
 let toastT = null;
-function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>toastEl.classList.remove('on'), 2800); }
-function cacheState(){ try{ localStorage.setItem('qa_state', JSON.stringify(srv)); }catch(e){} }
-
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2400); }
 function applyAll(){
-  const n = visibleWorks().length;
-  document.getElementById('navCount').textContent = n;
-  document.getElementById('statWorks').textContent = n;
-  chips(); buildRail(); buildCarousel(); render(); renderDelzone();
-  adminBar.hidden = !admin;
-  document.getElementById('adminBtn').textContent = admin ? '관리 종료' : '관리';
+  render(); renderDelzone();
+  $('adminBar').hidden = !admin;
+  $('adminBtn').textContent = admin ? '관리 끝내기' : '관리';
 }
-
 function renderDelzone(){
   const dels = WORKS.filter(w=>isDeleted(w.slug));
-  if(!admin || !dels.length){ delzone.hidden = true; delzone.innerHTML = ''; return; }
-  delzone.hidden = false;
-  delzone.innerHTML = `<div class="sect" style="margin-top:36px"><h2>삭제된 작품</h2><span class="sub">공개 화면에서 빠져 있어요 · 언제든 복원할 수 있어요</span></div>
-    <div class="delrow">` + dels.map(w=>`<span class="delchip">${w.t}<button type="button" data-slug="${w.slug}">복원</button></span>`).join('') + `</div>`;
+  delzone.hidden = !admin || !dels.length;
+  delzone.innerHTML = delzone.hidden ? '' : `<section class="sec"><div class="sec-h"><div><h2>삭제한 작품<span>${dels.length}</span></h2><p>방문자에게는 보이지 않아요</p></div></div><div class="delrow">${dels.map(w=>`<span class="delchip">${esc(w.t)}<button type="button" data-slug="${w.slug}">되돌리기</button></span>`).join('')}</div></section>`;
 }
 delzone.addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) doAction('restore', b.dataset.slug); });
 
+async function api(body){
+  const r = await fetch(API+'/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  return r.json();
+}
 async function doAction(action, slug){
   try{
-    const r = await fetch(API+'/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password: adminPw, action, slug})});
-    const j = await r.json();
+    const j = await api({password:adminPw, action, slug});
     if(!j.ok){
-      if(j.code==='bad_password'){ logout(); toast('비밀번호가 맞지 않아요 — 다시 로그인해 주세요'); }
-      else toast('처리하지 못했어요 · 잠시 후 다시 시도해 주세요');
+      if(j.code==='bad_password'){ logout(); toast('비밀번호가 달라요. 다시 들어와 주세요.'); }
+      else toast('저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요.');
       return;
     }
-    srv = j.state; cacheState(); applyAll();
-    toast({hide:'숨겼어요 · 방문자에게 보이지 않아요', unhide:'다시 보이게 했어요', delete:'삭제했어요 · 아래 "삭제된 작품"에서 복원할 수 있어요', restore:'복원했어요'}[action] || '저장했어요');
-  }catch(e){ toast('서버에 연결하지 못했어요'); }
+    srv = j.state; store.set('qa_state', srv); applyAll();
+    toast({hide:'숨겼어요', unhide:'다시 보이게 했어요', delete:'삭제했어요. 맨 아래에서 되돌릴 수 있어요.', restore:'되돌렸어요'}[action]);
+  }catch(e){ toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요.'); }
 }
-
 function logout(){ admin = false; adminPw = ''; sessionStorage.removeItem('qa_pw'); applyAll(); }
-
 async function login(pw, silent){
-  const err = document.getElementById('pwErr');
-  err.textContent = '';
+  $('pwErr').textContent = '';
   try{
-    const r = await fetch(API+'/api/admin', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password: pw, action:'verify'})});
-    const j = await r.json();
+    const j = await api({password:pw, action:'verify'});
     if(j.ok){
       admin = true; adminPw = pw; sessionStorage.setItem('qa_pw', pw);
-      srv = j.state; cacheState(); modal.hidden = true; applyAll();
+      srv = j.state; store.set('qa_state', srv); if(pwBox.open) pwBox.close(); applyAll();
       if(!silent) toast('관리 모드로 들어왔어요');
-    } else {
+    }else{
       sessionStorage.removeItem('qa_pw');
-      if(!silent) err.textContent = '비밀번호가 맞지 않아요';
+      if(!silent) $('pwErr').textContent = '비밀번호가 달라요.';
     }
-  }catch(e){ if(!silent) err.textContent = '서버에 연결하지 못했어요'; }
+  }catch(e){ if(!silent) $('pwErr').textContent = '서버에 연결하지 못했어요.'; }
 }
-
-document.getElementById('adminBtn').addEventListener('click', ()=>{
+$('adminBtn').addEventListener('click', ()=>{
   if(admin){ logout(); toast('관리 모드를 끝냈어요'); return; }
-  modal.hidden = false;
-  const inp = document.getElementById('pwInput');
-  inp.value = ''; document.getElementById('pwErr').textContent = '';
-  setTimeout(()=>inp.focus(), 50);
+  $('pwInput').value = ''; $('pwErr').textContent = ''; pwBox.showModal(); $('pwInput').focus();
 });
-document.getElementById('pwForm').addEventListener('submit', e=>{ e.preventDefault(); login(document.getElementById('pwInput').value, false); });
-document.getElementById('pwCancel').addEventListener('click', ()=>{ modal.hidden = true; });
-modal.addEventListener('click', e=>{ if(e.target === modal) modal.hidden = true; });
-document.getElementById('adminExit').addEventListener('click', ()=>{ logout(); toast('관리 모드를 끝냈어요'); });
+$('pwForm').addEventListener('submit', e=>{ e.preventDefault(); login($('pwInput').value, false); });
+$('pwCancel').addEventListener('click', ()=>pwBox.close());
+pwBox.addEventListener('click', e=>{ if(e.target===pwBox) pwBox.close(); });
+$('adminExit').addEventListener('click', ()=>{ logout(); toast('관리 모드를 끝냈어요'); });
 
-grid.addEventListener('click', e=>{
-  const b = e.target.closest('.ab');
-  if(!b) return;
-  e.preventDefault(); e.stopPropagation();
-  const act = b.dataset.act;
-  if(act==='delete' && !confirm('이 작품을 목록에서 삭제할까요?\n(관리 모드 하단 "삭제된 작품"에서 언제든 복원할 수 있어요)')) return;
-  doAction(act, b.dataset.slug);
-});
-
-/* ── boot ── */
-applyAll();
+/* ── 시작 ── */
+function centerRoom(){ const r = $('roomScroll'); r.scrollLeft = (r.scrollWidth-r.clientWidth)/2; }
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bar', $('bar').offsetHeight+'px')).observe($('bar'));
+applyAll(); centerRoom();
+/* 주소 끝에 #card-이름 을 붙이면 그 카드로 바로 간다 */
+if(location.hash.startsWith('#card-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
 fetch(API+'/api/state').then(r=>r.json()).then(s=>{
-  if(s && Array.isArray(s.hidden) && Array.isArray(s.deleted)){ srv = s; cacheState(); applyAll(); }
+  if(okState(s) && JSON.stringify(s)!==JSON.stringify(srv)){ srv = s; store.set('qa_state', srv); applyAll(); }
 }).catch(()=>{});
 const savedPw = sessionStorage.getItem('qa_pw');
 if(savedPw) login(savedPw, true);
