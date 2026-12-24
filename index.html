@@ -6,7 +6,7 @@
 <script>
 /* 입장코드 게이트 — 코드 원문은 넣지 않고 PBKDF2 해시만 둔다. 이 기기에서 이미 통과했으면 깜빡임 없이 바로 연다.
    코드를 바꾸는 법은 README의 "입장코드" 참고. */
-window.QA_GATE = {salt:'3b76f0c5d968b97e3813351e93a64c15', iter:200000, hash:'f79dbae0d366aeb2138a410ade7b39e39367357357f02bc515d3276d885cde86'};
+window.QA_GATE = {salt:'457d5f9cd7ff89d3fd8c7b06619944bd', iter:200000, hash:'3ee9e7f44e7d31c4d93af83b182774b9223ccc29fdd5c61fbf2a8cb3fe40975a'};
 try{ if(localStorage.getItem('qa_gate') === QA_GATE.hash) document.documentElement.classList.remove('locked'); }catch(e){}
 </script>
 <title>두목쿼카의 AI 작업실</title>
@@ -261,7 +261,7 @@ html.locked .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)
   <form id="gateForm" autocomplete="off">
     <h1>두목쿼카의<br>AI 작업실</h1>
     <p>입장코드를 넣으면 작업실 문이 열려요.</p>
-    <input class="fld" type="text" id="gateInput" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="입장코드" aria-label="입장코드">
+    <input class="fld" type="text" id="gateInput" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="입장코드" aria-label="입장코드">
     <div class="err" id="gateErr" role="alert"></div>
     <button type="submit" class="btn main" id="gateBtn">들어가기</button>
     <noscript><p>자바스크립트를 켜야 들어올 수 있어요.</p></noscript>
