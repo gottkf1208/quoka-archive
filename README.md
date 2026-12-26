@@ -2,7 +2,7 @@
 
 두목쿼카 × Claude — 함께 만들어 온라인에 올린 웹앱을 모아 둔 사이트.
 
-- 라이브: https://gottkf1208.github.io/quoka-archive/ (배포 브랜치는 `main`)
+- 라이브: https://archive.dumokquoka.com/ (배포 브랜치는 `main`)
 - 정적 단일 페이지 (`index.html`) + 실사 스크린샷 썸네일 (`thumbs/*.webp`)
 
 ## 새 작품 올리기
