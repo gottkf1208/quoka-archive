@@ -23,11 +23,11 @@ const front=w=>`<span class="fr">베이커가<br>쿼카연구회</span>
   <span class="to">${sp(w,'env')}<i></i></span>`;
 const back=w=>`${sp(w,'hd','h2')}<div class="bd" data-f="p">${para(w.p)}</div>
    <dl><dt>언제</dt><dd>2027년 1월 23일 토요일 오후 2시부터 5시까지<br>${sp(w,'at')}</dd><dt>어디서</dt><dd>경기 과천시 과천대로2길 54, 대강당</dd>${w.wear?`<dt>옷차림</dt><dd>${sp(w,'wear')}</dd>`:''}${w.take?`<dt>준비물</dt><dd>${sp(w,'take')}</dd>`:''}</dl><div class="sg">${sp(w,'sg')}<i></i></div>`;
-const plan=`<h2>그날 순서</h2><ol>${DAY.map(([t,n,d])=>`<li><time>${t}</time><b>${n}</b><span>${d}</span></li>`).join('')}</ol><p class="nt">모두 오후이고, 시각은 조금 바뀔 수 있습니다</p>`;
+const plan=`<h2>총회 식순</h2><p class="wn">1월 23일 토요일 오후 2시, 과천대로2길 54 대강당</p><ol>${DAY.map(([t,n,d])=>`<li><time>${t}</time><b>${n}</b><span>${d}</span></li>`).join('')}</ol><p class="nt">모두 오후이고, 시각은 조금 바뀔 수 있습니다</p>`;
 // 글이 길어지면 글자를 조금씩 줄여 봉투와 카드 안에 맞춥니다. 그래도 넘치면 false.
 function snug(root){let ok=true;const A=root.querySelector('.addr'),C=root.querySelector('.cb');
  for(const [q,lo] of [['.to',.55],['.org',.8],['.fm',.8]]){const x=A.querySelector(q),t=x&&x.querySelector('[data-f]');if(!t)continue;let z=1;x.style.removeProperty('--z');while(t.offsetWidth>A.clientWidth*.84&&z>lo){z-=.04;x.style.setProperty('--z',z)}if(t.offsetWidth>A.clientWidth*.84)ok=false}
- const g=C.querySelector('.sg'),over=()=>g.offsetTop+g.offsetHeight>C.clientHeight-parseFloat(getComputedStyle(C).paddingBottom)+1||[...C.querySelectorAll('[data-f]')].some(x=>x.scrollWidth>x.clientWidth+2&&x.clientWidth);
+ const g=C.querySelector('.sg');if(!g)return ok;const over=()=>g.offsetTop+g.offsetHeight>C.clientHeight-parseFloat(getComputedStyle(C).paddingBottom)+1||[...C.querySelectorAll('[data-f]')].some(x=>x.scrollWidth>x.clientWidth+2&&x.clientWidth);
  let z=1;C.style.removeProperty('--z');while(over()&&z>.8){z-=.03;C.style.setProperty('--z',z)}return ok&&!over()}
 function html(who,k){const w=who;return `
 <div class="sc"><div class="env" data-e="env">
@@ -35,14 +35,14 @@ function html(who,k){const w=who;return `
  <div class="side bk" data-e="bk">
   <svg class="shell" ${V}>${defs(k)}<rect width="1000" height="700" rx="6" fill="url(#gr${k})"/><rect width="1000" height="700" rx="6" fill="url(#ky${k})" opacity=".8"/></svg>
   <div class="slot" data-e="slot"><div class="card" data-e="card"><div class="face cf"><p style="top:7.4%">제3회 쿼카연구회 총회</p><i class="foil ttl"></i><i class="foil dr"></i><p class="d">2027년 1월 23일 토요일 오후 2시</p></div>
-   <div class="face cb">${back(w)}</div></div></div>
+   <div class="face cb pl">${plan}</div></div></div>
   <svg class="pocket" ${V}><g filter="url(#sh${k})"><path d="${T.side}" fill="url(#iv${k})"/><path d="${T.side}" fill="url(#g2${k})"/></g><g filter="url(#sh${k})" transform="matrix(-1 0 0 1 1000 0)"><path d="${T.side}" fill="url(#iv${k})"/><path d="${T.side}" fill="url(#g2${k})"/></g><g filter="url(#sh${k})"><path d="${T.bot}" fill="url(#iv${k})"/><path d="${T.bot}" fill="url(#g1${k})" opacity=".55"/></g></svg>
   <div class="flap" data-e="flap"><svg class="in" ${V}><path d="${T.top}" fill="url(#iv${k})"/><path d="M34 0L472 380Q500 402 528 380L966 0Z" fill="url(#gr${k})"/><path d="M34 0L472 380Q500 402 528 380L966 0Z" fill="url(#ky${k})" opacity=".8"/></svg>
    <svg class="out" ${V}><g filter="url(#sh${k})"><path d="${T.top}" fill="url(#iv${k})"/><path d="${T.top}" fill="url(#g1${k})"/></g></svg>
    <button class="seal" data-e="seal" aria-label="인장을 눌러 열기"><img src="img/seal.webp" alt="" style="width:100%;display:block"></button></div>
  </div></div></div>
 <p class="cue" data-e="cue">눌러서 뒤집기</p>
-<div class="act" data-e="act"><button class="m" data-a="plan">그날 순서 보기</button><a href="https://27quoka.dumokquoka.com" target="_blank" rel="noopener">참석 신청</a><button data-a="way">오시는 길</button><button data-a="cal">달력에 넣기</button></div>
+<div class="act" data-e="act"><button class="m" data-a="plan">초대글 보기</button><a href="https://27quoka.dumokquoka.com" target="_blank" rel="noopener">참석 신청</a><button data-a="way">오시는 길</button><button data-a="cal">달력에 넣기</button></div>
 <button class="snd" data-e="snd" aria-pressed="true" aria-label="음악 끄기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/><path class="n" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <div class="sheet" data-e="sheet"></div>`}
 // 메인 테마 "The Clockwork Detective". 봉투를 처음 누를 때 작게 시작해 되풀이합니다. 한 화면에 하나만 납니다.
@@ -77,9 +77,11 @@ function mount(el,o={}){
   const sink=[E.flap,...E.bk.querySelectorAll(':scope>svg')];sink.forEach(x=>an(x,[{translate:'0 0',opacity:1},{translate:`0 ${eh*1.1}px`,opacity:0}],800));
   await an(E.card,[{transform:`translateY(${-eh*.72}px) scale(1)`},{transform:`translateY(${cy}px) scale(${s})`}],900);
   E.card.dataset.t=`translateY(${cy}px) scale(${s})`;st=4;E.cue.style.opacity=0;setTimeout(()=>turn(),D(900))}
- async function turn(){if(st!=4||busy)return;busy=1;const t=E.card.dataset.t;await an(E.card,[{transform:t+` rotateY(${side}deg)`},{transform:t+` rotateY(${side+180}deg)`}],1000);side+=180;busy=0;
-  if(side==180){const f=E.card.querySelector('.cf');f.className='face pl';f.innerHTML=plan}
-  E.act.querySelector('.m').textContent=side/180%2?'그날 순서 보기':'초대글 보기';E.act.classList.add('on')}
+ // 처음에는 식순이 나오고, 누를 때마다 초대글과 번갈아 보입니다. 글은 카드가 옆으로 섰을 때 바꿉니다.
+ async function turn(){if(st!=4||busy)return;busy=1;const t=E.card.dataset.t,R=(a,b,d,e)=>an(E.card,[{transform:t+` rotateY(${a}deg)`},{transform:t+` rotateY(${b}deg)`}],d,e);
+  if(!side)await R(0,180,1000);
+  else{await R(180,270,350,'ease-in');const f=E.card.querySelector('.cb'),p=f.classList.toggle('pl');f.innerHTML=p?plan:back(w);snug(el);E.act.querySelector('.m').textContent=p?'초대글 보기':'식순 보기';await R(90,180,450,'ease-out')}
+  side=180;busy=0;E.act.classList.add('on')}
  if(!o.still){Theme.load();const show=()=>{E.snd.setAttribute('aria-pressed',Theme.on);E.snd.setAttribute('aria-label',Theme.on?'음악 끄기':'음악 켜기')};show();E.snd.onclick=()=>{Theme.set(!Theme.on);show()};E.addr.addEventListener('click',()=>{E.snd.hidden=false;Theme.start();show()},{once:true})}
  E.addr.onclick=flip;E.seal.onclick=open;E.card.onclick=()=>turn();
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--s',(e.clientX-r.left)/r.width*100+'%')});

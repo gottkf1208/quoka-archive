@@ -83,15 +83,15 @@ body>.iv,main.iv{position:fixed;inset:0}
 .iv .sheet .er{color:#9b3a1f;font-weight:700;font-size:15px;min-height:22px}
 .iv .sheet p{font-size:17px;line-height:1.65}.iv .sheet p+p{margin-top:10px}
 /* 그날 순서 */
-.iv .pl{background:url(img/ivory.webp) center/cover;display:flex;flex-direction:column;padding:8% 8.5% 6.5%;text-align:left}
-.iv .pl:before{content:"";position:absolute;inset:3.6cqw;border:1px solid #14392f3a;pointer-events:none}
-.iv .pl h2{font-weight:700;font-size:7cqw;line-height:1.3}
+.iv .cb.pl{padding:7.5% 8.5% 6%}
+.iv .pl h2{font-size:7.4cqw;line-height:1.25;margin-bottom:.8cqw}
+.iv .cb.pl .wn{font-size:4cqw;font-weight:700;line-height:1.4}
 .iv .pl ol{list-style:none;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:2cqw 0}
 .iv .pl li{display:grid;grid-template-columns:13.5cqw 1fr;align-items:baseline}
 .iv .pl time{font-weight:700;font-size:4.7cqw;color:#8a6428;font-variant-numeric:tabular-nums}
 .iv .pl b{font-weight:700;font-size:4.7cqw;line-height:1.4}
 .iv .pl span{grid-column:2;font-size:3.75cqw;line-height:1.45}
-.iv .pl .nt{font-size:3.5cqw;color:#14392fcc}
+.iv .cb.pl .nt{margin:0;font-size:3.5cqw;color:#14392fcc}
 .iv .act{gap:20px;white-space:nowrap}
 @media(max-width:430px){.iv .act{gap:13px;font-size:15px}.iv .act .m{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.iv *{transition:none!important;animation:none!important}}
